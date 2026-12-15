@@ -1,0 +1,77 @@
+# 03 — Domain Modeling & Business Rules
+
+**Authority:** canonical invariants và lifecycle. [P] hiện thực cho PR đã xác định.
+
+## 1. Bounded responsibilities
+
+| Domain / capability | Owns | Public interface | Không sở hữu |
+|---|---|---|---|
+| Account & Policy | account, settings, consent, eligibility, privacy epoch | CT-01,08 | suy luận hành vi |
+| Conversation | timeline, turn, user message, attempt, assistant output, citations | CT-07,09 | nội dung memory |
+| Memory | document, block, evidence refs, job/cursor, manual edits | CT-03,04,07,08 | đồng hồ, lịch, canon |
+| Companion application | request orchestration, context assembly, publish/cancel | CT-02,05,06 | bản sao dữ liệu chủ |
+| Identity | versioned canon & safety instructions | CT-02 | memory user |
+| Runtime/Tools | clock, weather, web, normalized tool results | CT-05 | trạng thái calendar chưa có |
+
+Conversation là nguồn gốc lời user đã nói, không phải xác nhận khách quan. Explicit user text được lưu như một evidence riêng. Memory là hiểu biết có thể sai, không phải fact database. Assistant output có lineage đầu vào, không tự trở thành user evidence. Context là authorized view tại thời điểm gọi, không là bảng chứa prompt. Tools tạo external facts có timestamp, không tự đi vào Memory. Future life domain sở hữu trạng thái nghiệp vụ của nó.
+
+## 2. Business Rules (canonical)
+
+### Ownership boundary under review (D11/D15/D18, Proposed)
+
+The current v0.2 candidate keeps chat acceptance atomic with evidence and uses a durable owner-scoped source sequence. No S1 domain behavior is implemented. The [S1 decision register](../../tasks/S1_DECISION_REGISTER.md) records approval scope. The following allocation is a review proposal and does not replace the current candidate.
+
+| State or invariant | Logical owner and write boundary | Consumers |
+|---|---|---|
+| Owner and ordinary preferences | Account writes account, timezone and locale. Policy writes settings that change eligibility, consent and privacy epoch. Physical settings may remain shared. | Scoped principal and snapshot ports |
+| Turn, message, attempt and timeline | Conversation writes ordering, idempotency and one active attempt. | Application, Context and UI through owner-scoped contracts |
+| User Evidence and source sequence | One logical capability owns appending evidence and allocating the owner sequence. Physical persistence uses the existing proposed PostgreSQL records, regardless of where the port implementation lives. | Conversation acceptance, explicit remember, user edit and future approved sources through one write port. Worker reads committed sources. |
+| Knowledge and processing | Memory writes documents, blocks, per-source outcomes and the contiguous auto cursor. | Workers and retrieval through public ports |
+| Admission and tool access | Policy decides eligibility. Context assembles the authorized view. Tool Gateway checks permission, input and budget at dispatch. Gateway owns protocol mapping only. | Orchestrator uses scoped contracts |
+
+Two allocations remain open. A Conversation-owned write capability is economical for chat-first S1, but explicit remember and user edit would depend on Conversation for a cross-domain invariant. Treating Evidence as an independent logical capability gives those callers a neutral boundary but adds an ownership decision. Prefer evaluating the second allocation with the port implementation initially colocated with the chat write path in Walking Skeleton. Colocation and existing physical persistence do not imply domain ownership or require a new module or table.
+
+Application use cases coordinate one transaction. Chat acceptance appends evidence with turn/message/attempt. Explicit new text and user edit append a source with the authorized command's durable writes. Selecting an existing source records its reference and allocates no sequence. Intentional re-share creates a new source. Future kinds require explicit authorization and lineage rules. If a required write fails, rollback the unit. Workers read committed records only.
+
+For review, take the owner serialization boundary first for overlapping writes, then lock shared owner/settings rows before timeline/attempt, source or memory records used by that operation. Within a group, lock in stable key order. Confirm this ordering against every approved write path before implementation. Validate lease, policy epoch, read-set, eligibility and cursor on commit. A row version cannot protect an absence query. For synthetic S1, allow one writer of synthesized blocks and defer concurrent creation based on absence until its predicate is fenced. Keep provider/tool I/O outside database transactions.
+
+| ID | Invariant | Owner |
+|---|---|---|
+| BR-01 | Một timeline/owner, ngày là presentation; sequence ổn định | Conversation |
+| BR-02 | Owner lấy từ principal/job lease, mọi truy cập scope owner | Account |
+| BR-03 | User message bền trước generation; client ID + payload idempotent | Conversation |
+| BR-04 | Một active attempt; terminal immutable; retry chỉ latest unsuccessful turn, không thêm user message | Conversation |
+| BR-05 | Final output persisted trước done; partial/failed/cancelled assistant không vào recall; user message hợp lệ độc lập kết quả assistant | Conversation |
+| BR-06 | Canon versioned; dữ liệu không thành instruction; contextual judgment không tự sửa canon | Identity |
+| BR-07 | LLM duy trì block tự do có user evidence; backend kiểm tra policy/version/nguồn, không schema riêng cho habit | Memory |
+| BR-08 | Raw recall/auto synthesis chỉ 30×24h; derived hợp lệ có thể sống lâu; history riêng; gap không âm thầm bỏ qua | Memory |
+| BR-09 | Sensitive durable memory cần scoped consent; secret không lưu vào Vault; inference phải có qualification; policy không chắc thì chặn | Policy |
+| BR-10 | Correction rõ ưu tiên hiện tại, giữ lịch sử hữu ích có nguồn; không ép nhất quán hay tự hồi sinh assertion cũ | Memory |
+| BR-11 | Một Vault; Core là priority; mọi block versioned; manual wins qua fence và nguồn/correction rules | Memory |
+| BR-12 | Remove, forget sources, delete history có scope riêng; invalidation xuyên lineage trước receipt; không hứa semantic erasure toàn cục | Policy |
+| BR-13 | Context adaptive có hard cap; canon/current input/clock không bị truncate; chỉ authorized view | Companion |
+| BR-14 | Backend clock, UTC storage, IANA timezone, refresh mỗi call | Runtime |
+| BR-15 | Weather cần location, source/time/validity; không bịa khi lỗi | Tools |
+| BR-16 | Web/Memory data untrusted; tool read-only bounded; query tối thiểu, nguồn thật | Tools |
+| BR-17 | Không claim success khi chưa commit/tool success; Alpha không có scheduler life actions | Companion |
+| BR-18 | Secret server-only; logs metadata; provider data policy rõ trước dữ liệu thật | Security |
+| BR-19 | Memory failure không block chat; durable cursor, lease, bounded retry, không skip silently | Memory |
+| BR-20 | Auto off dừng auto synthesis; recall off chặn Core/recall tools và cross-turn history trong model; explicit remember qua owner action; current input vẫn dùng | Policy |
+| BR-21 | Policy epoch/fence chặn stale commit và enqueue output sau revoke/forget; không thu hồi output đã gửi | Companion/Policy |
+| BR-22 | Mọi đoạn memory/assistant recall mang lineage nguồn gốc; không tin assistant như evidence; invalidation cả đường tool-loop | Memory/Conversation |
+| BR-23 | Mutation plan all-or-nothing, read-set version check; agent không cấp consent, không hard delete, không tự nâng quyền | Memory |
+| BR-24 | Explicit remember/edit là user evidence được cấp quyền; receipt pending khác committed; sensitive phải có consent | Memory/Policy |
+| BR-25 | Tool call, token, elapsed và cost cap trên cả turn/job; không unlimited loops | Companion |
+| BR-26 | Physical purge/backup recovery giữ suppression; restore không phục vụ khi không xác minh được privacy state | Security |
+
+## 3. State machines và ordering
+
+- Turn là container, không duplicate status: status dẫn xuất từ latest attempt. Attempt QUEUED → RUNNING → COMPLETED / FAILED / CANCELLED; QUEUED cũng có thể FAILED/CANCELLED. Terminal immutable. `selected_attempt` chỉ là completed attempt; retry latest failed/cancelled khi chưa có turn mới. UI history sắp theo seq, assistant partial chỉ hiển thị có nhãn nếu lưu; không dùng làm context.
+- Evidence = user message / user-provided text (explicit remember/edit). Tồn tại độc lập assistant. `ACTIVE → SUPPRESSED → PURGED` (metadata tombstone giữ theo chính sách). Auto processing outcome riêng: pending/processed/noop/gap; eligibility là policy view, không lẫn với processing state. Correction có thể exclude nguồn cũ khỏi derived synthesis nhưng vẫn cho recent raw như lịch sử đã ghi nhận; forget suppress tất cả recall paths trong scope.
+- Document = container có stable id, title/aliases, active/archived; block = đoạn natural-language có id, revision và trực tiếp root source refs, priority CORE/NORMAL, ACTIVE/ARCHIVED/SUPPRESSED. Archived không recall; không tự hard delete. Thay đổi cấu trúc qua plan nguyên tử. Core không phải loại dữ liệu khác.
+- Job QUEUED → RUNNING → SUCCEEDED / RETRY_WAIT / FAILED / CANCELLED, retry wait → queued. Lease token fence; crash không cấp quyền commit job cũ. Gap có reason hiển thị, không coi như đã tổng hợp.
+- Consent GRANTED/DENIED/REVOKED theo scope/purpose; grant mới là action mới. Privacy epoch tăng khi thay đổi quyền, correction/manual edit, forget/delete, tắt/bật recall/auto. Normal synthesis không tăng epoch (version/CAS bảo vệ memory); attempt có snapshot đã chọn, không bắt buộc cập nhật sau mỗi synthesis. Normal agent archive/reorganization không phải privacy suppression; history assistant vẫn là lời nói đã ghi, có date, không được dùng làm fact độc lập.
+
+## 4. Eligibility: cùng một chính sách trên mọi luồng
+
+`canUse(owner, sourceOrBlock, purpose, snapshot)` do backend sở hữu. Purposes: HISTORY_VIEW (owner), CURRENT_INPUT, RECENT_RECALL, AUTO_SYNTHESIS, DERIVED_RECALL, EXPLICIT_REMEMBER. Phải phân biệt quyền xử lý model hiện tại và quyền lưu memory dài hạn. CURRENT_INPUT chỉ message đang xử lý do user vừa gửi; không cho lấy nguồn cũ đã suppress. HISTORY_VIEW không gửi model, giữ nếu chưa delete. RECENT_RECALL raw trong cutoff, recall enabled, không suppressed; assistant chỉ khi output hoàn tất, recall_allowed và mọi root lineage còn được phép theo mục đích đã ghi khi admission (raw root hết 30 ngày làm assistant cũ không còn eligible; derived root không chịu cutoff raw nhưng phải còn quyền derived). AUTO_SYNTHESIS chỉ user evidence hợp lệ trong cutoff + auto enabled, loại correction-excluded; DERIVED_RECALL chỉ block active, refs hợp lệ, consent đủ, recall enabled, không cutoff cho root của block. EXPLICIT_REMEMBER chỉ owner action, source được user chủ động cung cấp mới hoặc chọn trong recent eligible; dữ liệu cũ cần re-share rõ ràng. Secret/sensitivity checks best effort có fail-closed khi nhận biết không chắc; không khẳng định phân loại hoàn hảo. Dữ liệu external không được cấp user evidence. Không lách policy qua tool, prompt, cache, retry hay background job.
