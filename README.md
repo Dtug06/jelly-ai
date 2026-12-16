@@ -1,6 +1,6 @@
 # Jelly AI
 
-Jelly AI is a private, conversation-first AI companion. This repository contains only the S0.1 technical foundation, not product functionality. The draft design is in `docs/specs/jelly_ai_design_v02/`.
+Jelly AI is a private, conversation-first AI companion. Implementation and release status are recorded in [Implementation Status](docs/IMPLEMENTATION_STATUS.md). The draft design is in `docs/specs/jelly_ai_design_v02/`.
 
 Development starts at [AGENTS.md](AGENTS.md). [Implementation Status](docs/IMPLEMENTATION_STATUS.md) lists readiness and links to the next task and verification evidence.
 
@@ -59,3 +59,7 @@ npm run build
 Health returns only a status; database health is included by Actuator. Flyway is enabled and will manage schema migrations when real migrations are added. The backend denies all other requests. This is a local foundation, not production authentication.
 
 If Docker cannot connect, start Docker Desktop and check `docker compose ps`. If port 55432 is occupied, change `POSTGRES_PORT` and `DB_URL`. If dependency downloads fail, check network/proxy access to Maven Central and npm. If the backend cannot connect, compare `.env` and the explicit shell variables. Changing PostgreSQL credentials after first initialization does not rewrite the persisted database; do not delete its volume without explicit authorization.
+
+## Engineering workflow
+
+Start at [AGENTS](AGENTS.md), then [context](docs/engineering/CONTEXT_GUIDE.md), [workflow/gates](docs/engineering/DEVELOPMENT_WORKFLOW.md), [specification engineering](docs/engineering/SPECIFICATION_ENGINEERING.md), [TDD](docs/engineering/TDD_WORKFLOW.md) and [test strategy](docs/engineering/TEST_STRATEGY.md). Validate with `node --test tools/verification/*.test.mjs` and `node tools/verification/check-s1-docs.mjs`. The [walkthrough](docs/engineering/AGENT_WALKTHROUGH.md) is illustrative; a real pilot requires separate owner approval.

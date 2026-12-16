@@ -1,5 +1,7 @@
 # Engineering Standards
 
+Purpose: implementation conventions. Scope/authority: engineering practices within approved product contracts. Audience: developers/agents/reviewers. Related: [context](CONTEXT_GUIDE.md), [workflow](DEVELOPMENT_WORKFLOW.md), [TDD](TDD_WORKFLOW.md), [tests](TEST_STRATEGY.md).
+
 - **Backend** — Use Java 21 and Spring Boot within the foundation. Organize packages by owning domain and use clear domain names. Expose module use cases via public services or ports when another module needs them. Keep repositories and persistence internals private. Dependencies point toward domain rules. Avoid layers and interfaces without an actual consumer.
 - **Frontend** — Keep TypeScript strict. Type API boundaries according to approved contracts and handle loading, error, empty and success states. Use same-origin routes where approved. Keep secrets out of frontend configuration and bundles.
 - **Boundaries** — Transport DTOs validate shape and map to use-case inputs. Application/domain code enforces rules. Persistence maps owned state. Infrastructure adapters handle transport and mapping. Use typed errors that map to approved contract responses without leaking internal details.

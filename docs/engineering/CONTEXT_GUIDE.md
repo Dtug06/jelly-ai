@@ -1,30 +1,41 @@
-# Development Context Guide
+# Context Engineering
 
-Start at [AGENTS.md](../../AGENTS.md). Load approved specifications, accepted ADRs and open decisions, the active task, relevant code and tests, then status and verification evidence. Use [Implementation Status](../IMPLEMENTATION_STATUS.md) to find the active task. If none is Ready, work on preparation or unblock a decision.
+Purpose: assemble correct task context and transfer it safely. Scope/authority: engineering source discovery and freshness; product approvals remain with owner. Audience: agents/reviewers. Related: [workflow](DEVELOPMENT_WORKFLOW.md), [spec quality](SPECIFICATION_ENGINEERING.md), [manifest](templates/CONTEXT_MANIFEST.yaml).
 
-| Information | Canonical owner |
-|---|---|
-| Product requirements and scope | [01 Product Foundation](../specs/jelly_ai_design_v02/01_PRODUCT_FOUNDATION.md) |
-| Identity and behavior | [02 Character & Behavior](../specs/jelly_ai_design_v02/02_CHARACTER_BEHAVIOR.md) |
-| Business rules and domain ownership | [03 Domain Model](../specs/jelly_ai_design_v02/03_DOMAIN_MODEL.md) |
-| Architecture, memory and runtime context | [04 System Architecture](../specs/jelly_ai_design_v02/04_SYSTEM_ARCHITECTURE.md), [05 Memory Architecture](../specs/jelly_ai_design_v02/05_MEMORY_ARCHITECTURE.md), [06 Runtime Context](../specs/jelly_ai_design_v02/06_CONTEXT_ENGINEERING.md) |
-| Data invariants and schema | [07 Data Architecture](../specs/jelly_ai_design_v02/07_DATA_ARCHITECTURE.md) |
-| API and module contracts | [08 API and Tool Contracts](../specs/jelly_ai_design_v02/08_API_TOOL_CONTRACTS.md) |
-| Security, privacy and recovery | [09 Security and Reliability](../specs/jelly_ai_design_v02/09_SECURITY_RELIABILITY.md) |
-| Acceptance, traceability and release | [10 Implementation Preparation](../specs/jelly_ai_design_v02/10_IMPLEMENTATION_PREPARATION.md) |
-| Decision status and architecture decisions | [v0.2 decision register](../specs/jelly_ai_design_v02/00_README.md) and [ADRs](../adr/) within accepted scope. The [S1 register](../tasks/S1_DECISION_REGISTER.md) tracks implications and approvals. |
-| Progress and evidence | [Implementation Status](../IMPLEMENTATION_STATUS.md) indexes progress. Executable tests define checks and [verification records](../verification/) establish what ran and what passed. |
+## Authority by responsibility and scope
 
-Loading order helps discovery. Each source has authority over its own subject. A task narrows scope within the approved spec. Source code shows current behavior. If authoritative sources conflict, stop the affected implementation, record the discrepancy, map effects across product rules, domain ownership, data, context, contracts and acceptance, and obtain an owner decision. Preserve unrelated progress.
+| Source | Owns | Does not establish |
+|---|---|---|
+| Product foundation | Intended product outcomes and exclusions | Implemented behavior |
+| Domain/business rules | Business semantics and invariants | Approval of every proposed mechanism |
+| Approved ADR/decision | Architecture within effective approval scope | Unrelated product/contract changes |
+| API/module contracts | External/internal interface semantics | Different domain ownership |
+| Data contracts | Persistence constraints and atomicity | Unapproved retention/product policy |
+| Acceptance criteria | Observable outcomes | Execution proof |
+| Task specification | Approved slice and executable plan | New product authority |
+| Source and executable tests | Actual implemented behavior | Silent override of approved intent |
+| Verification evidence | What actually ran on which snapshot | General product acceptance |
+| Implementation Status | Navigation and progress | Owner approval |
 
-## Load and refresh
+Canonical index: [v0.2](../specs/jelly_ai_design_v02/00_README.md); subject sources 01 product, 02 identity, 03 domain, 04 architecture, 05 memory, 06 context, 07 data, 08 interfaces, 09 security, 10 acceptance. [ADRs](../adr/0001-foundation.md) and [existing S1 register](../tasks/S1_DECISION_REGISTER.md) carry scoped approval. Check each source's status; proposed text remains proposed. No global rank resolves every subject conflict.
 
-1. Check Git branch, current revision or unborn HEAD, working tree and staged changes. Recheck the spec revision, ADR status and task status even when resuming from an earlier session.
-2. Record the active ID, objective and outcome, PR/BR/CT/AT references, required decision statuses, dependencies, affected modules, available implementation and tests, data and security constraints and scope exclusions. Apply the [readiness gate](DEVELOPMENT_WORKFLOW.md).
-3. Read the smallest relevant source/test set and expand along actual dependencies. Keep credentials, personal data and raw sensitive logs out of context. Use synthetic fixtures while the real-data gate is blocked.
+## Assemble
+
+1. Core: AGENTS, engineering standards/workflow, canonical index, Implementation Status, active task and Git state (branch/full HEAD/index/working/untracked/remote reference freshness).
+2. Task-specific: objective; applicable PR/BR/CT/AT; approved decisions/ADRs with provenance; dependencies; affected modules/data owners/invariants; contracts; relevant source/tests; security/privacy; out-of-scope behavior. Expand along dependencies, not the entire repo.
+3. Complete [context manifest](templates/CONTEXT_MANIFEST.yaml) with source paths and revisions/hashes instead of copied content. Record unavailable inputs explicitly. No credentials, raw private logs or personal content.
+4. Evaluate [Ready](DEVELOPMENT_WORKFLOW.md#definition-of-ready); select the next dependency-safe increment only after the gate.
+
+## Freshness and conflict
+
+Refresh on changed canonical spec/decision/contract, dependency/module, security constraint or repository identity/delta. Compare loaded source hashes and Git state at resumption and before implementation/final verification. Unrelated changes require impact assessment, not automatic adoption. Mark affected context STALE; reassemble and recheck Ready before dependent work. Preserve independent progress.
+
+A conflict record names exact paths/sections and revision/hash, subject/approval scopes, inconsistent statements, affected PR/BR/CT/AT, modules, persistence, tests and downstream tasks. Propose resolution; seek owner decision for product/contract/approval ambiguity. Code/tests cannot silently decide intended behavior. An existing uncommitted change must be preserved, not reset to simplify context.
 
 ## Handoff
 
-Record spec and contract revisions, decision ID/status, current effective behavior, proposed change, affected rules/contracts/tasks, approval scope and evidence, and effective revision. Use Git SHA when available and `unborn HEAD` otherwise. Apply only approvals effective for the active task. When a canonical source or approval scope changes, recheck dependent tasks against the readiness gate before resuming implementation. Record approval in the existing register and synchronize affected canonical sources together.
+Persist objective/status/revision, completed/pending work, changed/pre-existing/shared files, owner approvals, questions, exact commands/results/failures, debt and next action using [handoff](templates/HANDOFF.md). Conversation memory is supplementary. The next session reads sources and rechecks freshness; a stale handoff is not authorization.
 
-Record task ID/status, important changes, test commands and outcomes, decisions, blockers, remaining scope, downstream dependencies and commit SHA if one exists. Reference the task, code and verification record from Implementation Status. Report blocked and unrun tests explicitly.
+## Actual task records
+
+Use docs/verification/<TASK-ID>/CONTEXT_MANIFEST.yaml as the default actual manifest. Store accompanying impact, grouped increments, handoff and final verification according to [record storage](DEVELOPMENT_WORKFLOW.md#task-record-storage), which owns required/conditional/optional rules. Templates are shapes, not actual context. An actual manifest must name source revisions/hashes and working-tree delta; presence of fields is not proof of freshness. Preserve older executed records before advancing current pointers. Existing S1-01 artifacts are not relocated.

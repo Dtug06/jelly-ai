@@ -1,5 +1,7 @@
 # Implementation status
 
+- **Engineering documentation:** Process/templates and documentation validator are available; [publishing report](verification/ENGINEERING_REFACTOR_REPORT.md) records the isolated main-based scope. This does not implement or approve S1 tasks. Existing task/decision status below remains the baseline; operational pilot approval is separate.
+
 - **Active implementation task:** None. [S1-01](tasks/S1-01_PRIVATE_AUTH_TIMELINE.md) is the recommended first task and remains DRAFT pending D12/D13. See the [walking skeleton](tasks/S1_WALKING_SKELETON.md) and [decision register](tasks/S1_DECISION_REGISTER.md) for dependencies.
 - **Development System:** Documentation prepared. Start with [AGENTS.md](../AGENTS.md) and follow the [workflow](engineering/DEVELOPMENT_WORKFLOW.md). No S1 behavior or acceptance tests were implemented in this documentation batch.
 - **Data gate:** Synthetic development and mock provider allowed. Real personal data BLOCKED. See [foundation evidence](verification/S0.3_FOUNDATION_REVIEW.md) and [provider evidence](verification/S0.2_PROVIDER_CAPABILITIES.md).

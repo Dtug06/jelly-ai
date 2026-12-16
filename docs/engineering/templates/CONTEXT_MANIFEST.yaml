@@ -1,0 +1,24 @@
+# Actual storage: docs/verification/<TASK-ID>/CONTEXT_MANIFEST.yaml
+# Required/history rules: ../DEVELOPMENT_WORKFLOW.md, Task record storage. Never overwrite executed history.
+# Purpose: source references for task context. Authority: context identity only, never approval.
+# Audience: agents/reviewers. Related: ../CONTEXT_GUIDE.md. Use N/A with reason, not blanks.
+task: {id: TASK-ID, title: "Task outcome", implementation: DRAFT, owner_review: NOT_REQUESTED, release: NOT_RELEASED, spec_path: "path/to/task"}
+repository: {root_identity: jelly-ai, branch: "branch", head: "full HEAD SHA"}
+working_tree: {captured_utc: "ISO UTC", staged_ref: "inventory", unstaged_ref: "inventory", untracked_ref: "inventory", snapshot_ref: "external snapshot/delta"}
+specification: {revision: "applicable revision", canonical_index: "docs/specs/jelly_ai_design_v02/00_README.md"}
+authoritative_sources:
+  - {path: "source path", subject: "owned responsibility", scope: "applicable scope", revision_or_sha256: "content identity", locator: "section/ID"}
+approved_decisions:
+  - {id: "decision ID or N/A with reason", status: "status", evidence_ref: "owner provenance", effective_scope: "scope", effective_revision: "revision"}
+references: {PR: ["ID or N/A with reason"], BR: ["ID or N/A with reason"], CT: ["ID or N/A with reason"], AT: ["ID or N/A with reason"]}
+dependencies:
+  - {dependency: "dependency or N/A with reason", required_state: "state", evidence_ref: "evidence", blocking_effect: "affected work"}
+affected_modules:
+  - {module: "module or N/A with reason", owner: "logical owner", data_transaction_responsibility: "responsibility or N/A with reason"}
+existing_tests:
+  - {path_selector: "selector or N/A with reason", layer: "layer", command_ref: "exact command/ref"}
+security_constraints: [{source_ref: "source", restrictions: "synthetic/secret/auth restrictions"}]
+out_of_scope: ["explicit exclusions"]
+open_questions:
+  - {question: "question or N/A with reason", affected_behavior: "scope", blocking: true, resolution_owner: owner}
+freshness: {status: STALE, checked_utc: "ISO UTC", source_fingerprint_or_delta: "content identity", invalidation_reason: "not yet assembled"}
