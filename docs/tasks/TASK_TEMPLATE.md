@@ -1,8 +1,10 @@
 # TASK-ID — Outcome
 
+Purpose: define a demonstrable task. Scope/authority: slice planning within approved sources, not new product authority. Audience: agents/owners/reviewers.
+
 Use the [development workflow](../engineering/DEVELOPMENT_WORKFLOW.md) for readiness and completion. Write observable behavior. For an inapplicable section, use N/A and explain why.
 
-1. **Metadata** — ID, status (DRAFT, READY, IN PROGRESS, BLOCKED or DONE), approved spec revision, task owner if assigned.
+1. **Metadata** — ID, implementation/review/release axes per the [canonical lifecycle](../engineering/DEVELOPMENT_WORKFLOW.md#canonical-task-lifecycle), approved spec revision, task owner if assigned. Record owner/release evidence when claiming acceptance/release; do not equate implementation completion with DONE.
 2. **Objective and outcome** — user-visible or otherwise demonstrable result.
 3. **Required context** — canonical PR/BR/CT/AT, applicable ADR and relevant source/tests.
 4. **Required decisions** — IDs/status, effective behavior and revision, proposal references, affected contracts/tasks, approval evidence/scope and unresolved items.
@@ -22,3 +24,9 @@ Use the [development workflow](../engineering/DEVELOPMENT_WORKFLOW.md) for readi
 18. **Definition of Ready** — evidence for the workflow gate and current blockers.
 19. **Definition of Done** — task-specific outcomes and required evidence for the workflow gate.
 20. **Implementation evidence and handoff** — status, important changes, actual commands/selectors/results, decisions, blockers, remaining scope, downstream dependencies and commit SHA if available.
+
+## Engineering records
+
+Reference a [context manifest](../engineering/templates/CONTEXT_MANIFEST.yaml), [impact analysis](../engineering/templates/CHANGE_IMPACT.md) where applicable, meaningful [TDD increments](../engineering/templates/TDD_INCREMENT.md) and [handoff](../engineering/templates/HANDOFF.md). Keep records together per task; do not create one file per edit. Use [Ready/Done and status vocabulary](../engineering/DEVELOPMENT_WORKFLOW.md), not duplicated gate definitions. Separate specification, implementation, executed tests and verified acceptance coverage.
+
+For future tasks store actual records under docs/verification/<TASK-ID>/ according to [task record storage](../engineering/DEVELOPMENT_WORKFLOW.md#task-record-storage). Use top-level Implementation:, Owner review:, Release: metadata with canonical values. Product approval/state is never inferred from a template.
