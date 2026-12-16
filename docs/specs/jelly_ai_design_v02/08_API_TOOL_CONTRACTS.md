@@ -20,15 +20,20 @@ Model events: complete parsed tool call only; adapter reassembles deltas, unique
 
 ## 2. HTTP contract
 
+**D13 approved for synthetic S1-01:** one explicitly provisioned owner, username/password with BCrypt, in-memory single-instance server sessions, session rotation after login, configurable 60-minute inactivity timeout, HttpOnly and SameSite=Lax. HTTPS and Secure cookie are required in deployment; local HTTP is limited to loopback development. CSRF protects login/logout. Login attempts are bounded and temporarily throttled. Logout invalidates session. Provisioning atomically creates account, settings and timeline; history GET is read-only. The detailed request/response and failure fixtures are in the S1-01 task. No public signup or JWT.
+
 Same-origin HTTPS; secure HttpOnly cookies, CSRF on mutations (auth mechanism subject audit); no public registration. `/api/v1` prefix. Error envelope `{code,message,requestId,retryable}`. Owner mismatch 404, missing auth 401. Settings mutation validates expectedVersion. DTOs do not expose raw system prompt, internal source text without authorization or provider secrets.
 
 | Method + path | Request / result |
 |---|---|
-| POST `/auth/login` | credentials or selected identity mechanism → secure session; throttle |
+| GET `/csrf` | S1-01: `200 {headerName,token}`, session-bound, no-store. Refresh after login. |
+| POST `/auth/login` | S1-01: `{username,password}` and CSRF → 204, rotated session, previous CSRF invalidated. Invalid CSRF 403 precedes credential verification; invalid credentials 401; a subsequent blocked attempt returns 429 with Retry-After in seconds. |
 | POST `/auth/logout` | revoke session; 204 |
 | GET `/me` | owner displayName, settingsVersion |
 | GET/PATCH `/settings` | timezone, locale, defaultArea, autoMemoryEnabled, recallEnabled; PATCH expectedVersion, 409 stale; privacy fence for policy/area changes |
 | GET `/chat/messages?before=&limit=` | stable opaque owner cursor, limit 1–50; ascending page, nextCursor, DTOs with attempt status/citations |
+
+The S1-01 history subset returns `{"items":[],"nextCursor":null}` after checking the principal's provisioned timeline. Default limit 20, range 1–50. Cursors are unavailable until message paging is introduced and supplying one returns 400. Anonymous or expired sessions return 401 before protected route processing, including logout. Authenticated logout without valid CSRF returns 403. Missing provisioned settings/timeline returns 503 OWNER_STATE_INVALID with retryable=false and no write. Owner-approved review correction: database connection/availability failures return 503 SERVICE_UNAVAILABLE with retryable=true. Non-transient schema, SQL, integrity and unexpected implementation failures return 500 INTERNAL_ERROR with retryable=false and the fixed message "An internal error occurred". Internal failures log a sanitized exception location/type with the same requestId; exception messages, causes, suppressed details and request data are omitted. Auth and errors use no-store. Logout invalidates the session and expires its cookie.
 | POST `/chat/turns` | `{clientMessageId,text}`; 201 new or 200 same payload; `{turnId,userMessageId,attemptId,status,streamUrl}`; 409 busy/conflict; 422 invalid |
 | GET `/chat/attempts/{id}` | authoritative status, message ID/content if retained, error, sources |
 | GET `/chat/attempts/{id}/events` | SSE subscription only; no generation side effect |

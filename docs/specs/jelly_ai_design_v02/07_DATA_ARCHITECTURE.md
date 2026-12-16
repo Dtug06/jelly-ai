@@ -48,6 +48,8 @@ No physical revision snapshots required for Alpha; versions, current root links 
 
 ## 2. Constraints and atomic operations
 
+**D13 approved S1-01 subset.** Flyway V1 creates only account, settings and timeline. Username is normalized and unique. Settings uses owner PK/FK and starts at version 1. Timeline uses a unique owner FK and starts with next_seq 1. The CLI use case creates all three rows in one transaction using a PostgreSQL transaction-scoped advisory lock for the Alpha one-owner provisioning policy. The Account table can hold synthetic isolation fixtures. Existing state is not rewritten or silently repaired, and history GET performs no persistent write.
+
 Logical write ownership and the transaction ordering proposal are tracked in the [Domain Model](03_DOMAIN_MODEL.md). Physical colocation of fields does not grant multiple modules write authority. No revised placement or migration has been approved.
 
 - Scope owner via authenticated principal or verified job claim; composite keys/FKs enforce ownership along parent and lineage paths. User evidence linked to user role only (service + constraint/trigger if required). One active attempt (QUEUED/RUNNING) per timeline. Turn and accepted user evidence same TX; sequence allocation locked row. Attempts created with current epoch. No external network calls in transaction.

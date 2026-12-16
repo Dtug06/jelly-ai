@@ -50,8 +50,8 @@ v0.1 trộn vòng đời hội thoại, nguồn bằng chứng, hiểu biết AI
 | D09 | P | History owner có thể xem cho đến khi xóa; raw recall và synthesis tự động chỉ 30×24h; dữ liệu nguồn được phép có thể hỗ trợ long-term sau cutoff |
 | D10 | P | Một Vault, block tự do có nguồn trực tiếp, Core là priority, không Core projection/graph riêng |
 | D11 | P | Memory worker scan nguồn user đã lưu, durable cursor; correction/manual input thắng; lịch batch cấu hình |
-| D12 | P/V | Single-instance modular monolith PostgreSQL; Java/Spring, React/TS candidate; audit repo trước reuse/rebuild |
-| D13 | P | Một account provision, auth, ownership, không signup; same-origin cookie nếu audit phù hợp |
+| D12 | Approved for synthetic S1 | Use the existing single-instance Java/Spring, React/TS and PostgreSQL scaffold for synthetic S1. Deployment readiness remains separate. |
+| D13 | Approved for synthetic S1-01 | Explicit single-owner provisioning, BCrypt, in-memory server sessions, CSRF and owner-scoped read-only timeline. See HTTP contract and S1 decision register for approval scope. |
 | D14 | P/V | Gateway chung cho model, tool loop đọc; smoke test API và nhà cung cấp trước chọn |
 | D15 | P | Phân biệt remove / forget sources / delete history; consent/policy barrier; giới hạn semantic forget và external copies |
 | D16 | P | POST queue, worker generate, GET SSE subscribe; retry chỉ latest unsuccessful turn; một active |

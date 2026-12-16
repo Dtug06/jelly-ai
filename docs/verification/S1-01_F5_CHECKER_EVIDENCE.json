@@ -1,0 +1,28 @@
+{
+  "finding": "F5",
+  "scope": "New documentation-checker assertions only; no application behavior changed",
+  "provenance": "Previous checker recovered from F1-F4 FINAL_VERIFICATION.verificationTooling; now maintained at tools/verification/check-s1-docs.mjs. No durable generator existed outside ignored target and preserved JSON.",
+  "entries": [
+    {
+      "phase": "RED",
+      "command": "node tools/verification/check-s1-docs.mjs",
+      "exitCode": 1,
+      "observedFileMtimeUtc": "2026-12-16T06:40:58.196Z",
+      "output": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: F5: Walking Skeleton incorrectly says all four tasks are DRAFT\r\n    at file:///E:/jelly%20ai/Jelly_AI_Design_Spec_v0.2/tools/verification/check-s1-docs.mjs:28:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:647:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: false,\r\n  expected: true,\r\n  operator: '=='\r\n}\r\n\r\nNode.js v22.18.0\r\n"
+    },
+    {
+      "phase": "GREEN",
+      "command": "node tools/verification/check-s1-docs.mjs",
+      "exitCode": 0,
+      "observedFileMtimeUtc": "2026-12-16T06:41:31.580Z",
+      "output": "Documentation links and scoped traceability PASS (six current documents); S1-01 pending review, S1-02/03/04 DRAFT\r\n"
+    },
+    {
+      "phase": "REFACTOR",
+      "command": "node tools/verification/check-s1-docs.mjs",
+      "exitCode": 0,
+      "observedFileMtimeUtc": "2026-12-16T06:42:59.586Z",
+      "output": "Documentation links and scoped traceability PASS (six primary documents, plus readiness review when present); S1-01 pending review, S1-02/03/04 DRAFT\r\n"
+    }
+  ]
+}
