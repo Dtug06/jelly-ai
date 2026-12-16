@@ -1,0 +1,521 @@
+{
+  "schema": 1,
+  "phase": "RECONCILED_S1_01",
+  "status": "PASS",
+  "startedUtc": "2026-12-16T11:22:47.121Z",
+  "branch": "feat/s1-01-private-auth-timeline",
+  "head": "5f5db436874c628341fceb60bc74ab9a4a3ac79c",
+  "main": "5f5db436874c628341fceb60bc74ab9a4a3ac79c",
+  "originMain": "e335b46ddbb3f8be8165527df5f778ef164154f2",
+  "divergence": "0\t2",
+  "sourceFingerprint": "cf4e8d8351fb507ea40dc0f54a213931bb8c261d1a0cb887a1bc72d2debfe426",
+  "sourceManifestSha256": "5fd121b8732528b3cfd6d3b9d071398f8f3e18ea65dc72247b2b9278af11edaf",
+  "commands": [
+    {
+      "command": "node --test tools/verification/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:22:47.207Z",
+      "finishedUtc": "2026-12-16T11:22:47.577Z",
+      "exitCode": 0,
+      "output": "TAP version 13\n# Subtest: links: missing local target is rejected\nok 1 - links: missing local target is rejected\n  ---\n  duration_ms: 3.3787\n  type: 'test'\n  ...\n# Subtest: links: missing anchor is rejected\nok 2 - links: missing anchor is rejected\n  ---\n  duration_ms: 2.7698\n  type: 'test'\n  ...\n# Subtest: links: inline/reference/shortcut/duplicate/unicode/explicit anchors accepted\nok 3 - links: inline/reference/shortcut/duplicate/unicode/explicit anchors accepted\n  ---\n  duration_ms: 2.5427\n  type: 'test'\n  ...\n# Subtest: links: unresolved explicit reference rejected\nok 4 - links: unresolved explicit reference rejected\n  ---\n  duration_ms: 1.7071\n  type: 'test'\n  ...\n# Subtest: links: fenced and inline code examples are not requirements\nok 5 - links: fenced and inline code examples are not requirements\n  ---\n  duration_ms: 1.3027\n  type: 'test'\n  ...\n# Subtest: links: external protocols are not local paths\nok 6 - links: external protocols are not local paths\n  ---\n  duration_ms: 1.1003\n  type: 'test'\n  ...\n# Subtest: relations: contradictory decision status rejected\nok 7 - relations: contradictory decision status rejected\n  ---\n  duration_ms: 0.2992\n  type: 'test'\n  ...\n# Subtest: relations: future matching approval and scope accepted\nok 8 - relations: future matching approval and scope accepted\n  ---\n  duration_ms: 0.1017\n  type: 'test'\n  ...\n# Subtest: relations: explicit scope mismatch and unknown decision rejected\nok 9 - relations: explicit scope mismatch and unknown decision rejected\n  ---\n  duration_ms: 0.2782\n  type: 'test'\n  ...\n# Subtest: relations: legitimate task transition accepted when current records agree\nok 10 - relations: legitimate task transition accepted when current records agree\n  ---\n  duration_ms: 0.3448\n  type: 'test'\n  ...\n# Subtest: relations: conflicting task status rejected\nok 11 - relations: conflicting task status rejected\n  ---\n  duration_ms: 0.1422\n  type: 'test'\n  ...\n# Subtest: manifest: missing fields rejected\nok 12 - manifest: missing fields rejected\n  ---\n  duration_ms: 0.2672\n  type: 'test'\n  ...\n# Subtest: manifest: blank or unjustified N/A rejected\nok 13 - manifest: blank or unjustified N/A rejected\n  ---\n  duration_ms: 0.1447\n  type: 'test'\n  ...\n# Subtest: manifest: complete fields with justified N/A accepted\nok 14 - manifest: complete fields with justified N/A accepted\n  ---\n  duration_ms: 0.0849\n  type: 'test'\n  ...\n# Subtest: IDs: unknown requirement rejected, code example ignored\nok 15 - IDs: unknown requirement rejected, code example ignored\n  ---\n  duration_ms: 0.2602\n  type: 'test'\n  ...\n# Subtest: IDs: archive has no current semantic assertions\nok 16 - IDs: archive has no current semantic assertions\n  ---\n  duration_ms: 0.0538\n  type: 'test'\n  ...\n# Subtest: links: code-formatted heading text contributes to anchor\nok 17 - links: code-formatted heading text contributes to anchor\n  ---\n  duration_ms: 1.5868\n  type: 'test'\n  ...\n# Subtest: links: setext headings support anchors\nok 18 - links: setext headings support anchors\n  ---\n  duration_ms: 1.373\n  type: 'test'\n  ...\n# Subtest: lifecycle: complete/pending/unreleased is valid and not DONE\nok 19 - lifecycle: complete/pending/unreleased is valid and not DONE\n  ---\n  duration_ms: 0.1658\n  type: 'test'\n  ...\n# Subtest: lifecycle: invalid review/implementation combination rejected\nok 20 - lifecycle: invalid review/implementation combination rejected\n  ---\n  duration_ms: 0.0558\n  type: 'test'\n  ...\n# Subtest: lifecycle: release without acceptance rejected\nok 21 - lifecycle: release without acceptance rejected\n  ---\n  duration_ms: 0.0416\n  type: 'test'\n  ...\n# Subtest: lifecycle: accepted requires approval evidence\nok 22 - lifecycle: accepted requires approval evidence\n  ---\n  duration_ms: 0.0472\n  type: 'test'\n  ...\n# Subtest: lifecycle: accepted unreleased and separately evidenced release valid\nok 23 - lifecycle: accepted unreleased and separately evidenced release valid\n  ---\n  duration_ms: 0.1329\n  type: 'test'\n  ...\n# Subtest: lifecycle: valid READY to IN_PROGRESS and invalid DRAFT to COMPLETE\nok 24 - lifecycle: valid READY to IN_PROGRESS and invalid DRAFT to COMPLETE\n  ---\n  duration_ms: 0.0704\n  type: 'test'\n  ...\n# Subtest: lifecycle: unknown implementation rejected\nok 25 - lifecycle: unknown implementation rejected\n  ---\n  duration_ms: 0.0447\n  type: 'test'\n  ...\n# Subtest: navigation: workflow policy is consumed from its marked block\nok 26 - navigation: workflow policy is consumed from its marked block\n  ---\n  duration_ms: 0.1892\n  type: 'test'\n  ...\n# Subtest: navigation: missing policy fails closed\nok 27 - navigation: missing policy fails closed\n  ---\n  duration_ms: 0.1856\n  type: 'test'\n  ...\n# Subtest: metadata: implementation, owner review, release read independently\nok 28 - metadata: implementation, owner review, release read independently\n  ---\n  duration_ms: 0.2447\n  type: 'test'\n  ...\n# Subtest: metadata: legacy DRAFT record uses documented defaults\nok 29 - metadata: legacy DRAFT record uses documented defaults\n  ---\n  duration_ms: 0.1767\n  type: 'test'\n  ...\n# Subtest: navigation: actual record-storage anchors and template links resolve\nok 30 - navigation: actual record-storage anchors and template links resolve\n  ---\n  duration_ms: 3.8939\n  type: 'test'\n  ...\n# Subtest: navigation: README is branch-neutral and report has no machine path\nok 31 - navigation: README is branch-neutral and report has no machine path\n  ---\n  duration_ms: 0.6295\n  type: 'test'\n  ...\n# Subtest: main legacy readiness table is DRAFT without interpreting approval conditions as implementation\nok 32 - main legacy readiness table is DRAFT without interpreting approval conditions as implementation\n  ---\n  duration_ms: 0.2917\n  type: 'test'\n  ...\n# Subtest: legacy table without explicit status fails closed\nok 33 - legacy table without explicit status fails closed\n  ---\n  duration_ms: 0.1017\n  type: 'test'\n  ...\n# Subtest: structured table permits future explicit lifecycle status\nok 34 - structured table permits future explicit lifecycle status\n  ---\n  duration_ms: 0.0737\n  type: 'test'\n  ...\n1..34\n# tests 34\n# suites 0\n# pass 34\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 93.4939\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": ".\\mvnw.cmd -o -q verify",
+      "cwd": "backend",
+      "startedUtc": "2026-12-16T11:22:47.766Z",
+      "finishedUtc": "2026-12-16T11:22:56.109Z",
+      "exitCode": 0,
+      "output": "18:22:53.304 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 9.1.6.Final\r\n18:22:53.537 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.538 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.541 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 2 ms\r\n18:22:53.631 [main] ERROR com.jellyai.ApiErrors -- Server exception requestId=afe8cb15-9d04-4755-b343-b4751a418ce5 type=java.lang.IllegalStateException\r\njava.lang.RuntimeException: Exception details suppressed\r\n\tat com.jellyai.ApiErrorsTest.unexpectedFailureIsSafeAndCorrelatedWithoutSecretDetails(ApiErrorsTest.java:53)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)\r\n\tat org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)\r\n\tat org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)\r\n\tat org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)\r\n\tat org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)\r\n18:22:53.714 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.716 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.716 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:53.719 [main] ERROR com.jellyai.ApiErrors -- Server exception requestId=27a47cf1-a013-4e0d-8f22-0ae92f0ba2ee type=org.springframework.jdbc.BadSqlGrammarException\r\njava.lang.RuntimeException: Exception details suppressed\r\n\tat com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)\r\n\tat org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)\r\n\tat org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)\r\n\tat org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)\r\n\tat org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)\r\n18:22:53.729 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.730 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.730 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:53.733 [main] ERROR com.jellyai.ApiErrors -- Server exception requestId=243c81c3-3e8c-4f3d-8a84-081b983c0bca type=org.springframework.dao.DataIntegrityViolationException\r\njava.lang.RuntimeException: Exception details suppressed\r\n\tat com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)\r\n\tat org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)\r\n\tat org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)\r\n\tat org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)\r\n\tat org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)\r\n18:22:53.741 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.742 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.743 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:53.744 [main] ERROR com.jellyai.ApiErrors -- Server exception requestId=dd26c068-a454-4aaf-98cc-9c8ae751e8f2 type=org.springframework.dao.NonTransientDataAccessResourceException\r\njava.lang.RuntimeException: Exception details suppressed\r\n\tat com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)\r\n\tat org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)\r\n\tat org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)\r\n\tat org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)\r\n\tat org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)\r\n18:22:53.753 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.753 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.754 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms\r\n18:22:53.755 [main] ERROR com.jellyai.ApiErrors -- Server exception requestId=e85190be-0481-411c-a411-cd60e3f9fa3f type=org.springframework.jdbc.CannotGetJdbcConnectionException\r\njava.lang.RuntimeException: Exception details suppressed\r\n\tat com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:700)\r\n\tat org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:528)\r\n\tat org.junit.jupiter.engine.support.MethodReflectionUtils.invoke(MethodReflectionUtils.java:53)\r\n\tat org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:61)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:124)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:163)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:148)\r\n\tat org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:124)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:105)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:99)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:66)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:47)\r\n\tat org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:39)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:104)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:98)\r\n\tat org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invokeVoid(InterceptingExecutableInvoker.java:71)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$0(TestMethodTestDescriptor.java:219)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:215)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:157)\r\n\tat org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:176)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat java.base/java.util.ArrayList.forEach(ArrayList.java:1596)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)\r\n\tat org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)\r\n\tat org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)\r\n\tat org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)\r\n\tat org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)\r\n\tat org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)\r\n\tat org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)\r\n\tat org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)\r\n\tat org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)\r\n\tat org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)\r\n\tat org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)\r\n\tat org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)\r\n\tat org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)\r\n\tat org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)\r\n18:22:53.764 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.765 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.765 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:53.775 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.776 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.776 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:53.782 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.782 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.782 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:53.789 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:53.790 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:53.790 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:54.847 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:54.847 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:54.849 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms\r\n18:22:55.353 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:55.353 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:55.354 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:55.360 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:55.361 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:55.361 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\n18:22:55.377 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:55.377 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:55.378 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms\r\n18:22:55.383 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:55.384 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:55.385 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms\r\n18:22:55.390 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:55.390 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:55.391 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 1 ms\r\n18:22:55.395 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''\r\n18:22:55.396 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''\r\n18:22:55.396 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms\r\nMockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3\r\nOpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended\r\nWARNING: A Java agent has been loaded dynamically (C:\\Users\\Admin\\.m2\\repository\\net\\bytebuddy\\byte-buddy-agent\\1.18.17\\byte-buddy-agent-1.18.17.jar)\r\nWARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning\r\nWARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information\r\nWARNING: Dynamic loading of agents will be disallowed by default in a future release\r\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "node --test backend/src/test/fixture-safety.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:22:56.336Z",
+      "finishedUtc": "2026-12-16T11:22:56.668Z",
+      "exitCode": 0,
+      "output": "TAP version 13\n# Subtest: inherited datasource/profile/JVM overrides cannot redirect fixture application\nok 1 - inherited datasource/profile/JVM overrides cannot redirect fixture application\n  ---\n  duration_ms: 1.4167\n  type: 'test'\n  ...\n# Subtest: accepts an inspected, pinned, empty tmpfs PostgreSQL fixture\nok 2 - accepts an inspected, pinned, empty tmpfs PostgreSQL fixture\n  ---\n  duration_ms: 0.4049\n  type: 'test'\n  ...\n# Subtest: refuses wrong image tag\nok 3 - refuses wrong image tag\n  ---\n  duration_ms: 0.4213\n  type: 'test'\n  ...\n# Subtest: refuses wrong image identity\nok 4 - refuses wrong image identity\n  ---\n  duration_ms: 0.0956\n  type: 'test'\n  ...\n# Subtest: refuses wrong server version\nok 5 - refuses wrong server version\n  ---\n  duration_ms: 0.1078\n  type: 'test'\n  ...\n# Subtest: refuses host port mismatch\nok 6 - refuses host port mismatch\n  ---\n  duration_ms: 0.0972\n  type: 'test'\n  ...\n# Subtest: refuses public host binding\nok 7 - refuses public host binding\n  ---\n  duration_ms: 0.0784\n  type: 'test'\n  ...\n# Subtest: refuses additional public binding\nok 8 - refuses additional public binding\n  ---\n  duration_ms: 0.0798\n  type: 'test'\n  ...\n# Subtest: refuses persistent volume\nok 9 - refuses persistent volume\n  ---\n  duration_ms: 0.2083\n  type: 'test'\n  ...\n# Subtest: refuses bind mount\nok 10 - refuses bind mount\n  ---\n  duration_ms: 0.2612\n  type: 'test'\n  ...\n# Subtest: refuses missing tmpfs\nok 11 - refuses missing tmpfs\n  ---\n  duration_ms: 0.1496\n  type: 'test'\n  ...\n# Subtest: refuses wrong data directory\nok 12 - refuses wrong data directory\n  ---\n  duration_ms: 0.0814\n  type: 'test'\n  ...\n# Subtest: refuses wrong PGDATA\nok 13 - refuses wrong PGDATA\n  ---\n  duration_ms: 0.0588\n  type: 'test'\n  ...\n# Subtest: refuses non-ephemeral container\nok 14 - refuses non-ephemeral container\n  ---\n  duration_ms: 0.0498\n  type: 'test'\n  ...\n# Subtest: refuses wrong database identity\nok 15 - refuses wrong database identity\n  ---\n  duration_ms: 0.5743\n  type: 'test'\n  ...\n# Subtest: refuses wrong initialized database\nok 16 - refuses wrong initialized database\n  ---\n  duration_ms: 0.0805\n  type: 'test'\n  ...\n# Subtest: refuses preexisting relations\nok 17 - refuses preexisting relations\n  ---\n  duration_ms: 0.06\n  type: 'test'\n  ...\n# Subtest: refuses wrong role\nok 18 - refuses wrong role\n  ---\n  duration_ms: 0.0507\n  type: 'test'\n  ...\n# Subtest: refuses stopped container\nok 19 - refuses stopped container\n  ---\n  duration_ms: 0.0429\n  type: 'test'\n  ...\n# Subtest: refuses wrong fixture identity\nok 20 - refuses wrong fixture identity\n  ---\n  duration_ms: 0.0421\n  type: 'test'\n  ...\n# Subtest: refuses missing identity\nok 21 - refuses missing identity\n  ---\n  duration_ms: 0.0393\n  type: 'test'\n  ...\n# Subtest: refuses remote Docker daemon\nok 22 - refuses remote Docker daemon\n  ---\n  duration_ms: 0.0376\n  type: 'test'\n  ...\n# Subtest: refuses missing Docker endpoint\nok 23 - refuses missing Docker endpoint\n  ---\n  duration_ms: 0.035\n  type: 'test'\n  ...\n# Subtest: refuses missing mount inventory\nok 24 - refuses missing mount inventory\n  ---\n  duration_ms: 0.0385\n  type: 'test'\n  ...\n# Subtest: refuses invalid URL\nok 25 - refuses invalid URL\n  ---\n  duration_ms: 0.0353\n  type: 'test'\n  ...\n1..25\n# tests 25\n# suites 0\n# pass 25\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 71.0304\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "npm run typecheck",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-16T11:22:56.850Z",
+      "finishedUtc": "2026-12-16T11:22:58.176Z",
+      "exitCode": 0,
+      "output": "\n> jelly-ai-frontend@0.0.1 typecheck\n> tsc --noEmit\n\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-16T11:22:58.352Z",
+      "finishedUtc": "2026-12-16T11:23:01.121Z",
+      "exitCode": 0,
+      "output": "\n> jelly-ai-frontend@0.0.1 lint\n> eslint .\n\n\nE:\\jelly ai\\Jelly_AI_Design_Spec_v0.2\\frontend\\src\\main.tsx\n   34:10  warning  Fast refresh only works when a file has exports. Move your component(s) to a separate file  react-refresh/only-export-components\n  109:10  warning  Fast refresh only works when a file has exports. Move your component(s) to a separate file  react-refresh/only-export-components\n\n✖ 2 problems (0 errors, 2 warnings)\n\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "npm run build",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-16T11:23:01.292Z",
+      "finishedUtc": "2026-12-16T11:23:02.786Z",
+      "exitCode": 0,
+      "output": "\n> jelly-ai-frontend@0.0.1 build\n> tsc --noEmit && vite build\n\nvite v8.4.3 building client environment for production...\ntransforming...\n✓ 14 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                  0.28 kB │ gzip:  0.22 kB\ndist/assets/index-Cse1QDHz.js  193.27 kB │ gzip: 61.12 kB\n\n✓ built in 94ms\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "node --test tools/provider-probe/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:23:02.957Z",
+      "finishedUtc": "2026-12-16T11:23:03.345Z",
+      "exitCode": 0,
+      "output": "TAP version 13\n# Subtest: HTTP 400\nok 1 - HTTP 400\n  ---\n  duration_ms: 14.0894\n  type: 'test'\n  ...\n# Subtest: HTTP 401\nok 2 - HTTP 401\n  ---\n  duration_ms: 0.1232\n  type: 'test'\n  ...\n# Subtest: HTTP 429\nok 3 - HTTP 429\n  ---\n  duration_ms: 0.1324\n  type: 'test'\n  ...\n# Subtest: HTTP 500\nok 4 - HTTP 500\n  ---\n  duration_ms: 0.0724\n  type: 'test'\n  ...\n# Subtest: HTTP 503\nok 5 - HTTP 503\n  ---\n  duration_ms: 0.1119\n  type: 'test'\n  ...\n# Subtest: connection\nok 6 - connection\n  ---\n  duration_ms: 14.3407\n  type: 'test'\n  ...\n# Subtest: read\nok 7 - read\n  ---\n  duration_ms: 15.1406\n  type: 'test'\n  ...\n# Subtest: client cancellation\nok 8 - client cancellation\n  ---\n  duration_ms: 15.5826\n  type: 'test'\n  ...\n# Subtest: EOF without completion\nok 9 - EOF without completion\n  ---\n  duration_ms: 1.0731\n  type: 'test'\n  ...\n# Subtest: interruption after partial text\nok 10 - interruption after partial text\n  ---\n  duration_ms: 0.4103\n  type: 'test'\n  ...\n# Subtest: valid control\nok 11 - valid control\n  ---\n  duration_ms: 0.1276\n  type: 'test'\n  ...\n# Subtest: malformed JSON\nok 12 - malformed JSON\n  ---\n  duration_ms: 0.0769\n  type: 'test'\n  ...\n# Subtest: truncated JSON\nok 13 - truncated JSON\n  ---\n  duration_ms: 0.051\n  type: 'test'\n  ...\n# Subtest: missing required field\nok 14 - missing required field\n  ---\n  duration_ms: 0.0346\n  type: 'test'\n  ...\n# Subtest: invalid enum\nok 15 - invalid enum\n  ---\n  duration_ms: 0.0295\n  type: 'test'\n  ...\n# Subtest: unknown tool\nok 16 - unknown tool\n  ---\n  duration_ms: 0.1513\n  type: 'test'\n  ...\n# Subtest: invalid arguments\nok 17 - invalid arguments\n  ---\n  duration_ms: 0.0772\n  type: 'test'\n  ...\n# Subtest: multiple calls retain distinct IDs\nok 18 - multiple calls retain distinct IDs\n  ---\n  duration_ms: 0.0589\n  type: 'test'\n  ...\n# Subtest: missing usage is unknown\nok 19 - missing usage is unknown\n  ---\n  duration_ms: 0.0727\n  type: 'test'\n  ...\n# Subtest: complete stream, including CRLF split across chunks\nok 20 - complete stream, including CRLF split across chunks\n  ---\n  duration_ms: 20.0833\n  type: 'test'\n  ...\n# Subtest: malformed JSON before otherwise valid completion\nok 21 - malformed JSON before otherwise valid completion\n  ---\n  duration_ms: 1.3907\n  type: 'test'\n  ...\n# Subtest: provider error before otherwise valid completion\nok 22 - provider error before otherwise valid completion\n  ---\n  duration_ms: 0.3347\n  type: 'test'\n  ...\n# Subtest: missing [DONE]\nok 23 - missing [DONE]\n  ---\n  duration_ms: 0.2277\n  type: 'test'\n  ...\n# Subtest: truncated finish\nok 24 - truncated finish\n  ---\n  duration_ms: 0.3346\n  type: 'test'\n  ...\n# Subtest: unfinished trailing frame\nok 25 - unfinished trailing frame\n  ---\n  duration_ms: 0.2838\n  type: 'test'\n  ...\n# Subtest: data event after completion\nok 26 - data event after completion\n  ---\n  duration_ms: 0.3199\n  type: 'test'\n  ...\n# Subtest: disconnect after partial output\nok 27 - disconnect after partial output\n  ---\n  duration_ms: 0.3242\n  type: 'test'\n  ...\n# Subtest: wrong media type\nok 28 - wrong media type\n  ---\n  duration_ms: 0.7981\n  type: 'test'\n  ...\n1..28\n# tests 28\n# suites 0\n# pass 28\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 127.0617\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS with SIMULATED reliability fixtures"
+    },
+    {
+      "command": ".\\src\\test\\run-s1-01-acceptance.ps1 -BackendPort 8080 -Frontend http://127.0.0.1:5178 -Browser 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'",
+      "cwd": "backend",
+      "startedUtc": "2026-12-16T11:23:03.526Z",
+      "finishedUtc": "2026-12-16T11:23:54.366Z",
+      "exitCode": 0,
+      "output": "Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database\nFixture metadata: {\"containerId\":\"8c1d0761830affcaddcbe41c56ed5f3665837cce7265f7dff519ea2eeb6633e6\",\"image\":\"postgres:17.7\",\"imageId\":\"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4\",\"bindings\":{\"5432/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"55439\"}]},\"tmpfs\":{\"/var/lib/postgresql/data\":\"rw,size=256m\"},\"mounts\":[],\"autoRemove\":true,\"fixtureId\":\"642baee7-94f1-4ab3-a705-63165ffb9dd4\",\"state\":{\"database\":\"jelly_fixture_ce21ebe6757c479fb85054a848c23c27\",\"user\":\"postgres\",\"version\":\"170007\",\"dataDirectory\":\"/var/lib/postgresql/data\",\"relations\":0}}\nDatabase failure classification PASS: missing relation 500/non-retryable, real outage 503/retryable, recovery 200\nS1-01 browser PASS: invalid credentials, cleared password, login, reload, logout and anonymous reload\nS1-01 HTTP smoke PASS: atomic CLI, owner policy, session/CSRF, reload, logout, restart and throttle\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "node tools/verification/check-s1-docs.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:23:54.554Z",
+      "finishedUtc": "2026-12-16T11:23:54.844Z",
+      "exitCode": 0,
+      "output": "PASS: 41 Markdown documents; local/reference links/anchors, IDs, decision/task relations and template structure. HUMAN REVIEW REQUIRED: approval provenance/scope in prose, business semantics, duplicate rules, historical interpretation, range references and complex Markdown/YAML constructs.\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "git -c core.safecrlf=false diff --check",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:23:55.010Z",
+      "finishedUtc": "2026-12-16T11:23:55.258Z",
+      "exitCode": 0,
+      "output": "",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "git rev-parse HEAD main origin/main; git rev-list --left-right --count main...origin/main; git diff --cached --name-only",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:23:55.438Z",
+      "finishedUtc": "2026-12-16T11:23:55.763Z",
+      "exitCode": 0,
+      "output": "5f5db436874c628341fceb60bc74ab9a4a3ac79c\n5f5db436874c628341fceb60bc74ab9a4a3ac79c\ne335b46ddbb3f8be8165527df5f778ef164154f2\n0\t2\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    },
+    {
+      "command": "docker run --rm --network none --mount 'type=bind,source=C:\\Users\\Admin\\AppData\\Local\\Temp\\jelly-correction-scan-pgnbD0,target=/scan,readonly' zricethezav/gitleaks:v8.30.0 dir /scan --redact=100 --no-banner",
+      "cwd": ".",
+      "startedUtc": "2026-12-16T11:23:57.173Z",
+      "finishedUtc": "2026-12-16T11:23:58.328Z",
+      "exitCode": 0,
+      "output": "11:23AM INF scanned ~1010264 bytes (1.01 MB) in 490ms\n11:23AM INF no leaks found\n",
+      "sourceSnapshotUnchanged": true,
+      "classification": "EXECUTED PASS"
+    }
+  ],
+  "note": "Source hashes checked before/after each command. Manifest and this results file are generated metadata, not application inputs. No source edits after freeze. Product tests use synthetic data only.",
+  "backendJarSha256": "44134fb36ee203a36cd802a9530ff79879a54483439ba7bf417cf897c759679e",
+  "secretScanFileCount": 99,
+  "frontendArtifacts": [
+    {
+      "path": "frontend/dist/assets/index-Cse1QDHz.js",
+      "sha256": "ed6e2fc974e6ea417218ea153aa0242e3988facf3f7d3bb5a164c3406c0f4cc5"
+    }
+  ],
+  "changedFileCounts": {
+    "tracked": 27,
+    "untracked": 46
+  },
+  "changedFiles": {
+    "committed": "M\tAGENTS.md\nM\tREADME.md\nM\tdocs/IMPLEMENTATION_STATUS.md\nD\tdocs/engineering/AGENT_WALKTHROUGH.md\nM\tdocs/engineering/CONTEXT_GUIDE.md\nM\tdocs/engineering/DEVELOPMENT_WORKFLOW.md\nM\tdocs/engineering/ENGINEERING_STANDARDS.md\nD\tdocs/engineering/SPECIFICATION_ENGINEERING.md\nD\tdocs/engineering/TDD_WORKFLOW.md\nM\tdocs/engineering/TEST_STRATEGY.md\nD\tdocs/engineering/templates/CHANGE_IMPACT.md\nD\tdocs/engineering/templates/CONTEXT_MANIFEST.yaml\nD\tdocs/engineering/templates/HANDOFF.md\nD\tdocs/engineering/templates/TDD_INCREMENT.md\nM\tdocs/tasks/TASK_TEMPLATE.md\nD\tdocs/verification/ENGINEERING_REFACTOR_REPORT.md\nD\ttools/verification/check-s1-docs.mjs\nD\ttools/verification/doc-rules.mjs\nD\ttools/verification/doc-rules.test.mjs",
+    "staged": "",
+    "tracked": "M\tREADME.md\nM\tbackend/src/main/java/com/jellyai/JellyAiApplication.java\nM\tbackend/src/main/java/com/jellyai/SecurityConfiguration.java\nM\tbackend/src/main/resources/application-local.properties\nM\tbackend/src/main/resources/application.properties\nM\tbackend/src/test/java/com/jellyai/SecurityConfigurationTest.java\nM\tdocs/IMPLEMENTATION_STATUS.md\nD\tdocs/engineering/AGENT_WALKTHROUGH.md\nD\tdocs/engineering/SPECIFICATION_ENGINEERING.md\nD\tdocs/engineering/TDD_WORKFLOW.md\nM\tdocs/engineering/TEST_STRATEGY.md\nD\tdocs/engineering/templates/CHANGE_IMPACT.md\nD\tdocs/engineering/templates/CONTEXT_MANIFEST.yaml\nD\tdocs/engineering/templates/HANDOFF.md\nD\tdocs/engineering/templates/TDD_INCREMENT.md\nM\tdocs/specs/jelly_ai_design_v02/00_README.md\nM\tdocs/specs/jelly_ai_design_v02/07_DATA_ARCHITECTURE.md\nM\tdocs/specs/jelly_ai_design_v02/08_API_TOOL_CONTRACTS.md\nM\tdocs/tasks/S1-01_PRIVATE_AUTH_TIMELINE.md\nM\tdocs/tasks/S1_DECISION_REGISTER.md\nM\tdocs/tasks/S1_WALKING_SKELETON.md\nD\tdocs/verification/ENGINEERING_REFACTOR_REPORT.md\nM\tfrontend/src/main.tsx\nM\tfrontend/vite.config.ts\nD\ttools/verification/check-s1-docs.mjs\nD\ttools/verification/doc-rules.mjs\nD\ttools/verification/doc-rules.test.mjs",
+    "untracked": [
+      "backend/src/main/java/com/jellyai/ApiErrors.java",
+      "backend/src/main/java/com/jellyai/LoginThrottle.java",
+      "backend/src/main/java/com/jellyai/OwnerApi.java",
+      "backend/src/main/java/com/jellyai/OwnerProvisioning.java",
+      "backend/src/main/java/com/jellyai/account/Accounts.java",
+      "backend/src/main/java/com/jellyai/conversation/Timelines.java",
+      "backend/src/main/resources/db/migration/V1__owner_timeline.sql",
+      "backend/src/test/fixture-safety.mjs",
+      "backend/src/test/fixture-safety.test.mjs",
+      "backend/src/test/java/com/jellyai/ApiErrorsTest.java",
+      "backend/src/test/java/com/jellyai/DeploymentSecurityTest.java",
+      "backend/src/test/java/com/jellyai/LoginThrottleTest.java",
+      "backend/src/test/java/com/jellyai/OwnerApiTest.java",
+      "backend/src/test/run-s1-01-acceptance.ps1",
+      "backend/src/test/s1-01-browser.mjs",
+      "backend/src/test/s1-01-smoke.mjs",
+      "docs/engineering/AGENT_WALKTHROUGH.md",
+      "docs/engineering/SPECIFICATION_ENGINEERING.md",
+      "docs/engineering/TDD_WORKFLOW.md",
+      "docs/engineering/templates/CHANGE_IMPACT.md",
+      "docs/engineering/templates/CONTEXT_MANIFEST.yaml",
+      "docs/engineering/templates/HANDOFF.md",
+      "docs/engineering/templates/TDD_INCREMENT.md",
+      "docs/tasks/S1-02_READINESS_REVIEW.md",
+      "docs/verification/ENGINEERING_REFACTOR_REPORT.md",
+      "docs/verification/S1-01/CHANGE_IMPACT.md",
+      "docs/verification/S1-01/CONTEXT_MANIFEST.yaml",
+      "docs/verification/S1-01/FINAL_VERIFICATION.json",
+      "docs/verification/S1-01/FINAL_VERIFICATION.md",
+      "docs/verification/S1-01/HANDOFF.md",
+      "docs/verification/S1-01/RECONCILIATION.md",
+      "docs/verification/S1-01/SOURCE_MANIFEST.json",
+      "docs/verification/S1-01/TDD_INCREMENTS.md",
+      "docs/verification/S1-01/TRACEABILITY.md",
+      "docs/verification/S1-01_F5_CHECKER_EVIDENCE.json",
+      "docs/verification/S1-01_FINAL_VERIFICATION.json",
+      "docs/verification/S1-01_IMPLEMENTATION.md",
+      "docs/verification/S1-01_SOURCE_MANIFEST.json",
+      "docs/verification/history/S1-01_F1-F4_FINAL_VERIFICATION.json",
+      "docs/verification/history/S1-01_F1-F4_SOURCE_MANIFEST.json",
+      "docs/verification/history/S1-01_F5_GATE_FINAL_VERIFICATION.json",
+      "docs/verification/history/S1-01_F5_GATE_SOURCE_MANIFEST.json",
+      "tools/verification/check-s1-docs.mjs",
+      "tools/verification/doc-rules.mjs",
+      "tools/verification/doc-rules.test.mjs",
+      "tools/verification/verify-s1.mjs"
+    ]
+  },
+  "inheritedEvidence": [
+    {
+      "path": "docs/verification/history/S1-01_F1-F4_FINAL_VERIFICATION.json",
+      "status": "HISTORICAL ONLY, not counted as current PASS"
+    },
+    {
+      "path": "docs/verification/history/S1-01_F5_GATE_FINAL_VERIFICATION.json",
+      "status": "Earlier F5 gate before readiness document; NOT counted as final snapshot PASS"
+    }
+  ],
+  "testCoverage": {
+    "backend": "Actual Maven execution",
+    "fixtureSafety": "Actual deterministic tests",
+    "postgresHttpBrowser": "Actual execution using dedicated inspected tmpfs fixture",
+    "offlineProvider": "Actual parser tests and SIMULATED reliability fixtures; no live provider",
+    "realProvider": "NOT RUN: prohibited",
+    "realPersonalData": "BLOCKED: owner data gate",
+    "productionDeployment": "NOT RUN: outside synthetic S1-01 scope"
+  },
+  "protectedFileComparison": {
+    "status": "PASS",
+    "recoverySnapshot": "2026-12-16T11-17-01-386Z",
+    "count": 58,
+    "files": [
+      {
+        "path": "backend/.mvn/wrapper/maven-wrapper.properties",
+        "beforeSha256": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931",
+        "afterSha256": "1f3cf0a7111d2b54736d1f89d7e93f1f143f8b3d5a58a5bb46e3b60b3eebd931"
+      },
+      {
+        "path": "backend/mvnw",
+        "beforeSha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02",
+        "afterSha256": "cae96cef89ebea3531221f4ae17c23cf8edf67d00eae8306d4186ae1bbed4d02"
+      },
+      {
+        "path": "backend/mvnw.cmd",
+        "beforeSha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c",
+        "afterSha256": "46eedb8419bd14fe70d5bb2916d7b6f51806e51b39d5b76a42610384ca929c1c"
+      },
+      {
+        "path": "backend/pom.xml",
+        "beforeSha256": "68452e65077139382f0fbcaf8249cdd092630fbbd7a8870ece3e410505774ac7",
+        "afterSha256": "68452e65077139382f0fbcaf8249cdd092630fbbd7a8870ece3e410505774ac7"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/ApiErrors.java",
+        "beforeSha256": "7c7b2610f07be1b0d7d342b0b31b2b981bd0dbbe0f1943328a78df81861b8dfc",
+        "afterSha256": "7c7b2610f07be1b0d7d342b0b31b2b981bd0dbbe0f1943328a78df81861b8dfc"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/JellyAiApplication.java",
+        "beforeSha256": "88992d0584546c9c1799db83a732c60a6111e65b109dc2dee8a2dad76c99c61d",
+        "afterSha256": "88992d0584546c9c1799db83a732c60a6111e65b109dc2dee8a2dad76c99c61d"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/LoginThrottle.java",
+        "beforeSha256": "faf62fc4f6b705c645750aa9603d5ea9050280ddb405cd1f277a9523290d00e5",
+        "afterSha256": "faf62fc4f6b705c645750aa9603d5ea9050280ddb405cd1f277a9523290d00e5"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/OwnerApi.java",
+        "beforeSha256": "db4061a88788bd48820cb44dfb91307eddff6c1e2033a01be2540813f05ce805",
+        "afterSha256": "db4061a88788bd48820cb44dfb91307eddff6c1e2033a01be2540813f05ce805"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/OwnerProvisioning.java",
+        "beforeSha256": "50029e5f0fa7e361b8faca115fd722a7ac62222d746b874d1300c77e3de05766",
+        "afterSha256": "50029e5f0fa7e361b8faca115fd722a7ac62222d746b874d1300c77e3de05766"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/SecurityConfiguration.java",
+        "beforeSha256": "82cc116e661d52c4a663b97b3a923f8979420286f36de5dd6e1445374f89a5fe",
+        "afterSha256": "82cc116e661d52c4a663b97b3a923f8979420286f36de5dd6e1445374f89a5fe"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/account/Accounts.java",
+        "beforeSha256": "8423bff6bf668eac9c053895f1605a133d482acde6d2d59f2267915f9cc3a107",
+        "afterSha256": "8423bff6bf668eac9c053895f1605a133d482acde6d2d59f2267915f9cc3a107"
+      },
+      {
+        "path": "backend/src/main/java/com/jellyai/conversation/Timelines.java",
+        "beforeSha256": "9bf3048761428d1583475821dc3fa9a0ab10d62005a285765af9f0e067472d4f",
+        "afterSha256": "9bf3048761428d1583475821dc3fa9a0ab10d62005a285765af9f0e067472d4f"
+      },
+      {
+        "path": "backend/src/main/resources/application-local.properties",
+        "beforeSha256": "4e20394526aac968d2f9459f0c6456578afe5114936fee1a0012f62547979666",
+        "afterSha256": "4e20394526aac968d2f9459f0c6456578afe5114936fee1a0012f62547979666"
+      },
+      {
+        "path": "backend/src/main/resources/application.properties",
+        "beforeSha256": "119f94e11f8ec362dc2c0bb4dda3579c5ddbced55e27137f0cf5d9e1cffca765",
+        "afterSha256": "119f94e11f8ec362dc2c0bb4dda3579c5ddbced55e27137f0cf5d9e1cffca765"
+      },
+      {
+        "path": "backend/src/main/resources/db/migration/V1__owner_timeline.sql",
+        "beforeSha256": "1aaad22c2c266f0aa6f9a6d8cca7d7b05cee7a9b9f566c56329f99ff0253522c",
+        "afterSha256": "1aaad22c2c266f0aa6f9a6d8cca7d7b05cee7a9b9f566c56329f99ff0253522c"
+      },
+      {
+        "path": "backend/src/test/fixture-safety.mjs",
+        "beforeSha256": "e6c2ba108731ccb3b6fbf560446972b4a638728aaa56fec0674e30ff84ca3b37",
+        "afterSha256": "e6c2ba108731ccb3b6fbf560446972b4a638728aaa56fec0674e30ff84ca3b37"
+      },
+      {
+        "path": "backend/src/test/fixture-safety.test.mjs",
+        "beforeSha256": "dfa42c770054ffc19608d63b85966b59828e7922393eec473345c1a8dab696c5",
+        "afterSha256": "dfa42c770054ffc19608d63b85966b59828e7922393eec473345c1a8dab696c5"
+      },
+      {
+        "path": "backend/src/test/java/com/jellyai/ApiErrorsTest.java",
+        "beforeSha256": "c7adf16c21295856e435a88fb37788b98ce45c48a50c11b56438f7ef536a7ccf",
+        "afterSha256": "c7adf16c21295856e435a88fb37788b98ce45c48a50c11b56438f7ef536a7ccf"
+      },
+      {
+        "path": "backend/src/test/java/com/jellyai/DeploymentSecurityTest.java",
+        "beforeSha256": "b0c4d59b1e786dde060b8bf340c41b6c1a093533cbc9970952a4f98e60d0f6a5",
+        "afterSha256": "b0c4d59b1e786dde060b8bf340c41b6c1a093533cbc9970952a4f98e60d0f6a5"
+      },
+      {
+        "path": "backend/src/test/java/com/jellyai/LoginThrottleTest.java",
+        "beforeSha256": "22b426574634eb16ebd3b566bec6c1a4dd1460a4eec5bebf4dedab56f8269092",
+        "afterSha256": "22b426574634eb16ebd3b566bec6c1a4dd1460a4eec5bebf4dedab56f8269092"
+      },
+      {
+        "path": "backend/src/test/java/com/jellyai/OwnerApiTest.java",
+        "beforeSha256": "a25871ee1c6819a2eeef603e5723c48cd441b25a618238b9f5fdb1847ffbea7c",
+        "afterSha256": "a25871ee1c6819a2eeef603e5723c48cd441b25a618238b9f5fdb1847ffbea7c"
+      },
+      {
+        "path": "backend/src/test/java/com/jellyai/SecurityConfigurationTest.java",
+        "beforeSha256": "c59aa7edbe3d8972467b033dbcd16d4cab99079d06d095acf23c746a98e49e71",
+        "afterSha256": "c59aa7edbe3d8972467b033dbcd16d4cab99079d06d095acf23c746a98e49e71"
+      },
+      {
+        "path": "backend/src/test/run-s1-01-acceptance.ps1",
+        "beforeSha256": "e33a03b765019b8deb6a53a244e3336433ae7281402cff806f5a6a4f3604dc38",
+        "afterSha256": "e33a03b765019b8deb6a53a244e3336433ae7281402cff806f5a6a4f3604dc38"
+      },
+      {
+        "path": "backend/src/test/s1-01-browser.mjs",
+        "beforeSha256": "debb7ece4b4a120aabc1046fec36b440d1f3874eea3bb42886370ba1ec6b2dfb",
+        "afterSha256": "debb7ece4b4a120aabc1046fec36b440d1f3874eea3bb42886370ba1ec6b2dfb"
+      },
+      {
+        "path": "backend/src/test/s1-01-smoke.mjs",
+        "beforeSha256": "d16f0f7fa9fb8fdc0af2be25a503796abe26ceb81a2add5b299553a7fa3ff091",
+        "afterSha256": "d16f0f7fa9fb8fdc0af2be25a503796abe26ceb81a2add5b299553a7fa3ff091"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/00_README.md",
+        "beforeSha256": "e2772cfbbbec24f711f9e71f8328641669e4c244d1e46e17ebaab83aaf8a2cba",
+        "afterSha256": "e2772cfbbbec24f711f9e71f8328641669e4c244d1e46e17ebaab83aaf8a2cba"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/01_PRODUCT_FOUNDATION.md",
+        "beforeSha256": "0ba15540ba5d28fc582a8bb66f55786ab65df598c1fb22c2ac7254c752255415",
+        "afterSha256": "0ba15540ba5d28fc582a8bb66f55786ab65df598c1fb22c2ac7254c752255415"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/02_CHARACTER_BEHAVIOR.md",
+        "beforeSha256": "5c4ed3388df4a5d01206c8dc8bd0ca7060521d585ce6abf344a45f575c5cfe4b",
+        "afterSha256": "5c4ed3388df4a5d01206c8dc8bd0ca7060521d585ce6abf344a45f575c5cfe4b"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/03_DOMAIN_MODEL.md",
+        "beforeSha256": "8ce1c3a1e565129ef34b49cb9de37f4d17753cd5dc356d0cd7dff64a0d199e64",
+        "afterSha256": "8ce1c3a1e565129ef34b49cb9de37f4d17753cd5dc356d0cd7dff64a0d199e64"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/04_SYSTEM_ARCHITECTURE.md",
+        "beforeSha256": "447db053c8c61c19b8ac182d25787a0172033b88cd465255f8f82361c550dc13",
+        "afterSha256": "447db053c8c61c19b8ac182d25787a0172033b88cd465255f8f82361c550dc13"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/05_MEMORY_ARCHITECTURE.md",
+        "beforeSha256": "bbcdcfef59458e46d277ad3a9f115d340d3e0c007c721ba0a21655b1ce7b1378",
+        "afterSha256": "bbcdcfef59458e46d277ad3a9f115d340d3e0c007c721ba0a21655b1ce7b1378"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/06_CONTEXT_ENGINEERING.md",
+        "beforeSha256": "f05e96e358485e9a39dfb1ed97f149c7e32faf0a4da987b773e555d98c9e032a",
+        "afterSha256": "f05e96e358485e9a39dfb1ed97f149c7e32faf0a4da987b773e555d98c9e032a"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/07_DATA_ARCHITECTURE.md",
+        "beforeSha256": "1c70f79993104929583d2ce801cb1485dbd469733ebd9d4bbd1924c3046a07df",
+        "afterSha256": "1c70f79993104929583d2ce801cb1485dbd469733ebd9d4bbd1924c3046a07df"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/08_API_TOOL_CONTRACTS.md",
+        "beforeSha256": "6d465539eb1a6c003ea7cef5d65601278f74a8ed27a2f143cd3cf6cbe2fc7695",
+        "afterSha256": "6d465539eb1a6c003ea7cef5d65601278f74a8ed27a2f143cd3cf6cbe2fc7695"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/09_SECURITY_RELIABILITY.md",
+        "beforeSha256": "d514dc122b3a43229a1693ac1f6a86264f4edd868790391092adbc5e7a711d34",
+        "afterSha256": "d514dc122b3a43229a1693ac1f6a86264f4edd868790391092adbc5e7a711d34"
+      },
+      {
+        "path": "docs/specs/jelly_ai_design_v02/10_IMPLEMENTATION_PREPARATION.md",
+        "beforeSha256": "ca434272897564d325e6ebfe7db0b31eb84429eea6b78bb2eb455813f8774829",
+        "afterSha256": "ca434272897564d325e6ebfe7db0b31eb84429eea6b78bb2eb455813f8774829"
+      },
+      {
+        "path": "docs/verification/S0.2_PROVIDER_CAPABILITIES.md",
+        "beforeSha256": "8aae881620e70365887f42caa84681b72beaf649d4f0275a90a7486dda4b5586",
+        "afterSha256": "8aae881620e70365887f42caa84681b72beaf649d4f0275a90a7486dda4b5586"
+      },
+      {
+        "path": "docs/verification/S0.3_FOUNDATION_REVIEW.md",
+        "beforeSha256": "fc1974fc46c1ed9a71cdba5de55542b76f606749ffd93120eb0a4a79cfe6ce0f",
+        "afterSha256": "fc1974fc46c1ed9a71cdba5de55542b76f606749ffd93120eb0a4a79cfe6ce0f"
+      },
+      {
+        "path": "docs/verification/S1-01_F5_CHECKER_EVIDENCE.json",
+        "beforeSha256": "f923eacd0d6370bbac8195344b59f718ae04ccf07c35a7a6678bf67021a3c843",
+        "afterSha256": "f923eacd0d6370bbac8195344b59f718ae04ccf07c35a7a6678bf67021a3c843"
+      },
+      {
+        "path": "docs/verification/S1-01_FINAL_VERIFICATION.json",
+        "beforeSha256": "f8979778bc9aa07494d04940a5bf74a2aed8be993dac0004a50851d286e89b59",
+        "afterSha256": "f8979778bc9aa07494d04940a5bf74a2aed8be993dac0004a50851d286e89b59"
+      },
+      {
+        "path": "docs/verification/S1-01_IMPLEMENTATION.md",
+        "beforeSha256": "e3ac8f8934bc68a09e649bb011f6b795dec1a34eefb987738c72eaf67d0673ef",
+        "afterSha256": "e3ac8f8934bc68a09e649bb011f6b795dec1a34eefb987738c72eaf67d0673ef"
+      },
+      {
+        "path": "docs/verification/S1-01_SOURCE_MANIFEST.json",
+        "beforeSha256": "bf7f893023b712544f584478daeedf58bf1cd8a76f56832c181740b28d4f640f",
+        "afterSha256": "bf7f893023b712544f584478daeedf58bf1cd8a76f56832c181740b28d4f640f"
+      },
+      {
+        "path": "docs/verification/history/S1-01_F1-F4_FINAL_VERIFICATION.json",
+        "beforeSha256": "f1287c6d501366cede2918473fea40065ba1279599347587f228d5f8d77dab35",
+        "afterSha256": "f1287c6d501366cede2918473fea40065ba1279599347587f228d5f8d77dab35"
+      },
+      {
+        "path": "docs/verification/history/S1-01_F1-F4_SOURCE_MANIFEST.json",
+        "beforeSha256": "3725c199bbf87a4a33fc0d026546d912fff543874039165d5ab0040568aa20d6",
+        "afterSha256": "3725c199bbf87a4a33fc0d026546d912fff543874039165d5ab0040568aa20d6"
+      },
+      {
+        "path": "docs/verification/history/S1-01_F5_GATE_FINAL_VERIFICATION.json",
+        "beforeSha256": "8e1bcceccce28d3077b7c05185661377b1f80ee5bfc5f13c757d7adabe4b78fd",
+        "afterSha256": "8e1bcceccce28d3077b7c05185661377b1f80ee5bfc5f13c757d7adabe4b78fd"
+      },
+      {
+        "path": "docs/verification/history/S1-01_F5_GATE_SOURCE_MANIFEST.json",
+        "beforeSha256": "6c844607c8f3aa2edb8fb41df8b4a07ebcd2ff403f69b2841b1ffc6d5a600071",
+        "afterSha256": "6c844607c8f3aa2edb8fb41df8b4a07ebcd2ff403f69b2841b1ffc6d5a600071"
+      },
+      {
+        "path": "frontend/eslint.config.js",
+        "beforeSha256": "ffdbddaf6ed0cf05cf43e854efb08ba4c851612d828b67ae2eb17666b1b20c67",
+        "afterSha256": "ffdbddaf6ed0cf05cf43e854efb08ba4c851612d828b67ae2eb17666b1b20c67"
+      },
+      {
+        "path": "frontend/index.html",
+        "beforeSha256": "0ecc1b54e70712dd09fa5b23a63ab7f6c000c0ff4acb75d4c8ac48108bafdf38",
+        "afterSha256": "0ecc1b54e70712dd09fa5b23a63ab7f6c000c0ff4acb75d4c8ac48108bafdf38"
+      },
+      {
+        "path": "frontend/package-lock.json",
+        "beforeSha256": "9fdac3ffb292082eeee2c0a454357e1f15f24dc20af5cbffa0c790fc74e60167",
+        "afterSha256": "9fdac3ffb292082eeee2c0a454357e1f15f24dc20af5cbffa0c790fc74e60167"
+      },
+      {
+        "path": "frontend/package.json",
+        "beforeSha256": "61732a31b1fe9ac1ad8c9c4c7cb8ef1d50e678a5a744ff72920349de42fff563",
+        "afterSha256": "61732a31b1fe9ac1ad8c9c4c7cb8ef1d50e678a5a744ff72920349de42fff563"
+      },
+      {
+        "path": "frontend/src/main.tsx",
+        "beforeSha256": "b4b79b722d6368a4aae51d04f327af734ae98a27147b9ba7c6ddc0553669e7bc",
+        "afterSha256": "b4b79b722d6368a4aae51d04f327af734ae98a27147b9ba7c6ddc0553669e7bc"
+      },
+      {
+        "path": "frontend/tsconfig.json",
+        "beforeSha256": "7b5cbbf8c300311439d5eac0e455149ced6780a340bb0fc7c5dcc601aad4b211",
+        "afterSha256": "7b5cbbf8c300311439d5eac0e455149ced6780a340bb0fc7c5dcc601aad4b211"
+      },
+      {
+        "path": "frontend/vite.config.ts",
+        "beforeSha256": "0fa3e8890f88931e3d9b44a91800f546d68be623478bcf5e235a321274e99c5a",
+        "afterSha256": "0fa3e8890f88931e3d9b44a91800f546d68be623478bcf5e235a321274e99c5a"
+      },
+      {
+        "path": "tools/provider-probe/README.md",
+        "beforeSha256": "c78657838bccd908872e4d38425e6dbf5bf8bbacab2976da9056f6631e5a2a82",
+        "afterSha256": "c78657838bccd908872e4d38425e6dbf5bf8bbacab2976da9056f6631e5a2a82"
+      },
+      {
+        "path": "tools/provider-probe/probe.mjs",
+        "beforeSha256": "a443682f2e376a3d4d0a31321dc59d7eef0903519d28d567b784962c68d06e63",
+        "afterSha256": "a443682f2e376a3d4d0a31321dc59d7eef0903519d28d567b784962c68d06e63"
+      },
+      {
+        "path": "tools/provider-probe/reliability.test.mjs",
+        "beforeSha256": "2c5a5d68e9b9fd4fbaf0c569e2342a2acb2f96bf1ae5360f71402bbc8e119a3f",
+        "afterSha256": "2c5a5d68e9b9fd4fbaf0c569e2342a2acb2f96bf1ae5360f71402bbc8e119a3f"
+      },
+      {
+        "path": "tools/provider-probe/stream.mjs",
+        "beforeSha256": "e616df407c20b51a1042436183b8fe9de926ba955dbe7051b6d628a466eac715",
+        "afterSha256": "e616df407c20b51a1042436183b8fe9de926ba955dbe7051b6d628a466eac715"
+      },
+      {
+        "path": "tools/provider-probe/stream.test.mjs",
+        "beforeSha256": "25800d2860991684310256ee31538bdb8fe198a22922be74b19d5fbcc1fe2d41",
+        "afterSha256": "25800d2860991684310256ee31538bdb8fe198a22922be74b19d5fbcc1fe2d41"
+      }
+    ]
+  },
+  "contextSourcesCompared": 29,
+  "finishedUtc": "2026-12-16T11:23:58.771Z",
+  "exactFrozenSourceVerified": true,
+  "stagedFiles": ""
+}

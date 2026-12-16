@@ -1,0 +1,13 @@
+# S1-01 reviewed publication handoff
+
+Purpose: final technical owner review. Authority: work/evidence, not acceptance.
+
+- Lifecycle: implementation COMPLETE; owner review PENDING; release NOT_RELEASED. S1-02 DRAFT. Final technical gate requires PASS in this run's FINAL_VERIFICATION.json and zero unresolved blocking/major findings in RE_REVIEW.json.
+- Branch: feat/s1-01-private-auth-timeline-reviewed; based on latest origin/main e335b46ddbb3f8be8165527df5f778ef164154f2. The original feature checkout remains at 5f5db436874c628341fceb60bc74ab9a4a3ac79c with its exact index/status/97 candidate files preserved.
+- [Context](CONTEXT_MANIFEST.yaml), [impact](CHANGE_IMPACT.md), [independent findings](INDEPENDENT_REVIEW.md), [TDD applicability](TDD_INCREMENTS.md), [actual verification](FINAL_VERIFICATION.md). Effective D12/D13 remain scoped to synthetic S1/S1-01 in existing task/register.
+- Completed: isolated current-main reconstruction, byte-preservation correction, current publication metadata, independent source review, current full regression, secret/boundary checks and authorized review-branch publication after gates. Actual final commit/remote state is in external PUBLISH_RECEIPT.json, which is not self-referential source content. No main merge.
+- Exact changes: external PUBLICATION_INVENTORY.json lists paths/statuses/before-after hashes and complete final review patch. SOURCE_MANIFEST.json fingerprints all current tracked/nonignored inputs except explicitly generated current-run metadata. Previous S1-01 historical evidence remains unchanged and is not current PASS.
+- Source freshness: recheck all source hashes, remote baseline and Git tree on resumption. Raw candidate hashes and committed blob hashes are distinct when Git normalizes EOL; external receipt records/checks this explicitly.
+- Functional/security coverage: approved auth and empty timeline only. Atomicity, real concurrency, isolation, credentials, session/CSRF/throttle, canonical errors/outage recovery, frontend reload/logout and restart preservation use executable assertions. AT-05/06/22 stay PARTIAL; actual foreign lookup, populated history, provider privacy/full future surfaces unverified.
+- Debt: synchronized throttle serializes BCrypt/DB checks; in-memory session/throttle reset on restart; no exhaustive frontend accessibility/components or deployment proxy/TLS acceptance. Tooling warnings and historical RED deviation retained. Real data BLOCKED; live LLM NOT RUN.
+- Pending owner action: final acceptance and any subsequent main merge authorization. This request authorizes stage/commit/push of this branch after gates only. No S1-02 or pilot execution/import.

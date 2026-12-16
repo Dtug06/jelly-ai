@@ -1,16 +1,86 @@
 package com.jellyai;
 
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.security.web.csrf.CsrfFilter;
+import org.springframework.security.web.csrf.CsrfException;
+import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 
 @Configuration
+@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 class SecurityConfiguration {
     @Bean
-    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        return http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/actuator/health").permitAll()
-                .anyRequest().denyAll()).build();
+    SecurityFilterChain securityFilterChain(HttpSecurity http, Environment environment) throws Exception {
+        boolean local = environment.acceptsProfiles(Profiles.of("local"));
+        return http
+                .securityContext(config -> config.securityContextRepository(sessionContexts()))
+                .requestCache(cache -> cache.disable())
+                .logout(logout -> logout.disable())
+                .csrf(csrf -> csrf.csrfTokenRepository(csrfTokens()))
+                .addFilterBefore((request, response, chain) -> {
+                    var httpRequest = (HttpServletRequest) request;
+                    var httpResponse = (jakarta.servlet.http.HttpServletResponse) response;
+                    if (httpRequest.getRequestURI().startsWith("/api/v1/") && !httpRequest.isSecure()
+                            && !(local && isLoopback(httpRequest.getRemoteAddr()))) {
+                        ApiErrors.write(httpResponse, 403, "HTTPS_REQUIRED", "HTTPS required");
+                        return;
+                    }
+                    var authentication = SecurityContextHolder.getContext().getAuthentication();
+                    if ("POST".equals(httpRequest.getMethod())
+                            && "/api/v1/auth/logout".equals(httpRequest.getRequestURI())
+                            && (authentication == null || authentication instanceof AnonymousAuthenticationToken
+                                || !authentication.isAuthenticated())) {
+                        ApiErrors.write(httpResponse, 401, "UNAUTHENTICATED", "Authentication required");
+                        return;
+                    }
+                    chain.doFilter(request, response);
+                }, CsrfFilter.class)
+                .exceptionHandling(errors -> errors
+                        .authenticationEntryPoint((request, response, exception) -> {
+                            String path = request.getRequestURI();
+                            if (path.equals("/api/v1/me") || path.equals("/api/v1/chat/messages")) {
+                                ApiErrors.write(response, 401, "UNAUTHENTICATED", "Authentication required");
+                            } else {
+                                ApiErrors.write(response, 403, "FORBIDDEN", "Access denied");
+                            }
+                        })
+                        .accessDeniedHandler((request, response, exception) -> {
+                            if (exception instanceof CsrfException) {
+                                ApiErrors.write(response, 403, "CSRF_INVALID", "Invalid CSRF token");
+                            } else {
+                                ApiErrors.write(response, 403, "FORBIDDEN", "Access denied");
+                            }
+                        }))
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/actuator/health", "/api/v1/csrf").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/me", "/api/v1/chat/messages").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/auth/logout").authenticated()
+                        .anyRequest().denyAll())
+                .build();
+    }
+
+    @Bean
+    HttpSessionCsrfTokenRepository csrfTokens() {
+        return new HttpSessionCsrfTokenRepository();
+    }
+
+    @Bean
+    HttpSessionSecurityContextRepository sessionContexts() {
+        return new HttpSessionSecurityContextRepository();
+    }
+
+    private boolean isLoopback(String address) {
+        return address.equals("127.0.0.1") || address.equals("::1") || address.equals("0:0:0:0:0:0:0:1");
     }
 }
