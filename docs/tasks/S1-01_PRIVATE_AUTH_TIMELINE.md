@@ -1,10 +1,11 @@
 # S1-01 — Private owner authentication and one timeline
 
 Implementation: COMPLETE
-Owner review: PENDING
+Owner review: ACCEPTED
 Release: NOT_RELEASED
+Owner approval evidence: [Scoped owner acceptance, 2026-12-16 19:32 Vietnam](../verification/S1-01/runs/owner-closure/OWNER_ACCEPTANCE.md)
 
-Lifecycle values are defined in the [workflow](../engineering/DEVELOPMENT_WORKFLOW.md#canonical-task-lifecycle). No owner acceptance or release is inferred.
+Lifecycle values are defined in the [workflow](../engineering/DEVELOPMENT_WORKFLOW.md#canonical-task-lifecycle). Owner acceptance is explicit and scoped in the evidence above; no release is implied.
 
 ## Owner-approved S1-01 scope
 
@@ -51,7 +52,7 @@ These examples predate owner approval. The approved S1-01 scope and canonical co
 | Empty history and reload | GET `/chat/messages?limit=20` twice as authenticated owner | Illustrative 200 `{"items":[],"nextCursor":null}`. Confirm collection shape/cursor semantics and initialization route before coding. |
 | Concurrent timeline initialization | Trigger the approved initialization entry point twice for the same owner, synchronized with a barrier | One committed owner timeline. Both successful requests observe that timeline; rollback on failed initialization. No model dispatch from history GET. |
 
-## Acceptance status — 2026-12-16
+## Historical pre-acceptance status — 2026-12-16
 
 Approved S1-01 implementation is complete for owner review. See [behavior traceability, execution results and DoD](../verification/S1-01_IMPLEMENTATION.md). Missing historical per-behavior RED evidence is a process deviation explicitly accepted by the owner in the Complete Implementation & Acceptance request; it is not described as test-first development. New /me bug fix retains actual RED/GREEN evidence. Product AT-05/06/22 coverage remains partial. No S1-02, commit, push or merge is authorized by this status.
 
@@ -59,6 +60,10 @@ Approved S1-01 implementation is complete for owner review. See [behavior tracea
 
 The owner accepted architecture and functional scope and authorized these targeted corrections: inspected tmpfs-only fixture preflight before Flyway/destructive SQL; explicit database error classification; safe correlated fallback; and traceability restricted to actual routes. Acceptance remains partial AT-05/06/22. For S1-02, anonymous protected mutations such as POST /api/v1/chat/turns must receive authentication denial before CSRF validation. The current pre-CSRF implementation explicitly handles logout only; S1-02 must extend/test the protected mutation boundary when its routes are approved. No S1-02 route is implemented here.
 
-## Reconciled final owner review
+## Historical reconciled review submission
 
 Current publication-candidate results, source identity, effective context and limits are in [S1-01 publication handoff](../verification/S1-01/runs/publication-review/HANDOFF.md). The [prior reconciled run](../verification/S1-01/HANDOFF.md), earlier acceptance and F1–F5 evidence remain historical and unchanged. The current owner request authorizes technical review corrections and isolated branch commit/push after verification; it does not authorize merge or final acceptance. Implementation COMPLETE / owner review PENDING / release NOT_RELEASED describes the submitted slice, not final owner acceptance.
+
+## Accepted synthetic S1-01 closure
+
+Owner accepted the existing approved synthetic slice and distinct-owner test supplement; see [acceptance provenance and exact scope](../verification/S1-01/runs/owner-closure/OWNER_ACCEPTANCE.md). Current lifecycle is COMPLETE / ACCEPTED / NOT_RELEASED. Earlier pending-review/publication prohibitions above describe previous stages and are superseded only within the explicit closure authorization. Current actual verification and source identity are in [closure handoff](../verification/S1-01/runs/owner-closure/HANDOFF.md). AT-05/06/22 remain partial, historical missing RED remains disclosed, and S1-02 remains DRAFT.

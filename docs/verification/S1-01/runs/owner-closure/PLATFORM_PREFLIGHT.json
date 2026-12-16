@@ -1,0 +1,20 @@
+{
+  "checkedUtc": "2026-12-16T12:36:07.431Z",
+  "main": {
+    "sha": "e335b46ddbb3f8be8165527df5f778ef164154f2",
+    "protected": false,
+    "requiredStatusChecks": {
+      "enforcement_level": "off",
+      "contexts": [],
+      "checks": []
+    }
+  },
+  "rulesets": [],
+  "branchProtectionDetail": {
+    "status": "UNAVAILABLE",
+    "http": 403,
+    "reason": "GitHub integration administration endpoint permission denied"
+  },
+  "openHeadPullRequests": [],
+  "policy": "Use ordinary SHA-guarded native PR merge; never bypass protections. Recheck actual PR checks/statuses/reviews before merge."
+}

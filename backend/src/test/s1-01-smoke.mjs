@@ -115,7 +115,7 @@ async function hasError(response, status, code) {
   assert.ok(value.requestId)
 }
 
-async function concurrentProvision() {
+async function concurrentProvision(candidates = [{}, {}]) {
   // Hold the same database lock until both real CLI transactions are waiting.
   const barrier = spawn('docker', ['exec', '-i', fixtureContainerId, 'psql', '-U', 'postgres',
     '-d', fixtureDb[1], '-v', 'ON_ERROR_STOP=1', '-At'], { stdio: ['pipe', 'pipe', 'pipe'] })
@@ -131,10 +131,13 @@ async function concurrentProvision() {
   }
   try {
     await wait(() => output.includes('barrier-ready'))
-    const results = Promise.all([provision(), provision()])
+    const attempts = candidates.map(candidate => launch(['provision-owner'], candidate))
+    const results = Promise.all(attempts.map(async child => ({
+      child, code: (await once(child, 'exit'))[0]
+    })))
     await wait(() => Number(sql("SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND classid = 741374 AND objid = 1 AND NOT granted")) === 2)
     barrier.stdin.end('COMMIT;\n')
-    assert.deepEqual(await results, [0, 0])
+    return await results
   } finally {
     if (!barrier.stdin.writableEnded) barrier.stdin.end('ROLLBACK;\n')
   }
@@ -152,7 +155,42 @@ try {
   } finally {
     sql('ALTER TABLE timeline DROP CONSTRAINT fixture_reject_insert')
   }
-  await concurrentProvision()
+  // Distinct valid candidates compete for the first owner on this verified empty fixture.
+  const candidates = [
+    { JELLY_OWNER_USERNAME: ' Race-Alpha ', JELLY_OWNER_DISPLAY_NAME: 'Race alpha' },
+    { JELLY_OWNER_USERNAME: 'RACE-BETA', JELLY_OWNER_DISPLAY_NAME: 'Race beta' }
+  ]
+  assert.equal(sql('SELECT (SELECT count(*) FROM account), (SELECT count(*) FROM settings), (SELECT count(*) FROM timeline)'), '0|0|0')
+  const race = await concurrentProvision(candidates)
+  assert.deepEqual(race.map(result => result.code).sort(), [0, 1])
+  const winner = race.findIndex(result => result.code === 0)
+  const loser = 1 - winner
+  const normalized = ['race-alpha', 'race-beta']
+  const assertRejectedOwner = result => {
+    assert.equal(result.code, 1)
+    // Both transactions reached the DB lock; reject startup/SQL failures, not just any nonzero exit.
+    assert.match(result.child.diagnostics, /Started JellyAiApplication/)
+    assert.match(result.child.diagnostics, /Owner provisioning failed; verify configuration and persisted owner state\./)
+    assert.doesNotMatch(result.child.diagnostics, /Owner provisioning verified|\b(?:ERROR|FATAL)\b|Application run failed|SQLState:|Exception in thread/)
+  }
+  assertRejectedOwner(race[loser])
+  assert.match(race[winner].child.diagnostics, /Owner provisioning verified/)
+  assert.equal(sql('SELECT (SELECT count(*) FROM account), (SELECT count(*) FROM settings), (SELECT count(*) FROM timeline)'), '1|1|1')
+  assert.equal(sql('SELECT a.username, a.display_name, a.status, s.version, t.next_seq FROM account a JOIN settings s ON s.owner=a.id JOIN timeline t ON t.owner=a.id'),
+    normalized[winner] + '|' + candidates[winner].JELLY_OWNER_DISPLAY_NAME + '|ACTIVE|1|1')
+  assert.equal(sql(`SELECT count(*) FROM account WHERE username = '${normalized[loser]}'`), '0')
+  const winnerGraph = sql('SELECT a.id, a.credential_hash, s.owner, s.version, t.id, t.owner, t.next_seq FROM account a JOIN settings s ON s.owner=a.id JOIN timeline t ON t.owner=a.id')
+  sensitiveValues.add(winnerGraph.split('|')[1])
+  // Healthy normal CLI replay proves the winner is usable; loser rejection is repeatable with DB available.
+  assert.equal(await provision(candidates[winner]), 0)
+  const loserReplay = launch(['provision-owner'], candidates[loser])
+  assertRejectedOwner({ child: loserReplay, code: (await once(loserReplay, 'exit'))[0] })
+  assert.equal(sql('SELECT a.id, a.credential_hash, s.owner, s.version, t.id, t.owner, t.next_seq FROM account a JOIN settings s ON s.owner=a.id JOIN timeline t ON t.owner=a.id'), winnerGraph)
+  assert.equal(sql('SELECT (SELECT count(*) FROM settings s LEFT JOIN account a ON a.id=s.owner WHERE a.id IS NULL), (SELECT count(*) FROM timeline t LEFT JOIN account a ON a.id=t.owner WHERE a.id IS NULL)'), '0|0')
+  console.log('Distinct-owner concurrency PASS: two normalized candidates waited at the lock; exactly one normal CLI success, one policy rejection, complete winner defaults, no loser rows; healthy replays preserve graph')
+  // Only this inspected disposable fixture is cleared; retain the original same-owner/rollback/sequential cases.
+  sql('DELETE FROM timeline; DELETE FROM settings; DELETE FROM account')
+  assert.deepEqual((await concurrentProvision()).map(result => result.code), [0, 0])
   assert.equal(await provision({ JELLY_OWNER_PASSWORD: 'synthetic-replacement' }), 0)
   assert.notEqual(await provision({ JELLY_OWNER_USERNAME: 'second-synthetic-owner' }), 0)
   assert.equal(sql('SELECT (SELECT count(*) FROM account), (SELECT version FROM settings), (SELECT next_seq FROM timeline)'), '1|1|1')
