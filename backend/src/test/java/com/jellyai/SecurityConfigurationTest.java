@@ -52,6 +52,19 @@ class SecurityConfigurationTest {
         mvc.perform(post("/api/v1/auth/logout")).andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
     }
+    @Test void anonymousConversationMutationsDenyBeforeCsrfAndFormat() throws Exception {
+        for (String path : java.util.List.of("/api/v1/chat/turns", "/api/v1/chat/turns/not-a-uuid/retry", "/api/v1/chat/attempts/not-a-uuid/cancel")) {
+            mvc.perform(post(path)).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
+        }
+    }
+    @Test void anonymousAttemptObservationRequiresAuthentication() throws Exception {
+        mvc.perform(get("/api/v1/chat/attempts/not-a-uuid")).andExpect(status().isUnauthorized()).andExpect(jsonPath("$.code").value("UNAUTHENTICATED"));
+    }
+    @Test void authenticatedMutationsStillRequireCsrf() throws Exception {
+        for (String path : java.util.List.of("/api/v1/chat/turns", "/api/v1/chat/turns/not-a-uuid/retry", "/api/v1/chat/attempts/not-a-uuid/cancel")) {
+            mvc.perform(post(path).with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user("synthetic"))).andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("CSRF_INVALID"));
+        }
+    }
     @Test void loginRequiresCsrf() throws Exception {
         mvc.perform(post("/api/v1/auth/login")).andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.code").value("CSRF_INVALID"));

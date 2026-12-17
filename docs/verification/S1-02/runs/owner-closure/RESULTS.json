@@ -1,0 +1,115 @@
+{
+  "integrationExit": 0,
+  "java": [
+    {
+      "name": "com.jellyai.ApiErrorsTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.ConversationApiTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.ConversationWorkerTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.DeploymentSecurityTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.LoginThrottleTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.OfflineGatewayTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.OwnerApiTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.S102PostgresTest",
+      "tests": "33",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.SecurityConfigurationTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.SyntheticContextTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.UserEvidenceGuardTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.jellyai.WorkerConfigurationTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "integration": [
+    "Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database",
+    "Distinct-owner concurrency PASS: two normalized candidates waited at the lock; exactly one normal CLI success, one policy rejection, complete winner defaults, no loser rows; healthy replays preserve graph",
+    "Database failure classification PASS: missing relation 500/non-retryable, real outage 503/retryable, recovery 200",
+    "S1-02 Edge PASS: whitespace denial preserves editable draft without an accepted turn",
+    "S1-02 Edge PASS: send, cancel, manual retry, active reload, polling and committed history",
+    "S1-01 browser PASS: invalid credentials, cleared password, login, reload, logout and anonymous reload",
+    "S1-02 HTTP PASS: cursor, latest retry identity and durable attempt order",
+    "S1-02 process restart PASS: persisted completed retry and no duplicate message",
+    "S1-01 HTTP smoke PASS: atomic CLI, owner policy, session/CSRF, reload, logout, restart and throttle"
+  ],
+  "javaExit": 0,
+  "node": {
+    "command": "npm run lint; npm run build; node --test backend/src/test/*.test.mjs",
+    "build": 0,
+    "lint": 0,
+    "start": "2026-12-17T07:36:39.4490373Z",
+    "summary": [
+      "# tests 36",
+      "# pass 36",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0"
+    ],
+    "node": 0
+  }
+}

@@ -1,6 +1,6 @@
 # 10 — Implementation Preparation & Evaluation
 
-[P] No task implemented or test run. Four weeks target for Private Alpha; effort depends on audit, provider and owner availability. SDD uses PR → BR → CT → AT. Design before code that depends on it, not waterfall completion of every feature. Start with walking skeleton; synthetic fixtures until privacy/provider gate passes.
+Target acceptance plan with scoped approvals. S1-01 has separate accepted/merged evidence; S1-02 has approved preparation only and no runtime acceptance execution. Four weeks target for Private Alpha; effort depends on audit, provider and owner availability. SDD uses PR → BR → CT → AT. Design before code that depends on it, not waterfall completion of every feature. Start with walking skeleton; synthetic fixtures until privacy/provider gate passes.
 
 ## 1. Start gate (S0)
 
@@ -87,3 +87,9 @@ Model quality is not deterministic. Use a synthetic, held-out corpus with ordina
 Release gate: all P0 pass, all PR mandatory flows demonstrated with real provider where applicable, no unresolved blocking bug, owner accepts quality rubric and privacy/retention, deployment and restore drill pass. Test result records version, fixture, actual outcome and evidence; none marked passed in this document. If owner cannot complete one month, label incomplete rather than redefining success. After release owner uses normally; record failures, repetitions of context, relevance, helpfulness and unwanted intrusion; validate H1–H5, not market fit. Separate personal product validation from public scaling decisions.
 
 Task-ready: explicit PR/BR/CT, dependency satisfied, code scope, fixture and expected result, migration/rollback if relevant. Done: tested behavior, code review, evidence, contract updates, no regressions; not "AI wrote code". Each slice is independently reviewable and runnable; do not start unrelated feature branches to maximize task count.
+
+## Approved S1-02 scope and acceptance accounting
+
+The [detailed task](../../tasks/S1-02_PERSISTED_SYNTHETIC_CONVERSATION.md) and [effective decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet) scope the slice; [fixture data](../../tasks/fixtures/S1-02/contracts.json) and [planned selectors](../../tasks/fixtures/S1-02/scenarios.json) are specification artifacts, not executed product tests.
+
+Targeted PR-02/03/04/08/11; BR-01–06/13/14/18/20/21/22/25; CT-01/02/06/07/09 and committed Evidence boundary CT-03/04 (no Memory apply). Plan AT-07 full send/retry idempotency within slice, AT-08 send/cancel/finish/latest-retry races, AT-09 partial because SSE/live-provider surfaces deferred, AT-17 partial clock/default wiring, AT-29 partial synthetic quota/no-tool limits. AT-05/06/22 remain inherited partial until new approved scenarios actually execute; no automatic promotion. AT-01–04 persona quality, Memory/privacy/tool/full deployment cases remain outside. Mock wiring does not prove persona or provider capability. All S1-02 runtime/DB/browser acceptance is NOT RUN in documentation preparation. No migration or source implementation is authorized before separate implementation Goal.

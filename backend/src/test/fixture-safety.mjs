@@ -4,7 +4,7 @@ export const applicationEnvironment = input => Object.fromEntries(Object.entries
 export function verifyFixture({ url, container, fixtureId, inspect, image, state, dockerHost }) {
   const unsafe = () => { throw Error('Unsafe fixture: require inspected loopback-only PostgreSQL 17.7, matching identity and empty tmpfs storage') }
   const match = /^jdbc:postgresql:\/\/127\.0\.0\.1:(\d+)\/(jelly_fixture[a-z0-9_]*)$/.exec(url ?? '')
-  if (!match || container !== 'jelly-s1-01-verify' || !/^[a-f0-9-]{36}$/.test(fixtureId ?? '')
+  if (!match || !/^jelly-s1-0[12]-verify$/.test(container ?? '') || !/^[a-f0-9-]{36}$/.test(fixtureId ?? '')
       || !dockerHost || (!dockerHost.startsWith('npipe://') && !dockerHost.startsWith('unix://'))) unsafe()
   const config = inspect?.Config
   const host = inspect?.HostConfig

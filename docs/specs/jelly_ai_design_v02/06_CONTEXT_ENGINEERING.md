@@ -38,3 +38,13 @@ Example only. Backend clock synchronized, fake Clock for tests; no constant stre
 ## 5. Cross-flow example
 
 User: "Mai tôi muốn đi dạo, có mưa không?" Clock resolves tomorrow by selected timezone; model calls weather for default area, or asks area if unset. Tool response includes forecast date, precipitation, source, validity. No relevant memory required. User adds "Tôi hay đi dạo lúc trời mát": user evidence stored even if weather API fails. Memory Agent may later distill this preference; weather output does not become a preference. If user changes location, future calls use new setting. If forget is requested during search, no subsequent stale context publication; already sent content cannot be recalled.
+
+## Approved S1-02 context and mock budget
+
+[effective scoped decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet). This scoped policy supersedes candidate token/tool figures above only for S1-02. Defaults Asia/Ho_Chi_Minh, vi-VN, area unset, auto-memory=false, recall=false. Canon/current input mandatory, no silent truncation, no recalled history or tool schemas/results. Retry uses its own turn's reauthorized CURRENT_INPUT only.
+
+One mock unit is one UTF8 byte, never a real model token. Envelope compact JSON fixed order: identity{version,text},runtime{utcNow,localDateTime,timezone,weekday,locale},input{text}; literal valid Unicode, required JSON escapes, no insignificant whitespace. Canon copied verbatim from Character §4 as UTF8/LF with final LF; fixtures pin hash. Fresh server Clock, UTC/local ISO8601 with milliseconds and IANA timezone before dispatch; no assembled prompt storage. Context contains current input exactly once, no cross-turn recall or tool schemas/results.
+
+Input<=8000 code points AND full encoded envelope<=12000; output<=2000; total<=14000; no truncation. Accept checks mandatory envelope with pinned canon/settings; admission rebuilds fresh runtime and checks again, fails persisted attempt if no longer fits. One gateway call and zero tool execution; unexpected tool proposal/EOF without valid complete/output overflow fail without assistant. Zero automatic dispatch retry; explicit manual retry remains separate attempt.
+
+Daily durable quota/reservation is owned by [Data Architecture](07_DATA_ARCHITECTURE.md#approved-s1-02-additive-migration-outline). Real model tokens/prices, tool loop and adaptive recall remain pending future scope.

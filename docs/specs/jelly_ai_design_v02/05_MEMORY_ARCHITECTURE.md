@@ -91,3 +91,7 @@ Synthetic cases: explicit/repeated habits, jokes and quotes, evolving goal, same
 | Delete history | selected content removed after purge | selected roots blocked immediately | impacted derived payload invalidated/purged per preview | fence + durable manifest + purge receipt |
 
 Source-lineage conservatism can hide an assistant message that also contains useful unrelated content. This is intentional over-exclusion to make known-source policy enforceable without attempting semantic redaction of prose. Measure how often it occurs; do not weaken the policy by guessing which part of model output actually used the source.
+
+## Approved S1-02 boundary only
+
+Evidence append/sequence and committed scan ownership follow [Domain Model](03_DOMAIN_MODEL.md). S1-02 accepts one user-message root before generation, ingest eligibility and CURRENT_INPUT lineage. No Memory worker/blocks/recall/explicit remember/edit/consent API is implemented or approved by this slice; future S1-03/04 use the same committed source contract. Other Memory proposals retain their status.

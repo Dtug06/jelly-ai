@@ -53,3 +53,18 @@ for (const [name, change] of [
   const f = fixture(); change(f)
   assert.throws(() => verifyFixture(f), /Unsafe fixture/)
 })
+
+// S1-02 fixture remains disposable and subject to every inspected safety constraint.
+test('accepts dedicated S1-02 inspected empty tmpfs fixture', () => {
+  const f = fixture();
+  f.container = 'jelly-s1-02-verify';
+  f.inspect.Name = '/jelly-s1-02-verify';
+  assert.doesNotThrow(() => verifyFixture(f));
+});
+test('refuses persistent storage on dedicated S1-02 fixture', () => {
+  const f = fixture();
+  f.container = 'jelly-s1-02-verify';
+  f.inspect.Name = '/jelly-s1-02-verify';
+  f.inspect.Mounts[0].Type = 'volume';
+  assert.throws(() => verifyFixture(f), /Unsafe fixture/);
+});

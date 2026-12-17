@@ -100,12 +100,13 @@ class OwnerApi {
     @GetMapping("/chat/messages")
     ResponseEntity<?> history(Authentication authentication, @RequestParam(defaultValue = "20") String limit,
                               @RequestParam(required = false) String before) {
-        if (!limit.matches("[1-9]|[1-4][0-9]|50") || before != null) {
+        if (!limit.matches("[1-9]|[1-4][0-9]|50")) {
             throw new IllegalArgumentException("Invalid history query");
         }
         UUID owner = (UUID) authentication.getPrincipal();
         if (accounts.identity(owner).isEmpty() || !timelines.existsFor(owner)) return inconsistentOwner();
-        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").body(new History(List.of(), null));
+        var page = timelines.history(owner, Integer.parseInt(limit), before);
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store").body(new History(page.items(),page.nextCursor()));
     }
 
     private ResponseEntity<ApiErrors.Body> inconsistentOwner() {
@@ -114,5 +115,5 @@ class OwnerApi {
 
     record Credentials(String username, String password) {}
     record Csrf(String headerName, String token) {}
-    record History(List<Object> items, String nextCursor) {}
+    record History(List<Timelines.Item> items, String nextCursor) {}
 }

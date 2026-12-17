@@ -52,3 +52,7 @@ Bản đầu dùng nội bộ khoảng một tháng phát triển, sau đó sử
 ## 6. Ranh giới trải nghiệm
 
 Jelly tự tổng hợp thói quen từ lời kể có nguồn, không quan sát thiết bị hay suy ra lịch trình ngoài đời. Giờ hiện tại là dữ liệu mới mỗi model call; thời tiết/web theo nhu cầu, không đồng nghĩa theo dõi liên tục. Alpha không gửi chủ động ngoài hội thoại. Nhắc việc và lịch chỉ là đề tài trò chuyện, không phải hành động thực thi. Người dùng có thể xem trạng thái memory pending/failed mà không làm gián đoạn chat. Quyền xóa được mô tả chính xác theo phạm vi; không hứa xóa mọi cách diễn đạt hoặc dữ liệu đã gửi provider.
+
+## Approved synthetic S1-02 boundary
+
+S1-02 is a bounded implementation of PR-02/03/04/08/11. PR-03 streaming is deferred in this slice in favor of approved persisted polling under D16/D17; final durable outcomes/retry/cancel remain required and there is only one generation lifecycle. This does not complete all product PR/AT coverage or approve Memory/privacy/tools/release. See [effective scoped decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet).
