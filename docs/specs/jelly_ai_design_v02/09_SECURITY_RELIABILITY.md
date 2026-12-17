@@ -49,3 +49,9 @@ Metadata: request/attempt/job IDs, version/epoch, latency, counts, normalized co
 ## 5. Release blockers
 
 No unauthorized access, leaked keys, unconsented known sensitive durable data, suppressed source use in supported paths, unauthorized tool calls, SSRF, fake success, unverified restore privacy state or unresolved provider data policy. All P0 tests pass with evidence; any failure NO-GO for real private data. Semantic grounding and classification remain probabilistic; report measured error rather than absolute guarantee.
+
+## Approved synthetic S1-02 controls
+
+[effective scoped decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet). S1-02 makes zero automatic gateway retries (within the broad candidate maximum of one safe retry); one model call/attempt, zero executed tools, deterministic offline adapter only. Current-input and manual-retry permission is purpose-scoped per Domain03, never recall permission; D15 privacy mutation APIs remain unapproved/out of scope.
+
+Auth-before-CSRF-before-format/owner/replay/input/state precedence in API08 applies to every new protected send/retry/cancel route. Current S1-01 pre-CSRF handling covers logout only, so implementation must first reproduce that gap at HTTP boundary and extend only the approved protected routes. Source/epoch/deadline/lease checks and durable quota mechanisms follow Data07; fake-clock/fixture mutations test guards, not full privacy deletion/restore guarantees. No real data/provider, source text/prompt/token logs, tools or provider cost claims. EOF/partial/tool proposal cannot become committed assistant. Actual PostgreSQL races/restart and real browser entry are required after implementation.

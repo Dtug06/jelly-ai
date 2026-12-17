@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "authority": "DERIVED FROM APPROVED SYNTHETIC S1-02 SPECIFICATIONS; fixture-data validation only, runtime acceptance NOT RUN",
+  "scenarios": [
+    {
+      "name": "accept-rollback",
+      "plannedSelector": "TurnAcceptancePostgresTest#rollsBackEntireAccept",
+      "refs": [
+        "AT-07"
+      ],
+      "given": "seed V1 owner; fixture rejects Evidence or queued attempt insert",
+      "when": "normal send",
+      "then": "zero new turn/user/Evidence/attempt; next_seq and source_seq unchanged",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "same-id-race",
+      "plannedSelector": "TurnAcceptancePostgresTest#deduplicatesConcurrentSend",
+      "refs": [
+        "AT-07"
+      ],
+      "given": "two valid same-ID requests behind lock barrier",
+      "when": "release both",
+      "then": "same IDs; one durable graph/source; one active",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "distinct-send-race",
+      "plannedSelector": "TurnAcceptancePostgresTest#allowsOnlyOneActive",
+      "refs": [
+        "AT-08"
+      ],
+      "given": "two distinct sends, same owner, no active",
+      "when": "barrier release",
+      "then": "one accepted graph, one409 busy; no loser source/sequence effect",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "anonymous-mutation-precedence",
+      "plannedSelector": "TurnSecurityTest#authBeforeCsrfForEveryProtectedMutation",
+      "refs": [
+        "AT-06"
+      ],
+      "given": "anonymous missing CSRF, malformed/foreign target",
+      "when": "send/retry/cancel",
+      "then": "401, no DB mutation; authenticated missingCSRF403 before400/404",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "replay-precedence",
+      "plannedSelector": "TurnContractTest#replayBeforeInputAndBusy",
+      "refs": [
+        "AT-07"
+      ],
+      "given": "existing clientID exact/changed decoded text; active other attempt",
+      "when": "repeat",
+      "then": "exact200 original IDs; changed409 before422; no new calls",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "unicode-limits",
+      "plannedSelector": "TurnContractTest#preservesUnicodeAndEnvelopeCaps",
+      "refs": [
+        "AT-16",
+        "AT-29"
+      ],
+      "given": "fixture input cases and mandatory canon/runtime",
+      "when": "validate",
+      "then": "no trim/normalize; codepoint and actual UTF8 envelope both enforced",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "source-current-only",
+      "plannedSelector": "CurrentInputPolicyTest#retryDoesNotGrantRecall",
+      "refs": [
+        "AT-12",
+        "AT-15"
+      ],
+      "given": "auto=false/recall=false; own ACTIVE original source or SUPPRESSED source; changed epoch",
+      "when": "explicit retry/admission/finish",
+      "then": "current input only authorized; no recalled roots; denied stale/suppressed work; ingestfalse unchanged",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "claim-lease",
+      "plannedSelector": "AttemptRecoveryPostgresTest#fencesExpiredLease",
+      "refs": [
+        "AT-09"
+      ],
+      "given": "RUNNING token1 expired; stale renew/finish",
+      "when": "recover and late worker",
+      "then": "FAILED; no redispatch/new assistant or selected pointer",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "deadline-all-guards",
+      "plannedSelector": "AttemptDeadlineTest#absoluteDeadlineAtClaimAdmissionFinish",
+      "refs": [
+        "AT-09",
+        "AT-29"
+      ],
+      "given": "now==deadline, queued or running; fake wall clock and monotonic elapsed",
+      "when": "claim/admit/complete",
+      "then": "no success past absolute/elapsed cap;120s includesqueue",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "cancel-finish-race",
+      "plannedSelector": "AttemptFinishPostgresTest#firstValidTerminalWins",
+      "refs": [
+        "AT-08"
+      ],
+      "given": "both operations use same owner/token before deadline",
+      "when": "cooperative barrier orders each possible commit",
+      "then": "exactly one terminal outcome; no stale assistant,seq or quota double effects",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "finish-rollback",
+      "plannedSelector": "AttemptFinishPostgresTest#atomicAssistantLineageQuota",
+      "refs": [
+        "AT-09"
+      ],
+      "given": "fail selected pointer/lineage/reconciliation write",
+      "when": "finish",
+      "then": "no assistant/COMPLETED unless all commit; unknown outcome re-read authoritative DB",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "queued-restart",
+      "plannedSelector": "AttemptRecoveryPostgresTest#claimsOnlyEligibleQueued",
+      "refs": [
+        "AT-09"
+      ],
+      "given": "persisted unexpired QUEUED; restartbackend",
+      "when": "recover",
+      "then": "one dispatch only; expiredQueued fails; RUNNING not automaticallyreplayed",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "gateway-matrix",
+      "plannedSelector": "MockGatewayContractTest#typedSuccessFailureEofTimeoutCancel",
+      "refs": [
+        "AT-09"
+      ],
+      "given": "offline deterministic scenarios inclpartial EOF/tool proposal",
+      "when": "generate once",
+      "then": "complete only valid final; other outcomesFAILED/CANCELLED, zero tool calls/network",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "quota-concurrency",
+      "plannedSelector": "UsageDayPostgresTest#durableCapAcrossConcurrentAdmissions",
+      "refs": [
+        "AT-29"
+      ],
+      "given": "126000 used same bucket; two14000 reservations",
+      "when": "barrier release",
+      "then": "at mostone admitted; max140000; failed attempt preservesuserEvidence",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "quota-restart-day",
+      "plannedSelector": "UsageDayPostgresTest#settlesStoredDayIdempotently",
+      "refs": [
+        "AT-29"
+      ],
+      "given": "reservation beforemidnight, restart; late known/unknown result",
+      "when": "settle twice, thenadmitnewday",
+      "then": "oldstored bucketadjustedonce; newdaynotchargedbyoldoutcome; no terminalchange",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "schema-upgrade",
+      "plannedSelector": "S102MigrationPostgresTest#upgradesSeededV1WithoutDataLoss",
+      "refs": [
+        "AT-05",
+        "AT-07"
+      ],
+      "given": "actualisolatedPostgres V1 owner/timeline",
+      "when": "future additiveV2",
+      "then": "IDs/credentials/orderretained; defaultsfalse; allFK/unique/active/sourceconstraints",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "browser-normal-entry",
+      "plannedSelector": "s1-02-browser.mjs#conversationBrowserSmoke",
+      "refs": [
+        "AT-07",
+        "AT-08",
+        "AT-09",
+        "AT-31"
+      ],
+      "given": "real authenticatedfrontend+offlinegateway/disposableDB",
+      "when": "send, poll, reload, cancel, retry, reloadhistory",
+      "then": "no duplicateinput; originalreplayIDs/historylatestdistinct; no partialtext; persisted terminalvisibleonly; consumes approved message/error/sources snapshot and flat history attempt fields, no internal lineage or partial text",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "history-owner-cursor",
+      "plannedSelector": "HistoryPostgresTest#ownerBoundAscendingCursor",
+      "refs": [
+        "AT-06",
+        "AT-05"
+      ],
+      "given": "two syntheticowners, sparse seq, >50messages",
+      "when": "page/foreign/tamperedcursor",
+      "then": "ascendingpages, limits,404foreign400tampered; no GET dispatch; exact flat {id,turnId,seq,role,text,createdAt,attemptId,attemptStatus,citations}, USER latest-per-turn, ASSISTANT owning completed, citations=[]",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "evidence-public-boundary",
+      "plannedSelector": "EvidenceAppendPostgresTest#appendAndSequenceRollback",
+      "refs": [
+        "AT-07",
+        "AT-23"
+      ],
+      "given": "Same-owner USER message/current policy snapshot in caller transaction; duplicate or wrong-role reference",
+      "when": "Append/duplicate/forced rollback/committed metadata scan",
+      "then": "One immutable evidence ref/sourceSeq, no copied text, rollback sequence, no uncommitted visibility, role/owner denial; adapter does not own transaction",
+      "execution": "NOT RUN: future implementation test, not fixture-data validation"
+    },
+    {
+      "name": "snapshot-wire-shape",
+      "plannedSelector": "AttemptSnapshotContractTest#usesApprovedSnapshotWireShape",
+      "refs": [
+        "AT-09"
+      ],
+      "given": "Persisted queued/running/completed/failed/cancelled attempts and repeated cancel",
+      "when": "GET attempt or POST cancel returnsHTTP200",
+      "then": "Exactly {attemptId,turnId,status,message,error,sources}; message null unlessCOMPLETED then{id,text,createdAt}; error null unlessFAILED then{code,retryable}; sources=[]; request-error canonical envelope unchanged; no lineage/partial",
+      "execution": "NOT RUN: future implementation test, fixture-data consistency only"
+    }
+  ]
+}

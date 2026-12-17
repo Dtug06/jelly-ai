@@ -292,7 +292,7 @@ try {
   }
   assert.deepEqual(await (await c.request('/me')).json(), { displayName: 'Synthetic owner', settingsVersion: 1 })
   console.log('Database failure classification PASS: missing relation 500/non-retryable, real outage 503/retryable, recovery 200')
-  if (process.env.JELLY_SMOKE_BROWSER && process.env.JELLY_SMOKE_FRONTEND) {
+  if (process.env.JELLY_SMOKE_BROWSER && process.env.JELLY_SMOKE_FRONTEND && process.env.JELLY_SMOKE_FRONTEND !== 'integrated-s102') {
     await browserSmoke(process.env.JELLY_SMOKE_BROWSER, process.env.JELLY_SMOKE_FRONTEND, password)
   }
   const revokedCookie = c.cookie
@@ -311,6 +311,39 @@ try {
   assert.equal(sql('SELECT a.id, a.username, a.credential_hash, s.version, t.id, t.next_seq FROM account a JOIN settings s ON s.owner=a.id JOIN timeline t ON t.owner=a.id'), persisted.replace(/\|1$/, '|2'))
   await c.csrf()
   assert.equal((await c.request('/auth/login', { method: 'POST', body: { username: 'synthetic-owner', password } })).status, 204)
+  if (process.env.JELLY_SMOKE_FRONTEND === 'integrated-s102') {
+    sensitiveValues.add('synthetic-browser-s102')
+    const { preview } = await import('../../../frontend/node_modules/vite/dist/node/index.js')
+    const server = await preview({ root: '../frontend', configFile: false, envFile: false,
+      preview: { host: '127.0.0.1', port: 18122, strictPort: true, proxy: { '/api': base(), '/actuator': base() } } })
+    try {
+      await browserSmoke(process.env.JELLY_SMOKE_BROWSER, 'http://127.0.0.1:18122', password, true)
+      const page = await (await c.request('/chat/messages?limit=1')).json()
+      assert.equal(page.items.length, 1)
+      const fields = ['attemptId','attemptStatus','citations','createdAt','id','role','seq','text','turnId']
+      assert.deepEqual(Object.keys(page.items[0]).sort(), fields)
+      assert.deepEqual(page.items[0].citations, [])
+      assert.equal(page.items[0].role, 'ASSISTANT')
+      assert.equal(page.items[0].attemptStatus, 'COMPLETED')
+      assert.ok(page.nextCursor)
+      const older = await (await c.request('/chat/messages?before=' + page.nextCursor)).json()
+      assert.equal(older.items.length, 1)
+      assert.deepEqual(Object.keys(older.items[0]).sort(), fields)
+      await c.csrf()
+      const replay = await c.request('/chat/turns', { method: 'POST', body: {
+        clientMessageId: sql('SELECT client_id FROM turn'), text: 'synthetic-browser-s102' } })
+      assert.equal(replay.status, 200)
+      const original = await replay.json()
+      assert.equal(original.attemptId, sql('SELECT id FROM attempt ORDER BY ordinal LIMIT 1'))
+      assert.notEqual(original.attemptId, older.items[0].attemptId)
+      assert.equal(sql('SELECT count(*) FROM evidence'), '1')
+      assert.equal(older.items[0].attemptId, page.items[0].attemptId)
+      assert.equal(older.items[0].role, 'USER')
+      assert.equal(older.nextCursor, null)
+      assert.equal(sql("SELECT string_agg(status,',' ORDER BY ordinal) FROM attempt"), 'CANCELLED,COMPLETED')
+      console.log('S1-02 HTTP PASS: cursor, latest retry identity and durable attempt order')
+    } finally { await server.close() }
+  }
   const failed = client()
   await failed.csrf()
   const wrong = { method: 'POST', body: { username: 'synthetic-owner', password: 'incorrect-synthetic' } }
@@ -325,6 +358,13 @@ try {
   const expiring = client()
   await expiring.csrf()
   assert.equal((await expiring.request('/auth/login', { method: 'POST', body: { username: 'synthetic-owner', password } })).status, 204)
+  if (process.env.JELLY_SMOKE_FRONTEND === 'integrated-s102') {
+    const persistedPage = await (await expiring.request('/chat/messages')).json()
+    assert.equal(persistedPage.items.length, 2)
+    assert.equal(persistedPage.items[1].attemptStatus, 'COMPLETED')
+    assert.equal(persistedPage.items[1].attemptId, persistedPage.items[0].attemptId)
+    console.log('S1-02 process restart PASS: persisted completed retry and no duplicate message')
+  }
   await delay(2400)
   await hasError(await expiring.request('/me'), 401, 'UNAUTHENTICATED')
   console.log('S1-01 HTTP smoke PASS: atomic CLI, owner policy, session/CSRF, reload, logout, restart and throttle')

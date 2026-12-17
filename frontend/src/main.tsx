@@ -1,5 +1,6 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Conversation } from './ConversationPanel'
 
 type Owner = { displayName: string; settingsVersion: number }
 type Csrf = { headerName: string; token: string }
@@ -36,6 +37,7 @@ function OwnerView() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [revision, setRevision] = useState(0)
+  const expired = useCallback(() => setView({ kind: 'login' }), [])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -100,7 +102,7 @@ function OwnerView() {
     {view.kind === 'timeline' && <>
       <h2>Dòng thời gian</h2>
       <p>{view.owner.displayName}</p>
-      <p>Chưa có tin nhắn.</p>
+      <Conversation onSessionExpired={expired} />
       <button onClick={logout} disabled={busy}>Đăng xuất</button>
     </>}
   </section>

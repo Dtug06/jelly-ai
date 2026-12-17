@@ -1,6 +1,6 @@
 # Jelly AI — System Design v0.2
 
-**Ngày:** 2026-12-15 · **Trạng thái:** Draft for owner review / chưa triển khai. **Phạm vi:** Private Alpha, một người dùng. Tài liệu này thay thế v0.1 về thiết kế mục tiêu nếu được duyệt, không phải bản vá hay kế hoạch nộp thầy. Không thay đổi repository hay dữ liệu thật.
+**Ngày:** 2026-12-15 · **Trạng thái:** Target design with scoped owner approvals; actual implementation is tracked separately. **Phạm vi:** Private Alpha, một người dùng. Tài liệu này thay thế v0.1 về thiết kế mục tiêu nếu được duyệt, không phải bản vá hay kế hoạch nộp thầy. Không thay đổi repository hay dữ liệu thật.
 
 ## 1. Cách đọc và thẩm quyền
 
@@ -46,23 +46,23 @@ v0.1 trộn vòng đời hội thoại, nguồn bằng chứng, hiểu biết AI
 | D05 | C | Ký ức gần khoảng 30 ngày, lâu dài chọn lọc; nhạy cảm cần consent |
 | D06 | C | Ngày giờ phút thực, thời tiết khu vực, web search |
 | D07 | C | Tháng đầu tập trung chat; calendar/task/reminder, notification ngoài chat, mobile/desktop về sau |
-| D08 | P | Mối quan hệ phát triển từ hiểu biết, không có relationship score; đại từ tôi/bạn |
+| D08 | Approved for synthetic S1-02 | Verbatim Character §4 canon jelly-canon-v1 pinned by hash per attempt; retry pins currently approved canon; mock proves wiring only. |
 | D09 | P | History owner có thể xem cho đến khi xóa; raw recall và synthesis tự động chỉ 30×24h; dữ liệu nguồn được phép có thể hỗ trợ long-term sau cutoff |
 | D10 | P | Một Vault, block tự do có nguồn trực tiếp, Core là priority, không Core projection/graph riêng |
-| D11 | P | Memory worker scan nguồn user đã lưu, durable cursor; correction/manual input thắng; lịch batch cấu hình |
+| D11 | Approved for S1-02 Evidence boundary | Independent logical Evidence append owner, initial persistence colocated; atomic source sequence and committed scan contract; no Memory worker implementation approval. |
 | D12 | Approved for synthetic S1 | Use the existing single-instance Java/Spring, React/TS and PostgreSQL scaffold for synthetic S1. Deployment readiness remains separate. |
 | D13 | Approved for synthetic S1-01 | Explicit single-owner provisioning, BCrypt, in-memory server sessions, CSRF and owner-scoped read-only timeline. See HTTP contract and S1 decision register for approval scope. |
-| D14 | P/V | Gateway chung cho model, tool loop đọc; smoke test API và nhà cung cấp trước chọn |
+| D14 | Approved for synthetic S1-02 | Provider-neutral typed offline mock, one call/zero tools. Real adapter and future tool loop remain deferred. |
 | D15 | P | Phân biệt remove / forget sources / delete history; consent/policy barrier; giới hạn semantic forget và external copies |
-| D16 | P | POST queue, worker generate, GET SSE subscribe; retry chỉ latest unsuccessful turn; một active |
-| D17 | P | Walking skeleton tuần đầu; release theo test và quality review; 4 tuần là mục tiêu, không cam kết |
-| D18 | P | Chỉ dùng user sources làm personal evidence, assistant output không làm evidence; assistant cũ chỉ khi lineage hợp lệ |
+| D16 | Approved for synthetic S1-02 | POST enqueue, persisted polling, explicit cancel/manual latest unsuccessful retry, durable deadline/lease/recovery; SSE deferred. |
+| D17 | Approved for synthetic S1-02 | Scoped walking skeleton with active polling1s/backoff5s; one persisted lifecycle, no schedule/release promise. |
+| D18 | Approved for S1-02 current-input lineage | User-only root, atomic append and CURRENT_INPUT admission; retry not recall permission; ingest auto eligibility not retroactive. |
 | D19 | P | Cơ chế explicit remember: hành động UI có thẩm quyền, chat hiện action card; thông thường không đòi confirm lần hai sau khi bấm |
-| D20 | P | Adaptive context bounded; đo tokenizer, chi phí và retrieval trước tăng độ phức tạp |
+| D20 | Approved for synthetic S1-02 | UTF8-byte mock units,8000 codepoints/12000 envelope/2000 output/14000 attempt,1call/0tools/120s; durable140000 owner/UTC-day quota; real budgets pending. |
 
 ## 4. Điều kiện còn mở trước triển khai
 
-Owner review D08–D20. [V] Chưa audit HEAD/code/data migration, chưa test model streaming/JSON/tools/token/cost, chưa chọn weather/search, chưa đo chất lượng Vietnamese recall; chưa kiểm chứng deletion/restore, lịch sử thật hay hiệu quả sản phẩm. Không chạy personal data trước khi provider data processing + security đạt gate. Nếu API thiếu tool calling, thử structured read-only planner với giới hạn hoặc đổi provider có phê duyệt; không giả định hỗ trợ. Không cần hoàn tất thiết kế hệ sinh thái tương lai. Calendar và notification sau này là domain nghiệp vụ mới với contract riêng, không sử dụng Memory làm scheduler.
+Only remaining unapproved scopes in D08–D20 require further review. Scoped S1-02 choices above are effective per [effective scoped decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet). [V] S1-01 accepted merge and S1-02 preparation source identities are verified separately. No S1-02 migration/runtime/provider acceptance is executed by this documentation batch. Future provider streaming/JSON/tools/token/cost, weather/search, Vietnamese recall quality, deletion/restore, real history and product effectiveness remain unverified. Không chạy personal data trước khi provider data processing + security đạt gate. Nếu API thiếu tool calling, thử structured read-only planner với giới hạn hoặc đổi provider có phê duyệt; không giả định hỗ trợ. Không cần hoàn tất thiết kế hệ sinh thái tương lai. Calendar và notification sau này là domain nghiệp vụ mới với contract riêng, không sử dụng Memory làm scheduler.
 
 ## 5. Cross-document review checklist and residual trade-offs
 

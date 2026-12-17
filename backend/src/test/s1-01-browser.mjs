@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
-export async function browserSmoke(executable, frontend, password) {
+export async function browserSmoke(executable, frontend, password, conversation = false) {
   const profile = mkdtempSync(join(tmpdir(), 'jelly-browser-'))
   const browser = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run',
     '--remote-debugging-port=19223', '--user-data-dir=' + profile, 'about:blank'], { stdio: 'ignore', windowsHide: true })
@@ -72,6 +72,30 @@ export async function browserSmoke(executable, frontend, password) {
     assert.equal(await evaluate('document.querySelector("main").textContent.includes("Synthetic owner")'), true)
     await call('Page.reload')
     await waitFor('document.querySelector("h2")?.textContent === "Dòng thời gian"')
+    if (conversation) {
+      await waitFor('document.querySelector("textarea")?.form.querySelector("button").disabled === false')
+      await evaluate('document.querySelector("textarea").value="   "; document.querySelector("textarea").form.requestSubmit()')
+      await waitFor('document.querySelector("[role=alert]")?.textContent.includes("không hợp lệ")')
+      assert.equal(await evaluate('document.querySelector("textarea").disabled'), false)
+      assert.equal(await evaluate('document.querySelector("textarea").value.length'), 3)
+      assert.equal(await evaluate('document.querySelectorAll("ol li").length'), 0)
+      console.log('S1-02 Edge PASS: whitespace denial preserves editable draft without an accepted turn')
+      await evaluate('document.querySelector("textarea").value="synthetic-browser-s102"; document.querySelector("textarea").form.requestSubmit()')
+      const action = label => '[...document.querySelectorAll("button")].find(b=>b.textContent===' + JSON.stringify(label) + ' && !b.disabled)'
+      const cancel = action("Hủy phản hồi")
+      await waitFor('Boolean(' + cancel + ')')
+      await evaluate(cancel + '.click()')
+      const retry = action("Thử lại lượt")
+      await waitFor('Boolean(' + retry + ')')
+      await evaluate(retry + '.click()')
+      await waitFor('Boolean(' + cancel + ')')
+      await call('Page.reload')
+      const complete = 'document.querySelectorAll("ol li").length===2 && document.querySelectorAll("ol li p")[1]?.textContent==="Phản hồi mock."'
+      await waitFor(complete)
+      await call('Page.reload')
+      await waitFor(complete)
+      console.log('S1-02 Edge PASS: send, cancel, manual retry, active reload, polling and committed history')
+    }
     await evaluate('[...document.querySelectorAll("button")].find(b => b.textContent === "Đăng xuất").click()')
     await waitFor('Boolean(document.querySelector("form"))')
     await call('Page.reload')

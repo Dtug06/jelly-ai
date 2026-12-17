@@ -33,7 +33,7 @@ Mỗi domain có public service/port; repository private. Diagram là dependency
 
 ## 1. Foreground flow
 
-For the owner-scoped write boundary and sequencing questions under review, see the [Domain Model](03_DOMAIN_MODEL.md) ownership proposal. The diagram remains the v0.2 candidate. The [API contracts](08_API_TOOL_CONTRACTS.md) record the proposed lifecycle clarifications and synthetic delivery option.
+Approved S1-02 ownership is in [Domain Model](03_DOMAIN_MODEL.md). The following broad SSE/tool flow remains future design context, not this slice; the effective S1-02 path is specified below.
 
 ```mermaid
 sequenceDiagram
@@ -79,3 +79,32 @@ One owner-scoped short critical section (`OwnerFence`) for privacy mutations, mo
 Single DB transactions simplify consistency, single process fence simplifies output ordering; one owner needs neither microservices nor HA. PostgreSQL scan/FTS candidate; actual measured Vietnamese retrieval determines upgrade. Verify repo HEAD, working tree, build/test, old data/consent, auth and chat provider; choose reuse/adapt/rebuild by evidence. Verify model supports streaming, bounded JSON, tool calls/results, limits and costs; tool fallback bounded structured planning only if tested. Verify weather/search terms, availability and page fetch security. Do not silently migrate legacy mental health data to companion memory.
 
 Dependency clarification: Account/Policy may read eligibility metadata through domain ports but must not orchestrate generation. Application use cases own cross-domain transaction boundaries. Evidence append and turn acceptance share one DB transaction; no external service/event broker. Tool Gateway read-memory port and automatic scan are different purposes of the same policy, not alternative paths around it.
+
+## Approved S1-02 execution path
+
+Existing single-process scaffold; independent logical Evidence append capability with colocated persistence and application transaction coordination. No new service, broker, Memory runtime or tool execution.
+
+~~~mermaid
+sequenceDiagram
+ participant U as Authenticated Web
+ participant A as Application/Conversation
+ participant E as Evidence capability
+ participant D as PostgreSQL
+ participant W as Worker/Context/Policy
+ participant G as Offline typed Gateway
+ U->>A: POST turn(clientMessageId,text,CSRF)
+ A->>D: ordered locks and replay/input/busy guards
+ A->>E: append CHAT_USER_MESSAGE within same TX
+ E->>D: source ref and owner source_seq
+ A->>D: turn/user/QUEUED attempt; COMMIT
+ A-->>U: IDs and statusUrl
+ W->>D: claim TX; COMMIT
+ W->>D: admission lineage and reservation TX; COMMIT
+ W->>G: one call outside DB TX, zero tools
+ G-->>W: typed complete/failure/EOF/timeout/cancel
+ W->>D: guarded finish output+lineage+selected+terminal+quota
+ U->>A: GET persisted snapshot/history
+ A-->>U: committed result only
+~~~
+
+OwnerFence covers short policy/admission/dispatch-initiation/cancel/finish boundaries for one process, never gateway wait. DB transaction never spans gateway I/O. Future SSE only observes this persisted lifecycle; no POST generation waiting and no GET dispatch. Numerical deadlines and reservation details: [Data Architecture](07_DATA_ARCHITECTURE.md#approved-s1-02-additive-migration-outline).

@@ -36,6 +36,20 @@ class ApiErrors {
                 code, message, UUID.randomUUID());
     }
 
+    @ExceptionHandler(com.jellyai.conversation.ConversationFault.class)
+    ResponseEntity<Body> conversationFailure(com.jellyai.conversation.ConversationFault failure) {
+        String message = switch (failure.code()) {
+            case "NOT_FOUND" -> "Resource not found";
+            case "INVALID_INPUT" -> "Invalid request";
+            case "IDEMPOTENCY_CONFLICT" -> "Request ID already used with different content";
+            case "GENERATION_BUSY" -> "A response is already active";
+            case "INVALID_STATE" -> "Operation is not allowed in this state";
+            case "OWNER_STATE_INVALID" -> "Owner state requires operator repair";
+            default -> "Request could not be completed";
+        };
+        return response(failure.status(), failure.code(), message, false);
+    }
+
     @ExceptionHandler({IllegalArgumentException.class, HttpMessageNotReadableException.class})
     ResponseEntity<Body> invalidInput() {
         return response(400, "INVALID_INPUT", "Invalid request", false);

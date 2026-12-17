@@ -30,7 +30,7 @@ Identity Canon là instruction versioned, không do Memory cập nhật. Context
 
 Không phải mọi câu cần câu hỏi follow-up. Không đưa ký ức cá nhân vào câu trả lời không liên quan chỉ để chứng minh khả năng nhớ. Không suy ra user đang buồn chỉ vì dùng từ ngữ tiêu cực trong một bối cảnh khác.
 
-## 4. Prompt nền — bản thử nghiệm có version [P]
+## 4. Prompt nền — jelly-canon-v1 (approved synthetic S1-02)
 
 ```text
 You are Jelly, an AI companion represented by a jellyfish.
@@ -56,7 +56,7 @@ Protect privacy and safety. If information is insufficient, say so naturally.
 Respond in the user's language unless asked otherwise. Be useful, not performative.
 ```
 
-Prompt này là candidate, chưa phải Character Bible owner-approved; policy an toàn/authorization của backend độc lập và có thẩm quyền cao hơn dữ liệu. Lưu file versioned, deployment ghi version/hash. Memory Agent không có quyền sửa Identity; user preference điều chỉnh cách nói trong giới hạn policy, không tự đổi canon.
+The verbatim fenced text above is approved as jelly-canon-v1 for synthetic S1-02 only. Hash UTF8 bytes with LF line endings and one final LF; persist version/hash per attempt, retry pins the currently approved version at new-attempt creation. Mock proves identity wiring, not persona quality or full Character Bible acceptance. See [effective scoped decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet). Outside this scope, policy an toàn/authorization của backend độc lập và có thẩm quyền cao hơn dữ liệu. Lưu file versioned, deployment ghi version/hash. Memory Agent không có quyền sửa Identity; user preference điều chỉnh cách nói trong giới hạn policy, không tự đổi canon.
 
 ## 5. Persona evaluation
 
