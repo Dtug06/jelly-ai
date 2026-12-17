@@ -1,0 +1,281 @@
+{
+  "phase": "scheduler-isolation-red",
+  "tests": "MemorySchedulingTest#memoryWaitDoesNotBlockIndependentScheduledWork",
+  "capturedUtc": "2026-12-17T13:27:11.367Z",
+  "head": "90d5a62fd84444bccbae3894a75a84338d0aa1cd",
+  "fingerprint": "38e445f85d0b8d4eba98dd935e68e7b413e57f7abf8bdc3a5d203d74103aae7b",
+  "files": [
+    {
+      "path": "backend/pom.xml",
+      "sha256": "0e391f5ff0da1281e0afdbe0dacf4e0c7ef18bc798025c9aebd6a7693a53e4b0"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/ApiErrors.java",
+      "sha256": "95a5748acaceaa02a89324a5859ecd9cac97034d439c45c4414f3f090a50adb7"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/ConversationApi.java",
+      "sha256": "1e10e8aedea5ec1ebcfd45c406b3045b2c6c5fe1c757ac72436b2553dd514764"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/JellyAiApplication.java",
+      "sha256": "c6457b3772ca8a3dd6d684fec800c0f9a69b60487a25955048625acbd344abd9"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/LoginThrottle.java",
+      "sha256": "17c5fc7c8a0670db89fb356c57afd3615d428ddb879027aa534a6a431d43d18f"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/MemoryJobApi.java",
+      "sha256": "9a2eb145cd78f8d65e4b4f842b5797ceae908d092e06f7b2eb854d52950d25e2"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/OwnerApi.java",
+      "sha256": "ef2a6fc4f5895334d98e58258590de8ef3afe2eb858c7edd29d9b5a87b538d07"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/OwnerProvisioning.java",
+      "sha256": "6762b475c2e4abedda0e57f243c7afff19ea77f0e294dc678f7f8c6ead2492dd"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/SecurityConfiguration.java",
+      "sha256": "01d7b2a4d40b07b7119d6a39251f093b04e437f0b95f54fc7bba5ada797cd736"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/Accounts.java",
+      "sha256": "3028c0910e7b5960bf79cdd4412d6bf7f4e4c9f14cc959c33d75be1a64169b38"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/OwnerFence.java",
+      "sha256": "81d5f77ec1c14f642fe97583457990b5c647910c90f747613a718294b5b2dd81"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/OwnerPolicies.java",
+      "sha256": "7266b28a86c5fde8c20971fa997a4747d973cef9c3fee603703cac0ce90412cc"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/context/SyntheticContext.java",
+      "sha256": "1511c484e9cfe1d0fb42cf6e19d4f2b8876b1c2086a141f226e85df5210ff370"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/AttemptLifecycle.java",
+      "sha256": "8f7ea77b49d4ccc8ce96fec4283ad131c46017cd94bbfd9a6041d18a9f51ea06"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationBodies.java",
+      "sha256": "13d9efc5a0d13f16dd855b782d08375f0ca8f705428cac21a9c09a321feb68f7"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationFault.java",
+      "sha256": "a3ee8cb1f8733075672fc0d3accfa25da4c0b0234cc66281f6545907123487f9"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationStore.java",
+      "sha256": "482e6dc174be26886fa4ad2fb01bfa02a67d88ce07b58f605c88fec352de7517"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationWorker.java",
+      "sha256": "d19d04d0e27982b5a474fa4a54f68901d30f6daf3c3867c4ee92925ffeab1ed7"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/Timelines.java",
+      "sha256": "4408928db02a8f981be7ad134fa60c3e45ab2eef8f5664b8efe3df0075b84534"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/evidence/SynthesisSources.java",
+      "sha256": "1e45156251a52a5c94f2b8584d2ca8c3c1a81524140f9a44e257cde30640fd72"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/evidence/UserEvidence.java",
+      "sha256": "8173f660ea18b5e9fb6b32a3ca69add20ce7d3b9d3cbae00345cff86a709273a"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/MemoryGateway.java",
+      "sha256": "c0cacaf15e66c2459f93ba0fadd52942082422cd6cf6c793cec8b8334180300e"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/ModelGateway.java",
+      "sha256": "cc2db31095a9ad6790ba0a0b0fdb0908276cfdafd97bc45b7499198ea5e66324"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/OfflineGateway.java",
+      "sha256": "0d368313babf17bbf9f4207034c889e77a0f79d043b2a6c3ec2dbc90d25430d9"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/OfflineMemory.java",
+      "sha256": "021dab32fbed0a9ffa829199a11a4b48da764aad2cc2211e62dfbbf7a1591f7f"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/memory/MemoryEngine.java",
+      "sha256": "c9f5191dc79e335475774e319ab93b566ab478c40a564edeb1d1a1ab9aca2464"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/memory/MemoryJobs.java",
+      "sha256": "7b68fb04e9d64890b206b65b9e31afbc390fb6c4f706db19ab3bc70a7a65ca22"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/memory/MemoryPlan.java",
+      "sha256": "7d8948c34aff5c093a9df09da6404695a28301370d89346e2cc46e0f40d68f1a"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/memory/SyntheticMemoryFixtures.java",
+      "sha256": "e3c55b123114ecbc6e3e3230e63ad5589e62f24dda44bcf30546c49df95a3830"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/worker/MemoryWorkerConfiguration.java",
+      "sha256": "ce88cc830f53fa23aae7dbd644ed37b3d271d65db68d2bb151d70819d79e1967"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/worker/WorkerConfiguration.java",
+      "sha256": "3ef0aea8e321cbc5a53d6b8997e9ca7ae520d2d813a5caac0dd47a671cf7e326"
+    },
+    {
+      "path": "backend/src/main/resources/application-local.properties",
+      "sha256": "cb8f1199e73d1e7d6dcfe825d35476109a5c7906763b697ef5972affad7ae183"
+    },
+    {
+      "path": "backend/src/main/resources/application.properties",
+      "sha256": "841ae8f8816b4c5b4c98d4295e6e576b6cacf74cfc6a92c8cd716253aa01e65e"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__owner_timeline.sql",
+      "sha256": "1006e47167a78f20e9fd1e2c9d0ca084a51fe5adbdf42ddcc281045f46210daf"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__synthetic_conversation.sql",
+      "sha256": "51b0fb91ced0f863a3fcb9d1893c837a729eefc3920717804f6f0dbc953983fd"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__grounded_memory.sql",
+      "sha256": "2ee31bd543f29b656dfc47b18b85d10091c3aa977978043aaede434a47692120"
+    },
+    {
+      "path": "backend/src/main/resources/identity/jelly-canon-v1.txt",
+      "sha256": "a1cbcbfe9d321bf892925e34d0b6d4c86c209b415315fcde3772eca4cd80f5f7"
+    },
+    {
+      "path": "backend/src/test/conversation-client.test.mjs",
+      "sha256": "4a87655a5d4217096fc48a72a21aaf1c7fb6bb967adc92d3a014f669ca3808fc"
+    },
+    {
+      "path": "backend/src/test/fixture-safety.mjs",
+      "sha256": "fc47a6644ba4ca0cb9c5d41b5865b0b08dab90fedb5d8a940fcf73a0253b04e0"
+    },
+    {
+      "path": "backend/src/test/fixture-safety.test.mjs",
+      "sha256": "ee358057183ece52b756f583480c6ae8d08400df25887b51ec26104e227ed814"
+    },
+    {
+      "path": "backend/src/test/identity-resource.test.mjs",
+      "sha256": "a9f9549fa1aa803b755bcccd93a1ba20ab37628bd633651a3de6ab7cd1fa59c9"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/ApiErrorsTest.java",
+      "sha256": "1030d01acc1f6dd179530086deb3b86d9052362f915a888ff2d14ca9a44d9691"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/ConversationApiTest.java",
+      "sha256": "c670b1195cb383266d55a6085371d9c10c218b1c5b8eb034f562c67215ce03b9"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/ConversationWorkerTest.java",
+      "sha256": "32859a20bd9425eac367f72d31833b9a94ab311bf65503d46257c848ca5c43cd"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/DeploymentSecurityTest.java",
+      "sha256": "6d5f9791c85cbb7cc5a66603880a2e867386e378d3b6105bc8eeb854620cae89"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/LoginThrottleTest.java",
+      "sha256": "78d7560ca8964241a731bbade3a24b23a3ab5f159de30da5edfc852e8ef9c63c"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/MemoryJobApiTest.java",
+      "sha256": "842b4e1f68194336c521ede801a9b0d0c200b32e16e0cdec3bcb1b89548899df"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/MemoryPlanTest.java",
+      "sha256": "d5c96696d7c1a41b82286182116a89ee0f33d46c4a693f06d98a4880f2cf027a"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/MemorySchedulingTest.java",
+      "sha256": "e05b2dd6c1a50654c266740ca480ebf9d74e976a4c3352f356a45c63596f86d4"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/OfflineGatewayTest.java",
+      "sha256": "9a2ff99e43f2bc769e0f72221a8460c1b982fd51e139785abb5ab25c4cb05804"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/OwnerApiTest.java",
+      "sha256": "8980c30a583be25a606197bf260f6c64b158e0153e391f79094be05820c4fb62"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/S102PostgresTest.java",
+      "sha256": "86284d74c04a1f4846e9b777d25b179aee1792fca86f3268b3f7bd75d71db2cd"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/S103PostgresTest.java",
+      "sha256": "2d7cde6d927a83701cf25258973a6d0dc331bf06f02cbfb7d6a5435d5a2702b8"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/SecurityConfigurationTest.java",
+      "sha256": "36fea900372528a11a825d52e15df130caad2c75839166db13b1fe1a4ef586e2"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/SyntheticContextTest.java",
+      "sha256": "9dd10ec3b4406ed2cb8d21acec568d0e5868739e0003e0a807fb85aae08e882d"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/SyntheticMemoryFixturesTest.java",
+      "sha256": "60e7c5a09aac79ad6685d5ef5853c65d5115f8d76ed1667d3029f16c84d632f0"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/UserEvidenceGuardTest.java",
+      "sha256": "a22e3f81819d5fd51acba6d09d7fb2fff3281378ca7f14f26cfdd287530d552d"
+    },
+    {
+      "path": "backend/src/test/java/com/jellyai/WorkerConfigurationTest.java",
+      "sha256": "3fe144dc7738629d84822f6449661536fa5466eae82c6de1e2f0eb2fc8db6937"
+    },
+    {
+      "path": "backend/src/test/run-s1-01-acceptance.ps1",
+      "sha256": "a69cd3782794eb29bd00db34fc6c210ee85eb2e5ab0fe804a2943eab63a95077"
+    },
+    {
+      "path": "backend/src/test/run-s1-02-postgres.ps1",
+      "sha256": "b782318e5c3d4356ce75d4e36068beba9d91389a992a58fe72d9290de03142ff"
+    },
+    {
+      "path": "backend/src/test/run-s1-03-postgres.ps1",
+      "sha256": "b4aaed6c447f9fb69a599949302794f4818b3109c7f32e7fddc5d81aa3d23dfa"
+    },
+    {
+      "path": "backend/src/test/s1-01-browser.mjs",
+      "sha256": "c0bbd947dc1e0891e0f30ea12c1c60a1323ec7fb19874e259745da3d3561b169"
+    },
+    {
+      "path": "backend/src/test/s1-01-smoke.mjs",
+      "sha256": "4524897ef0328be6a29ae7da405a049de93bda729fcaf00a0403fedb9ce4855c"
+    },
+    {
+      "path": "backend/src/test/s1-02-client-browser.test.mjs",
+      "sha256": "962d495fa5ffd921a250162c905b497affca1ca9fd7f9dd1526c4f08105435eb"
+    },
+    {
+      "path": "backend/src/test/s1-02-fixture-check.mjs",
+      "sha256": "72744c4795ffe3146f67c2b25dfacee0ef3f10741d6061cf9a25a268251ae554"
+    },
+    {
+      "path": "backend/src/test/s1-03-fixture-check.mjs",
+      "sha256": "2a65d0b205620ad68e3f828c8e408930be673031287aafdcb2c0cfcc862bf089"
+    },
+    {
+      "path": "backend/src/test/s1-03-fixture-safety.mjs",
+      "sha256": "3c7ae66f6d7e73c4fe73ca642a9ea51e97d2a5ff5533582ad559ba949bad8a0d"
+    },
+    {
+      "path": "docs/verification/S1-03/RED_EXCEPTION.md",
+      "sha256": "f3707f366719c4b4ff045dc35991670c34e1445f7eb0e84d0cbe157d8a5106a8"
+    }
+  ]
+}

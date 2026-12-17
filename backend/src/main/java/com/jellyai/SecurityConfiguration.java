@@ -48,7 +48,7 @@ class SecurityConfiguration {
                 .exceptionHandling(errors -> errors
                         .authenticationEntryPoint((request, response, exception) -> {
                             String path = request.getRequestURI();
-                            if (path.equals("/api/v1/me") || path.equals("/api/v1/chat/messages")
+                            if (path.equals("/api/v1/memory-jobs") || path.matches("/api/v1/memory-jobs/[^/]+") || path.equals("/api/v1/me") || path.equals("/api/v1/chat/messages")
                                     || path.matches("/api/v1/chat/attempts/[^/]+")) {
                                 ApiErrors.write(response, 401, "UNAUTHENTICATED", "Authentication required");
                             } else {
@@ -65,7 +65,7 @@ class SecurityConfiguration {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/api/v1/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/me", "/api/v1/chat/messages", "/api/v1/chat/attempts/*").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/me", "/api/v1/chat/messages", "/api/v1/chat/attempts/*", "/api/v1/memory-jobs", "/api/v1/memory-jobs/*").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/logout", "/api/v1/chat/turns",
                                 "/api/v1/chat/turns/*/retry", "/api/v1/chat/attempts/*/cancel").authenticated()
                         .anyRequest().denyAll())

@@ -23,3 +23,7 @@ One provider-neutral generate(request,absoluteDeadline,cancelSignal) returns a t
 Current adapter selection is offline deterministic mock only, no endpoint/provider credentials required or live network. A future provider/tool-loop adapter remains replaceable through this port under separate owner capability/privacy/budget approval; no automatic fallback, no second orchestrator or state machine. Trusted Clock is context, not fabricated tool execution. Adapter neither authorizes recall nor writes Evidence/Conversation/usage records; application coordinates lineage/reservation/finish. Canonical numerical and quota semantics: [Context06](../specs/jelly_ai_design_v02/06_CONTEXT_ENGINEERING.md#approved-s1-02-context-and-mock-budget) and [Data07](../specs/jelly_ai_design_v02/07_DATA_ARCHITECTURE.md#approved-s1-02-additive-migration-outline).
 
 Earlier provider observations above are historical/inherited capability evidence, not current runtime verification or approval for personal data. Mock wiring cannot establish provider reliability, cancellation billing, model token counts, persona quality or schema enforcement.
+
+## Approved synthetic S1-03 Memory operation
+
+The scoped Memory operation has a deterministic typed offline adapter and its own guarded accounting. It returns a plan or typed outcome and performs no domain writes. See [approved specification](../tasks/S1-03_DECISION_PACKET.md).

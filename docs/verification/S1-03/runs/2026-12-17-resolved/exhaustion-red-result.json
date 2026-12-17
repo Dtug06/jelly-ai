@@ -1,0 +1,9 @@
+{
+  "phase": "exhaustion-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#exhaustionClosesWithoutWaitingForBackoffOrQuotaReset+neverReadsExpiredSourceBody+rehearsesAdditiveCorrectiveMigrationOnDisposableFixture'",
+  "startedUtc": "2026-12-17T13:21:35.177Z",
+  "finishedUtc": "2026-12-17T13:21:56.725Z",
+  "exitCode": 1,
+  "fingerprint": "46395f662cfe90f0165be6baa6351713661e5ac4a94af74ef1ad4e684553f344",
+  "sourceUnchanged": true
+}

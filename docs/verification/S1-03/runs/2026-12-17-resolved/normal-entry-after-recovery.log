@@ -1,0 +1,27 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"2c7d3db664cac4b8f3e98fb8a3d514d9ca8a0f92c11ec7bd6f697d3d6a88a5b7","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"0ff42668-4034-40d9-8809-c92d5ab1e3e4","state":{"database":"jelly_fixture_64ff442a13614cbdb3e24ce680e50166","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+The `envFile` option is deprecated, please use `envDir: false` instead.
+8:54:04 PM [vite] http proxy error: /api/v1/chat/attempts/2cb68420-57eb-4621-8717-6ed58f3c7ef8
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+8:54:06 PM [vite] http proxy error: /api/v1/chat/attempts/2cb68420-57eb-4621-8717-6ed58f3c7ef8
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+8:54:10 PM [vite] http proxy error: /api/v1/chat/attempts/2cb68420-57eb-4621-8717-6ed58f3c7ef8
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+file:///<verification-checkout>/backend/src/test/s1-03-smoke.mjs:25
+async function wait(predicate,label,millis=45000){const deadline=Date.now()+millis;while(Date.now()<deadline){if(await predicate())return;await delay(200)}throw Error('S1-03 normal-entry timeout: '+label)}
+                                                                                                                                                                 ^
+
+Error: S1-03 normal-entry timeout: scheduled source 1
+    at wait (file:///<verification-checkout>/backend/src/test/s1-03-smoke.mjs:25:162)
+    at async completed (file:///<verification-checkout>/backend/src/test/s1-03-smoke.mjs:36:46)
+    at async file:///<verification-checkout>/backend/src/test/s1-03-smoke.mjs:47:85
+
+Node.js v22.18.0
+Exception: <verification-checkout>\backend\src\test\run-s1-03-acceptance.ps1:16
+Line |
+  16 |   if($LASTEXITCODE -ne 0){throw 'S1-03 normal-entry fixture failed'}
+     |                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S1-03 normal-entry fixture failed

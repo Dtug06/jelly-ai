@@ -1,0 +1,318 @@
+{
+  "status": "BLOCKED",
+  "blocker": "Implementer introduced missing behavior-first evidence for several new worker/recovery branches; no owner exception granted",
+  "fingerprint": "55b1ff17f32632f734b6f1e6146516b41038c45c36d722677c2d40bea5e7286d",
+  "startedUtc": "2026-12-17T12:48:26.520Z",
+  "setupFailures": [
+    {
+      "command": "final-gates.mjs initial launch",
+      "cause": "Hardcoded PowerShell path absent: ENOENT before Maven started; rerun uses resolved bundled pwsh executable"
+    }
+  ],
+  "commands": [
+    {
+      "name": "maven",
+      "command": ".\\mvnw.cmd -o -q verify",
+      "cwd": "backend",
+      "startedUtc": "2026-12-17T12:48:26.781Z",
+      "finishedUtc": "2026-12-17T12:48:44.904Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "maven.log",
+      "suites": [
+        {
+          "name": "com.jellyai.ApiErrorsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.ConversationApiTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.ConversationWorkerTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.DeploymentSecurityTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.LoginThrottleTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.MemoryJobApiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.MemoryPlanTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.OfflineGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.OwnerApiTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.S102PostgresTest",
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 33
+        },
+        {
+          "name": "com.jellyai.S103PostgresTest",
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 17
+        },
+        {
+          "name": "com.jellyai.SecurityConfigurationTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.SyntheticContextTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.UserEvidenceGuardTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "name": "com.jellyai.WorkerConfigurationTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "name": "s103-postgres",
+      "command": "& backend/src/test/run-s1-03-postgres.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:48:45.182Z",
+      "finishedUtc": "2026-12-17T12:49:08.079Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "s103-postgres.log",
+      "suites": [
+        {
+          "name": "com.jellyai.S103PostgresTest",
+          "tests": 17,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "name": "s102-postgres",
+      "command": "& backend/src/test/run-s1-02-postgres.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:49:08.364Z",
+      "finishedUtc": "2026-12-17T12:49:40.559Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "s102-postgres.log",
+      "suites": [
+        {
+          "name": "com.jellyai.S102PostgresTest",
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "name": "frontend-typecheck",
+      "command": "npm run typecheck",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-17T12:49:40.861Z",
+      "finishedUtc": "2026-12-17T12:49:43.919Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "frontend-typecheck.log"
+    },
+    {
+      "name": "frontend-lint",
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-17T12:49:44.196Z",
+      "finishedUtc": "2026-12-17T12:49:51.675Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "frontend-lint.log"
+    },
+    {
+      "name": "frontend-build",
+      "command": "npm run build",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-17T12:49:51.969Z",
+      "finishedUtc": "2026-12-17T12:49:55.517Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "frontend-build.log"
+    },
+    {
+      "name": "node-tests",
+      "command": "node --test backend/src/test/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:49:55.797Z",
+      "finishedUtc": "2026-12-17T12:50:11.727Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "node-tests.log"
+    },
+    {
+      "name": "docs-tests",
+      "command": "node --test tools/verification/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:50:12.001Z",
+      "finishedUtc": "2026-12-17T12:50:13.081Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "docs-tests.log"
+    },
+    {
+      "name": "provider-offline",
+      "command": "node --test tools/provider-probe/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:50:13.378Z",
+      "finishedUtc": "2026-12-17T12:50:14.455Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "provider-offline.log"
+    },
+    {
+      "name": "s101-s102-http-edge",
+      "command": "& backend/src/test/run-s1-01-acceptance.ps1 -Browser 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe' -Frontend integrated-s102",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:50:14.751Z",
+      "finishedUtc": "2026-12-17T12:52:24.588Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "s101-s102-http-edge.log"
+    },
+    {
+      "name": "docs",
+      "command": "node tools/verification/check-s1-docs.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:52:24.890Z",
+      "finishedUtc": "2026-12-17T12:52:25.827Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "docs.log"
+    },
+    {
+      "name": "diff",
+      "command": "git -c core.safecrlf=false diff --check",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T12:52:26.106Z",
+      "finishedUtc": "2026-12-17T12:52:26.909Z",
+      "exitCode": 0,
+      "sourceUnchanged": true,
+      "log": "diff.log"
+    }
+  ],
+  "finishedUtc": "2026-12-17T12:52:26.911Z",
+  "sourceUnchanged": true,
+  "notRun": [
+    "S1-03 normal HTTP/scheduled Memory journey and JVM restart",
+    "S1-03 Edge/backend integration",
+    "Full A–G/M1–M5 test-first evidence",
+    "Monotonic rollback, pre-handoff policy barrier, keyed late result, complete cursor 5–7 race, corrective migration rehearsal"
+  ],
+  "environment": {
+    "java": "24.0.1, compiler target 21",
+    "node": "22.18.0",
+    "docker": "29.7.2",
+    "postgres": "17.7 / server_version_num 170007",
+    "edge": "159.0.4402.55",
+    "os": "Windows",
+    "provider": "offline synthetic mock only"
+  },
+  "initialContext": {
+    "fingerprint": "b6a0c8423b5efa6a1c7820735502f40235d305a743711fe1f495d6c4fbc15eb3",
+    "files": 76,
+    "mismatches": 0
+  },
+  "scope": {
+    "staged": false,
+    "commit": false,
+    "push": false,
+    "merge": false,
+    "deploy": false,
+    "release": false,
+    "s104": false,
+    "realProvider": false,
+    "realData": false,
+    "extraCreditsPurchased": false
+  },
+  "preserved": "V1/V2 plus pinned S1-02 owner-closure and approved S1-03 historical packet raw hashes independently rechecked unchanged",
+  "scopeCheck": {
+    "checkedUtc": "2026-12-17T12:55:16.974Z",
+    "fingerprint": "55b1ff17f32632f734b6f1e6146516b41038c45c36d722677c2d40bea5e7286d",
+    "sourceFiles": 187,
+    "sourceUnchanged": true,
+    "indexEmpty": true,
+    "head": "90d5a62fd84444bccbae3894a75a84338d0aa1cd",
+    "trackedRuntimeDelta": [
+      "backend/src/main/java/com/jellyai/SecurityConfiguration.java",
+      "backend/src/main/java/com/jellyai/conversation/AttemptLifecycle.java"
+    ],
+    "frontendAndOldGatewayUnchanged": true,
+    "pinnedHistoryAndV1V2Unchanged": true,
+    "verificationFixturesRemoved": true,
+    "releaseAndOwnerAcceptanceNotAsserted": true
+  },
+  "secretScan": {
+    "command": "docker run --rm --pull never --network none --mount type=bind,source=<read-only-source-copy>,target=/scan,readonly zricethezav/gitleaks:v8.30.0 dir /scan --redact=100 --no-banner",
+    "startedUtc": "2026-12-17T12:55:17.476Z",
+    "finishedUtc": "2026-12-17T12:55:19.099Z",
+    "exitCode": 0,
+    "includes": "all tracked/unignored candidates including final generated evidence plus frontend dist; no network",
+    "log": "secret-scan.log"
+  }
+}

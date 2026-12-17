@@ -1,0 +1,11 @@
+
+> jelly-ai-frontend@0.0.1 lint
+> eslint .
+
+
+<verification-checkout>\frontend\src\main.tsx
+   35:10  warning  Fast refresh only works when a file has exports. Move your component(s) to a separate file  react-refresh/only-export-components
+  111:10  warning  Fast refresh only works when a file has exports. Move your component(s) to a separate file  react-refresh/only-export-components
+
+✖ 2 problems (0 errors, 2 warnings)
+

@@ -1,0 +1,9 @@
+{
+  "phase": "final-boundary-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#rechecksAbsoluteDeadlineAfterSqlBeforeHandoff+rechecksSourceCutoffAtAtomicApplyBoundary'",
+  "startedUtc": "2026-12-17T13:30:45.205Z",
+  "finishedUtc": "2026-12-17T13:31:08.955Z",
+  "exitCode": 1,
+  "fingerprint": "184dae7787a1697522e866f0efd8671715f2fc31631358c9e1b7b2e8156e2cad",
+  "sourceUnchanged": true
+}

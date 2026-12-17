@@ -1,0 +1,9 @@
+{
+  "phase": "review-durability-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#timerCleanupFollowsDurabilityAcrossRollbackAndUnknownRetryCommit'",
+  "startedUtc": "2026-12-17T17:35:53.237Z",
+  "finishedUtc": "2026-12-17T17:36:12.221Z",
+  "exitCode": 1,
+  "fingerprint": "7ec0639734d5afcae5aea3f1a84387cb5f0027e3aa78f4feb05bc24da1ca1234",
+  "sourceUnchanged": true
+}

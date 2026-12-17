@@ -1,0 +1,29 @@
+{
+  "checkedUtc": "2026-12-17T17:41:25.310Z",
+  "branch": "codex/s1-03-spec-readiness",
+  "head": "90d5a62fd84444bccbae3894a75a84338d0aa1cd",
+  "prior198RawSourceHashesMatchedBeforeEdits": true,
+  "indexEmpty": true,
+  "singleJellyWriterProcessInventoryChecked": true,
+  "quota": {
+    "plan": "plus",
+    "fiveHourUsedPercent": 20,
+    "weeklyUsedPercent": 35,
+    "credits": 0,
+    "ordinaryUsageAllowed": true
+  },
+  "preEditDisposableFixture": {
+    "name": "jelly-s1-03-verify",
+    "id": "ff26e766-c4f1-4c8d-a0b6-a7be748a81c4",
+    "image": "postgres:17.7",
+    "imageId": "sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4",
+    "serverVersion": 170007,
+    "loopbackPort": 55441,
+    "tmpfs": true,
+    "persistentMounts": 0,
+    "initialRelations": 0,
+    "removed": true
+  },
+  "nativeGoal": "Already complete; reactivation unsupported by available API. Same thread/worktree continued; no duplicate Goal/session.",
+  "provenance": "Read-only tool results in this thread before corrections; full actual fixture guard results also recur in each PostgreSQL/final gate log."
+}

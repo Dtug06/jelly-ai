@@ -1,0 +1,9 @@
+{
+  "phase": "deadline-late-green",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#startsMonotonicBudgetAtInitialReservation+reconcilesKeyedLateResultAfterTimeoutExactlyOnce+fencesElapsedAndAbsoluteDeadline+quotaRepairExpiresWithoutRepeatingInitialCall+rejectsSameVersionStaleTokenAndLeaseEquality+resumesQuotaWaitWithoutNewAttempt'",
+  "startedUtc": "2026-12-17T13:04:23.508Z",
+  "finishedUtc": "2026-12-17T13:05:07.706Z",
+  "exitCode": 0,
+  "fingerprint": "e9b3945e71044e8a723397123eb201452bb44694f3e1778ac9e1fcb927117707",
+  "sourceUnchanged": true
+}

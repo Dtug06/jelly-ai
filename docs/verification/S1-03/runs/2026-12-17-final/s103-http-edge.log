@@ -1,0 +1,5 @@
+Exception: <verification-checkout>\backend\src\test\run-s1-03-acceptance.ps1:5
+Line |
+   5 |  .  $existing){throw 'Fresh S1-03 fixture name unavailable; refusing exi .
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Fresh S1-03 fixture name unavailable; refusing existing container

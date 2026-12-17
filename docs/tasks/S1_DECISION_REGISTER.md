@@ -38,3 +38,9 @@ Current effective behavior = scoped Approved rows below, within their explicit l
 - D09/D10/D15/D19 and wider D11/D18/D14/D20 scopes remain Proposed. No S1-03/04 implementation, privacy/memory/tool routes, real data/provider or release.
 
 Sources must stay synchronized: canonical index00, Product01 slice note, Character02, Domain03, Architecture04, Memory05 boundary, Context06, Data07, API08, Security09, Acceptance10, ADR0002, current readiness/detailed task and derived fixtures. Source responsibility controls subject authority; fixture copies are derived, not canonical policy.
+
+## Effective synthetic S1-03 decision packet
+
+Owner dtug approved A–G and M1–M5 on 17 December 2026 at 15:20 ICT. D09 permits the strict raw cutoff and independent owner metadata projection. D10 permits one neutral document and one direct-root NORMAL block per source. D11 permits the bounded committed scanner, job and contiguous cursor. D15 permits synthetic fixture policy transitions under the shared fence. D18 authorizes only registered USER roots and the scoped correction/grounding rules. D14 and D20 authorize only the deterministic Memory operation and bounded mock accounting. All other scopes retain their prior status.
+
+[Provenance](../verification/S1-03/OWNER_APPROVAL.md) · [Effective packet](S1-03_DECISION_PACKET.md)

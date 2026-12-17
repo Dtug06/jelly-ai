@@ -177,11 +177,13 @@ public class AttemptLifecycle {
  private final UserEvidence evidence;
  private final SyntheticContext context;
  private final Clock clock;
- private final Map<UUID,ReentrantLock> fences=new ConcurrentHashMap<>();
- public AttemptLifecycle(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,UserEvidence evidence,SyntheticContext context,Clock clock){
-  this.jdbc=jdbc;this.tx=new TransactionTemplate(manager);this.policies=policies;this.evidence=evidence;this.context=context;this.clock=clock;
+ private final com.jellyai.account.OwnerFence fence;
+ @org.springframework.beans.factory.annotation.Autowired
+ public AttemptLifecycle(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,UserEvidence evidence,SyntheticContext context,Clock clock,com.jellyai.account.OwnerFence fence){
+  this.jdbc=jdbc;this.tx=new TransactionTemplate(manager);this.policies=policies;this.evidence=evidence;this.context=context;this.clock=clock;this.fence=fence;
  }
- <T> T withOwner(UUID owner,Supplier<T> action){var lock=fences.computeIfAbsent(owner,id->new ReentrantLock());lock.lock();try{return action.get();}finally{lock.unlock();}}
+ <T> T withOwner(UUID owner,Supplier<T> action){return fence.withOwner(owner,action);}
+ public AttemptLifecycle(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,UserEvidence evidence,SyntheticContext context,Clock clock){this(jdbc,manager,policies,evidence,context,clock,new com.jellyai.account.OwnerFence());}
  public Optional<Claim> claim(UUID attempt){
   var metadata=find(attempt,null,false);if(metadata.isEmpty())return Optional.empty();
   return withOwner(metadata.get().owner(),()->tx.execute(status->{

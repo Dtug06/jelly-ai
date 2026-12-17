@@ -1,0 +1,45 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"39700f0f8e447469618a908f8a42fda454e962a61ff1edd021bf73b1a88d3a70","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"state":{"database":"jelly_fixture_c9987b468fec4e369406ba298d89af36","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+20:21:52.114 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_c9987b468fec4e369406ba298d89af36 (PostgreSQL 17.7)
+20:21:52.275 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+20:21:52.287 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 3 migrations (execution time 00:00.044s)
+20:21:52.327 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+20:21:52.433 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+20:21:52.457 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+20:21:52.519 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+20:21:52.587 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.061s)
+20:21:52.776 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_c9987b468fec4e369406ba298d89af36 (PostgreSQL 17.7)
+20:21:52.818 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 3 migrations (execution time 00:00.019s)
+20:21:52.850 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 2
+20:21:52.890 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+20:21:52.956 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v3 (execution time 00:00.062s)
+20:21:55.014 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_c9987b468fec4e369406ba298d89af36 (PostgreSQL 17.7)
+20:21:55.052 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.017s)
+20:21:55.078 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 3
+20:21:55.084 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - fixture additive repair"
+20:21:55.104 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v4 (execution time 00:00.007s)
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.036 s <<< FAILURE! -- in com.jellyai.S103PostgresTest
+[ERROR] com.jellyai.S103PostgresTest.exhaustionClosesWithoutWaitingForBackoffOrQuotaReset -- Time elapsed: 1.813 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Fresh terminal failure is quota-independent and needs no fifth-attempt backoff ==> expected: <FAILED|GAP> but was: <null>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1210)
+	at com.jellyai.S103PostgresTest.exhaustionClosesWithoutWaitingForBackoffOrQuotaReset(S103PostgresTest.java:291)
+
+[ERROR] Failures: 
+[ERROR]   S103PostgresTest.exhaustionClosesWithoutWaitingForBackoffOrQuotaReset:291 Fresh terminal failure is quota-independent and needs no fifth-attempt backoff ==> expected: <FAILED|GAP> but was: <null>
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jelly-ai-backend: There are test failures.
+[ERROR] 
+[ERROR] See <verification-checkout>\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Exception: <verification-checkout>\backend\src\test\run-s1-03-postgres.ps1:36
+Line |
+  36 |      if ($LASTEXITCODE -ne 0) { throw 'S1-03 fixture tests failed' }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S1-03 fixture tests failed

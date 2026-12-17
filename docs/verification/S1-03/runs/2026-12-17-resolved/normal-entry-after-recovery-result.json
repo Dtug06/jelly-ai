@@ -1,0 +1,9 @@
+{
+  "phase": "normal-entry-after-recovery",
+  "command": "& backend/src/test/run-s1-03-acceptance.ps1",
+  "startedUtc": "2026-12-17T13:53:38.016Z",
+  "finishedUtc": "2026-12-17T13:55:02.707Z",
+  "exitCode": 1,
+  "fingerprint": "1a68f95c09b398b413cdb06cffc3e40fabaa13eafb7ac16c6356977e6f18376e",
+  "sourceUnchanged": true
+}

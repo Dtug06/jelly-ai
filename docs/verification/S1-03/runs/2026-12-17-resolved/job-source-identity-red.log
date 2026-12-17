@@ -1,0 +1,19 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"77b7e3ac5c80af9135301f36e3602d9d75278545b1e97802fd9fbba35ec04452","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"state":{"database":"jelly_fixture_f569de6b5d604605baced7c9902072d2","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+[ERROR] COMPILATION ERROR : 
+[ERROR] /<verification-checkout>/backend/src/test/java/com/jellyai/S103PostgresTest.java:[257,70] <anonymous com.jellyai.S103PostgresTest$2> is not abstract and does not override abstract method getConnection(java.lang.String,java.lang.String) in javax.sql.DataSource
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:testCompile (default-testCompile) on project jelly-ai-backend: Compilation failure
+[ERROR] /<verification-checkout>/backend/src/test/java/com/jellyai/S103PostgresTest.java:[257,70] <anonymous com.jellyai.S103PostgresTest$2> is not abstract and does not override abstract method getConnection(java.lang.String,java.lang.String) in javax.sql.DataSource
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Exception: <verification-checkout>\backend\src\test\run-s1-03-postgres.ps1:36
+Line |
+  36 |      if ($LASTEXITCODE -ne 0) { throw 'S1-03 fixture tests failed' }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S1-03 fixture tests failed

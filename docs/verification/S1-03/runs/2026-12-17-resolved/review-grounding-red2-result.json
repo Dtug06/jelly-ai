@@ -1,0 +1,9 @@
+{
+  "phase": "review-grounding-red2",
+  "command": "Push-Location backend; try { .\\mvnw.cmd -o -q '-Dtest=MemoryPlanTest' test; exit $LASTEXITCODE } finally { Pop-Location }",
+  "startedUtc": "2026-12-17T17:34:56.427Z",
+  "finishedUtc": "2026-12-17T17:35:10.534Z",
+  "exitCode": 1,
+  "fingerprint": "c5fb073fafd5ca8edf5fe1e4618e8d80a576a36550cd0dacc4fd9a2c61d42e2a",
+  "sourceUnchanged": true
+}

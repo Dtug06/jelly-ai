@@ -1,0 +1,98 @@
+{
+  "checkedUtc": "2026-12-17T17:41:25.308Z",
+  "priorSourceFingerprint": "06abaed07df5039ccc6e263dbeae1104fabba44c2e6d2c1227cbb42baa475e2c",
+  "allowedChangedPaths": [
+    "backend/src/main/java/com/jellyai/memory/MemoryEngine.java",
+    "backend/src/main/java/com/jellyai/memory/MemoryPlan.java",
+    "backend/src/test/java/com/jellyai/MemoryPlanTest.java",
+    "backend/src/test/java/com/jellyai/S103PostgresTest.java",
+    "docs/verification/S1-03/CHANGE_IMPACT.md"
+  ],
+  "oldHandoffArchivedByteIdentically": true,
+  "oldFinalRunFiles": [
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/doc-rule-tests.log",
+      "sha256": "ff9a860c52a3f9446fd2f501a5db2ec2abf852bd280baeb6999945a91010162e"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/DOCKER_RECOVERY_2.json",
+      "sha256": "a14b544952c583e9d71c0f63af053417b12ceaf02efa2ea056d226b212c8b61d"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/final-docs.log",
+      "sha256": "9d48a97d75dfc9fce605587e6e58a9ab5226ad17f27b8bdd75331ac197fc0fb4"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/final-evidence-docs.log",
+      "sha256": "8b674fa7ffeb9dc007b416497a5bf38d05ffff788244580d8a587c2d021a0777"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/frontend-build.log",
+      "sha256": "fdf1bb96d5620feff00de1b4f46929be37165930163d14339a231de2010494e7"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/frontend-lint.log",
+      "sha256": "4be19e0a76d69f738bdb4f90a77dad6cec7a84e3c3502b73c7e957858a33f9db"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/frontend-typecheck.log",
+      "sha256": "87007996e96cfc104d8fefe3840d5801570445b9fb0a4288081dc4af2b3492d1"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/maven.log",
+      "sha256": "0aa7480c0501741cf7e3e63a8b5906096b1ee5bfe7f1850a442b9782cc0d5baa"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/node-tests.log",
+      "sha256": "15eb1eb51bbd90d2077636baf7ba886dc83669a18fceb92c07820650fea087f8"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/offline-probe.log",
+      "sha256": "e0c494e1e775b979e15cc6e65cf97c102c8433a6d3409d67dc903a342d0b2b44"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/RESULTS.json",
+      "sha256": "bf51d616bdcd8ebaf63da15c458ff704f161e6ebd5a0e137a30914468262e9b2"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/s101-s102-http-edge.log",
+      "sha256": "4b37c64ebb9b18c1d4c0842dbf32592bd23c8bb39b06cce0268fd62a82fcbeda"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/s102-postgres.log",
+      "sha256": "f3369e0a0a4aecba509ad29cb5f1a801903c72ae9e35473e0afe22c8e1665393"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/s103-http-edge-retry1.log",
+      "sha256": "45e4ac58aa963585d43b233b742248cfcba541db4059766cda50cc8109757ce9"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/s103-http-edge.log",
+      "sha256": "8a40347756a000ff3e4ad86fb0c853a5cf5ff82a8afb4bf76a50bd7864852ca4"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/s103-postgres.log",
+      "sha256": "665c5fb1d6e5735b6d83d9dd710b5840473c2ad0f5a476df874c00052b20b987"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/SCOPE_CHECK.json",
+      "sha256": "31894fd298426cb19f8f7ecc43f08f7a2cd662823740379ee1ebdaf50db5dbf4"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/secret-scan.log",
+      "sha256": "dfb2b6af03513289ad99673b789ce9c5db998c9772ef0c95ace6ba1575aca303"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/SOURCE_MANIFEST.json",
+      "sha256": "3daab9d037bba87a33cba784c0628fc543e536636603ed1e3459c9265f7905b8"
+    },
+    {
+      "path": "docs/verification/S1-03/runs/2026-12-17-final/TEST_INPUT_MANIFEST.json",
+      "sha256": "ff1d266f6a43f14548126de0a5082d63d68bf640fd872a0a3bdaa7e1657a653b"
+    }
+  ]
+}

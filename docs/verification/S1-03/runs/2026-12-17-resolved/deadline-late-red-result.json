@@ -1,0 +1,9 @@
+{
+  "phase": "deadline-late-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#startsMonotonicBudgetAtInitialReservation+reconcilesKeyedLateResultAfterTimeoutExactlyOnce'",
+  "startedUtc": "2026-12-17T13:02:53.641Z",
+  "finishedUtc": "2026-12-17T13:03:41.305Z",
+  "exitCode": 1,
+  "fingerprint": "c606bf497e2999f09ddb099b5babfde1436f5f973670f9c747f1515529882d49",
+  "sourceUnchanged": true
+}
