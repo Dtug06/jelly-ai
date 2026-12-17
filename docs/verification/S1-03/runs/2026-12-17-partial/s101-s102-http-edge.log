@@ -1,0 +1,11 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"ace245b40420816aa42fecbab0b08a02f7b8b3dfa29e1549ef632766085a2291","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55439"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"2ed21017-4e3e-4be3-ade5-c5a82c0b63d6","state":{"database":"jelly_fixture_bc3a6cce277843d586cb9a4783a1e16a","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Distinct-owner concurrency PASS: two normalized candidates waited at the lock; exactly one normal CLI success, one policy rejection, complete winner defaults, no loser rows; healthy replays preserve graph
+Database failure classification PASS: missing relation 500/non-retryable, real outage 503/retryable, recovery 200
+The `envFile` option is deprecated, please use `envDir: false` instead.
+S1-02 Edge PASS: whitespace denial preserves editable draft without an accepted turn
+S1-02 Edge PASS: send, cancel, manual retry, active reload, polling and committed history
+S1-01 browser PASS: invalid credentials, cleared password, login, reload, logout and anonymous reload
+S1-02 HTTP PASS: cursor, latest retry identity and durable attempt order
+S1-02 process restart PASS: persisted completed retry and no duplicate message
+S1-01 HTTP smoke PASS: atomic CLI, owner policy, session/CSRF, reload, logout, restart and throttle

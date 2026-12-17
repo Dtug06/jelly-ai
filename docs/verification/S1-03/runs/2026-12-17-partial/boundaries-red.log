@@ -1,0 +1,35 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"edd7cf61161d8e5f44c1d88c98cba76b845d0f379c0fd25e9f17a6e0e869b7cc","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"state":{"database":"jelly_fixture_0fb7ec84a1e143d59ed0af5ce557a1ce","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+19:38:16.362 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_0fb7ec84a1e143d59ed0af5ce557a1ce (PostgreSQL 17.7)
+19:38:16.491 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+19:38:16.498 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 3 migrations (execution time 00:00.038s)
+19:38:16.524 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+19:38:16.622 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+19:38:16.643 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+19:38:16.709 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+19:38:16.789 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.075s)
+19:38:16.922 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_0fb7ec84a1e143d59ed0af5ce557a1ce (PostgreSQL 17.7)
+19:38:16.960 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 3 migrations (execution time 00:00.016s)
+19:38:16.992 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 2
+19:38:17.010 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+19:38:17.067 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v3 (execution time 00:00.042s)
+[ERROR] Tests run: 9, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 6.039 s <<< FAILURE! -- in com.jellyai.S103PostgresTest
+[ERROR] com.jellyai.S103PostgresTest.projectsOwnerMetadataIndependently -- Time elapsed: 0.216 s <<< ERROR!
+com.jellyai.conversation.ConversationFault: NOT_FOUND
+	at com.jellyai.memory.MemoryJobs.get(MemoryJobs.java:10)
+	at com.jellyai.S103PostgresTest.projectsOwnerMetadataIndependently(S103PostgresTest.java:92)
+
+[ERROR] Errors: 
+[ERROR]   S103PostgresTest.projectsOwnerMetadataIndependently:92 � ConversationFault NOT_FOUND
+[ERROR] Tests run: 9, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jelly-ai-backend: 
+[ERROR] 
+[ERROR] See <verification-checkout>\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,9 @@
+{
+  "phase": "review-support-green",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#quoteOracleRejectsMalformedForeignFixtureClaimWithoutRepair'",
+  "startedUtc": "2026-12-17T17:38:11.918Z",
+  "finishedUtc": "2026-12-17T17:38:25.587Z",
+  "exitCode": 1,
+  "fingerprint": "d574d4a3bc4f10619a03f40976403f00b377175af61778c70e6f07537a3e086d",
+  "sourceUnchanged": true
+}

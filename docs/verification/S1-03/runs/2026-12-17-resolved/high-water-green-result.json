@@ -1,0 +1,9 @@
+{
+  "phase": "high-water-green",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#defersAppendBeyondCapturedCommittedHighWater+rejectsDuplicateOriginAndMissingRootAtCommit+advancesFiveThroughSevenOnlyWithExplicitOutcomes+refusesConfirmedSequenceHole+commitsOneGroundedBlock'",
+  "startedUtc": "2026-12-17T13:53:03.356Z",
+  "finishedUtc": "2026-12-17T13:53:29.147Z",
+  "exitCode": 0,
+  "fingerprint": "1a68f95c09b398b413cdb06cffc3e40fabaa13eafb7ac16c6356977e6f18376e",
+  "sourceUnchanged": true
+}

@@ -48,3 +48,7 @@ One mock unit is one UTF8 byte, never a real model token. Envelope compact JSON 
 Input<=8000 code points AND full encoded envelope<=12000; output<=2000; total<=14000; no truncation. Accept checks mandatory envelope with pinned canon/settings; admission rebuilds fresh runtime and checks again, fails persisted attempt if no longer fits. One gateway call and zero tool execution; unexpected tool proposal/EOF without valid complete/output overflow fail without assistant. Zero automatic dispatch retry; explicit manual retry remains separate attempt.
 
 Daily durable quota/reservation is owned by [Data Architecture](07_DATA_ARCHITECTURE.md#approved-s1-02-additive-migration-outline). Real model tokens/prices, tool loop and adaptive recall remain pending future scope.
+
+## Approved synthetic S1-03 scope
+
+The Memory mock request carries the schema revision, one authorized fixture body and server-issued source/document handles. S1-03 limits each attempt to 8,000 input bytes and 2,000 output bytes per call, two calls including at most one schema repair, zero tools and 30 seconds across dispatch, repair and apply. Separate durable Memory accounting allows four attempts per source and 16 call slots per owner UTC day. See [approved packet, E](../../tasks/S1-03_DECISION_PACKET.md).

@@ -1,0 +1,9 @@
+{
+  "phase": "job-source-identity-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#enforcesJobSourceSequenceIdentity+enforcesJobMessageIdentity+restartHonorsLiveLeaseThenReconcilesUnknownReservation+reconcilesCommittedSuccessAfterAmbiguousCommit+preservesSeededEvidence'",
+  "startedUtc": "2026-12-17T13:14:14.749Z",
+  "finishedUtc": "2026-12-17T13:14:33.557Z",
+  "exitCode": 1,
+  "fingerprint": "a325f9821066d8232e62704301b7ddee3ce47d0730eccd4fb6f707ffab6bc3a4",
+  "sourceUnchanged": true
+}

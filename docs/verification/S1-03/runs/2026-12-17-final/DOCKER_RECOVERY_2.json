@@ -1,0 +1,6 @@
+{
+  "reason": "API recurred unavailable at final HTTP pre-create guard; earlier gates retained on unchanged inputs",
+  "authorization": "Same direct user permission to restart Docker Desktop and continue tests",
+  "utc": "2026-12-17T14:18:02.5141210Z",
+  "action": "Restart only installed Desktop/backend/build/agent processes; no image/volume deletion or WSL distro termination"
+}

@@ -1,6 +1,6 @@
 # 08 — API & Tool Contracts
 
-Canonical interfaces with scoped approvals; S1-01 subset is implemented per status, S1-02 approved specification is not implemented yet. Other tool/privacy/SSE rows remain future proposals. Contract semantics canonical; OpenAPI and fixtures generated during implementation preparation. Owner inferred from authenticated session, never from model/client body.
+Canonical interfaces with scoped approvals; S1-01 subset is implemented per status, S1-02 is implemented and accepted within [S1-02 synthetic acceptance](../../verification/S1-02/runs/owner-closure/OWNER_ACCEPTANCE.md). Other tool/privacy/SSE rows remain future proposals. Contract semantics canonical; OpenAPI and fixtures generated during implementation preparation. Owner inferred from authenticated session, never from model/client body.
 
 ## 1. Internal contracts
 
@@ -108,3 +108,13 @@ Precedence: session401 → CSRF403 on mutations → shape/UUID/cursor format400 
 All HTTP errors no-store with safe fixed messages and requestId. Codes: format400 INVALID_INPUT;401 UNAUTHENTICATED;403 CSRF_INVALID;404 NOT_FOUND;409 IDEMPOTENCY_CONFLICT/INVALID_STATE/GENERATION_BUSY;422 INVALID_INPUT. DB errors retain accepted S1-01 503 retryable availability vs500 nonretryable implementation classification. Quota exhaustion is a persisted FAILED/BUDGET_EXCEEDED attempt with accepted Evidence and zero mock calls, not a pre-accept429 that loses input.
 
 S1-02 retry denial precision: an owner-viewable original turn whose CURRENT_INPUT source is no longer eligible returns409 INVALID_STATE for a new retry; a non-viewable/foreign target remains404. A stale worker source/epoch guard cancels old work without dispatch/publication; it never grants recalled-source rights.
+
+## Approved synthetic S1-03 scope
+
+**CT-03 consume.** An internal verified lease, owner epoch and read-set identity authorize one committed registered USER Evidence fixture for AUTO_SYNTHESIS. Return one eligible bounded body and opaque handles or a typed denial. The Evidence scan stays metadata-only. This adds no recall route.
+
+**CT-04 apply.** The worker submits lease, epoch, read set, plan, outcome and cursor expectation. Permitted changes are an empty list or one create-only UPSERT_BLOCK using the issued source and document handles. Guard all data under one transaction. Results are COMMITTED, CONFLICT, DENIED or INVALID.
+
+**CT-06 mock.** Provider-neutral typed Memory operation returns a deterministic plan, NOOP, failure, timeout or cancellation with bounded mock-byte accounting. Repair uses the same allowed input and a normalized reason after fresh guards.
+
+**Job metadata.** Authenticated GET by ID or newest-first list with limit 20 and optional exact state filter. Return job ID, state, coarse reason/outcome and owner-visible block IDs. Missing session is 401, invalid format is 400, and unknown or foreign ID is 404. No content, writes or recall. See [approved packet, A–G](../../tasks/S1-03_DECISION_PACKET.md).

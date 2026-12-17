@@ -1,0 +1,9 @@
+{
+  "phase": "fixture-file-red",
+  "command": "Push-Location backend; try { .\\mvnw.cmd -o -q '-Dtest=SyntheticMemoryFixturesTest' test; exit $LASTEXITCODE } finally { Pop-Location }",
+  "startedUtc": "2026-12-17T13:09:00.690Z",
+  "finishedUtc": "2026-12-17T13:09:13.938Z",
+  "exitCode": 1,
+  "fingerprint": "6962a190f047cec632b6ab5f958ff592cff54fe4f39c2a5b539d168774443004",
+  "sourceUnchanged": true
+}

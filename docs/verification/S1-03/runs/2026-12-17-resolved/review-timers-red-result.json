@@ -1,0 +1,9 @@
+{
+  "phase": "review-timers-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#releasesTimersAfterSuccessAndEachRetry+retainsLiveRepairTimerAcrossQuotaAndWallRollbackThenReleases+releasesTimerAfterExpiredLeaseRecovery+reconcilesCommittedSuccessAfterAmbiguousCommit'",
+  "startedUtc": "2026-12-17T17:34:09.177Z",
+  "finishedUtc": "2026-12-17T17:34:24.117Z",
+  "exitCode": 0,
+  "fingerprint": "ed7a51c6c5361c8e9271821c404d6c4768449f088dc6534aea5e7b221c83294d",
+  "sourceUnchanged": true
+}

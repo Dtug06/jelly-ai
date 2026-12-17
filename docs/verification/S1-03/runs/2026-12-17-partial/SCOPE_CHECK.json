@@ -1,0 +1,16 @@
+{
+  "checkedUtc": "2026-12-17T12:55:16.974Z",
+  "fingerprint": "55b1ff17f32632f734b6f1e6146516b41038c45c36d722677c2d40bea5e7286d",
+  "sourceFiles": 187,
+  "sourceUnchanged": true,
+  "indexEmpty": true,
+  "head": "90d5a62fd84444bccbae3894a75a84338d0aa1cd",
+  "trackedRuntimeDelta": [
+    "backend/src/main/java/com/jellyai/SecurityConfiguration.java",
+    "backend/src/main/java/com/jellyai/conversation/AttemptLifecycle.java"
+  ],
+  "frontendAndOldGatewayUnchanged": true,
+  "pinnedHistoryAndV1V2Unchanged": true,
+  "verificationFixturesRemoved": true,
+  "releaseAndOwnerAcceptanceNotAsserted": true
+}

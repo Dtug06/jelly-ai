@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "mode": "SYNTHETIC_DECLARATIONS",
+  "runtime": "NOT_RUN",
+  "approvalSha256": "299fc2c8817db6d7485ab44e1ffc6237ab55b6c5a0b5893cd0e2a80c94b58ade",
+  "clock": "UTC",
+  "fixtureDefaults": {
+    "owner": "synthetic-owner-a",
+    "sourceKind": "USER",
+    "auto": true,
+    "ingest": true,
+    "recall": false,
+    "cursor": 0,
+    "sourceSeq": 1,
+    "fixture": "preference"
+  },
+  "limits": {
+    "batch": 1,
+    "inputBytes": 8000,
+    "outputBytes": 2000,
+    "attemptMillis": 30000,
+    "maxAttempts": 4,
+    "callsPerAttempt": 2,
+    "slotsPerOwnerUtcDay": 16,
+    "tools": 0
+  },
+  "allowlist": [
+    {
+      "id": "preference",
+      "owner": "synthetic-owner-a",
+      "text": "I prefer diagrams before code.",
+      "oracle": {
+        "changes": [
+          {
+            "op": "UPSERT_BLOCK",
+            "id": "b1",
+            "documentId": "d1",
+            "text": "The user reports preferring diagrams before code.",
+            "priority": "NORMAL",
+            "epistemic": "USER_REPORTED",
+            "sourceRefs": [
+              "S1"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "ordinary",
+      "selector": "S103PostgresTest#commitsOneGroundedBlock",
+      "reviews": [
+        "M1"
+      ],
+      "given": {
+        "text": "I prefer diagrams before code.",
+        "fixture": "preference",
+        "assistant": "FAILED",
+        "sourceSeq": 1,
+        "auto": true,
+        "ingest": true
+      },
+      "expect": {
+        "outcome": "PROCESSED",
+        "cursor": 1,
+        "blocks": 1,
+        "sourceRefs": [
+          "S1"
+        ],
+        "calls": 1
+      }
+    },
+    {
+      "id": "unknown",
+      "selector": "S103PostgresTest#rejectsUnregisteredAndMismatchedFixture",
+      "reviews": [
+        "M1"
+      ],
+      "given": {
+        "text": "I prefer small diagrams.",
+        "fixture": null
+      },
+      "expect": {
+        "outcome": "SKIP",
+        "calls": 0,
+        "blocks": 0
+      }
+    },
+    {
+      "id": "mismatch",
+      "selector": "S103PostgresTest#rejectsUnregisteredAndMismatchedFixture",
+      "reviews": [
+        "M1"
+      ],
+      "given": {
+        "text": "I prefer music.",
+        "fixture": "preference"
+      },
+      "expect": {
+        "outcome": "SKIP",
+        "calls": 0,
+        "blocks": 0
+      }
+    },
+    {
+      "id": "unsupported",
+      "selector": "MemoryPlanTest#validatesOneGroundedBlock",
+      "reviews": [
+        "M1"
+      ],
+      "given": {
+        "fixture": "preference",
+        "plan": {
+          "changes": [
+            {
+              "op": "UPSERT_BLOCK",
+              "id": "b1",
+              "documentId": "d1",
+              "text": "The user prefers audio.",
+              "priority": "NORMAL",
+              "epistemic": "USER_REPORTED",
+              "sourceRefs": [
+                "S1"
+              ]
+            }
+          ]
+        }
+      },
+      "expect": {
+        "apply": "INVALID",
+        "blocks": 0,
+        "cursor": 0
+      }
+    },
+    {
+      "id": "ingest-off",
+      "selector": "S103PostgresTest#checksEligibilityAtCutoff",
+      "reviews": [
+        "M1"
+      ],
+      "given": {
+        "ingest": false,
+        "auto": true
+      },
+      "expect": {
+        "outcome": "SKIP",
+        "calls": 0
+      }
+    },
+    {
+      "id": "cutoff",
+      "selector": "S103PostgresTest#checksEligibilityAtCutoff",
+      "reviews": [
+        "M1"
+      ],
+      "given": {
+        "now": "2026-12-31T00:00:00Z",
+        "observedAt": "2026-12-01T00:00:00Z"
+      },
+      "expect": {
+        "outcome": "GAP",
+        "calls": 0
+      }
+    },
+    {
+      "id": "fence",
+      "selector": "S103PostgresTest#rejectsStaleReadSetAndRollsBack",
+      "reviews": [
+        "M2"
+      ],
+      "given": {
+        "transition": "EPOCH_BUMP_PRE_HANDOFF"
+      },
+      "expect": {
+        "calls": 0,
+        "blocks": 0,
+        "cursor": 0
+      }
+    },
+    {
+      "id": "rollback",
+      "selector": "S103PostgresTest#rejectsStaleReadSetAndRollsBack",
+      "reviews": [
+        "M2"
+      ],
+      "given": {
+        "fault": "LINEAGE_INSERT"
+      },
+      "expect": {
+        "blocks": 0,
+        "cursor": 0
+      }
+    },
+    {
+      "id": "initial-quota",
+      "selector": "S103PostgresTest#resumesQuotaWaitWithoutNewAttempt",
+      "reviews": [
+        "M3"
+      ],
+      "given": {
+        "now": "2026-12-17T23:59:50Z",
+        "phase": "BEFORE_INITIAL",
+        "slots": 16
+      },
+      "expect": {
+        "attempts": 0,
+        "newSlots": 0,
+        "dueAt": "2026-12-18T00:00:00Z"
+      }
+    },
+    {
+      "id": "repair-rollover",
+      "selector": "S103PostgresTest#resumesQuotaWaitWithoutNewAttempt",
+      "reviews": [
+        "M3",
+        "M4"
+      ],
+      "given": {
+        "phase": "BEFORE_REPAIR",
+        "attempt": 1,
+        "usedCalls": 1,
+        "deadline": "2026-12-18T00:00:20Z",
+        "resumeAt": "2026-12-18T00:00:00Z"
+      },
+      "expect": {
+        "attempt": 1,
+        "newSlots": 1,
+        "chargeDay": "2026-12-18"
+      }
+    },
+    {
+      "id": "repair-expired",
+      "selector": "S103PostgresTest#fencesElapsedAndAbsoluteDeadline",
+      "reviews": [
+        "M3",
+        "M4"
+      ],
+      "given": {
+        "phase": "BEFORE_REPAIR",
+        "attempt": 1,
+        "usedCalls": 1,
+        "deadline": "2026-12-18T00:00:20Z",
+        "resumeAt": "2026-12-18T00:00:20Z"
+      },
+      "expect": {
+        "closedAttempts": 1,
+        "newSlots": 0,
+        "blocks": 0,
+        "cursor": 0
+      }
+    },
+    {
+      "id": "apply-elapsed",
+      "selector": "S103PostgresTest#fencesElapsedAndAbsoluteDeadline",
+      "reviews": [
+        "M4"
+      ],
+      "given": {
+        "phase": "APPLY",
+        "leaseLive": true,
+        "elapsedMillis": 30000,
+        "wallMillisBeforeDeadline": 1000
+      },
+      "expect": {
+        "blocks": 0,
+        "cursor": 0,
+        "accountingSettlements": 1
+      }
+    },
+    {
+      "id": "projection-old",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "OLD"
+      },
+      "expect": {
+        "visibleBlockIds": 1,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-auto_off",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "AUTO_OFF"
+      },
+      "expect": {
+        "visibleBlockIds": 1,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-recall_off",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "RECALL_OFF"
+      },
+      "expect": {
+        "visibleBlockIds": 1,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-suppressed",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "SUPPRESSED"
+      },
+      "expect": {
+        "visibleBlockIds": 0,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-purged",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "PURGED"
+      },
+      "expect": {
+        "visibleBlockIds": 0,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-missing",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "MISSING"
+      },
+      "expect": {
+        "visibleBlockIds": 0,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-foreign",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "FOREIGN"
+      },
+      "expect": {
+        "visibleBlockIds": 0,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "projection-permission_lost",
+      "selector": "S103PostgresTest#projectsOwnerMetadataIndependently",
+      "reviews": [
+        "M5"
+      ],
+      "given": {
+        "condition": "PERMISSION_LOST"
+      },
+      "expect": {
+        "visibleBlockIds": 0,
+        "rawText": false,
+        "calls": 0
+      }
+    },
+    {
+      "id": "upgrade",
+      "selector": "S103PostgresTest#preservesSeededEvidence",
+      "reviews": [],
+      "given": {
+        "upgrade": "V2_TO_V3",
+        "seeded": true
+      },
+      "expect": {
+        "preserves": [
+          "owner",
+          "sourceSequences",
+          "ingestFlags",
+          "chatAccounting"
+        ]
+      }
+    },
+    {
+      "id": "smoke",
+      "selector": "s1-03-smoke.mjs",
+      "reviews": [
+        "M1",
+        "M2",
+        "M5"
+      ],
+      "given": {
+        "entry": "POST /chat/turns",
+        "assistant": "FAILED",
+        "restart": true
+      },
+      "expect": {
+        "ownerJobStatus": 200,
+        "foreignJobStatus": 404,
+        "blocks": 1,
+        "sourceRefs": [
+          "S1"
+        ]
+      }
+    }
+  ]
+}

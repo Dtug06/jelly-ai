@@ -1,0 +1,9 @@
+{
+  "phase": "final-boundary-green",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#rechecksAbsoluteDeadlineAfterSqlBeforeHandoff+rechecksSourceCutoffAtAtomicApplyBoundary+rejectsMonotonicExpiryAfterWallClockRollback+policyFenceBeforeHandoffProvesZeroCallsAndRelease+ownerListIsBoundedNewestFirstAndStateFiltered+sharedFencePolicyTransactionWinsWhileModelWaits'",
+  "startedUtc": "2026-12-17T13:32:46.577Z",
+  "finishedUtc": "2026-12-17T13:33:20.159Z",
+  "exitCode": 0,
+  "fingerprint": "3d7d63d9650a9f0c878a65eebce0692f6c335697ada42113a51f7e9a9fc79a0c",
+  "sourceUnchanged": true
+}

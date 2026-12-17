@@ -1,0 +1,1 @@
+PASS: 71 Markdown documents; local/reference links/anchors, IDs, decision/task relations and template structure. HUMAN REVIEW REQUIRED: approval provenance/scope in prose, business semantics, duplicate rules, historical interpretation, range references and complex Markdown/YAML constructs.

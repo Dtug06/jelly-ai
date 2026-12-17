@@ -1,0 +1,46 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"486c2013727ccadbb0fccbb8b55329d53ff84ba8b4df51a23f75f737a1d5a172","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"state":{"database":"jelly_fixture_3e444175a65a4e258a84f03d7ce94fee","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+20:07:41.845 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_3e444175a65a4e258a84f03d7ce94fee (PostgreSQL 17.7)
+20:07:41.974 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+20:07:41.985 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 3 migrations (execution time 00:00.044s)
+20:07:42.010 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+20:07:42.094 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+20:07:42.115 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+20:07:42.172 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+20:07:42.230 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.056s)
+20:07:42.304 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_3e444175a65a4e258a84f03d7ce94fee (PostgreSQL 17.7)
+20:07:42.338 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 3 migrations (execution time 00:00.012s)
+20:07:42.371 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 2
+20:07:42.386 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+20:07:42.440 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v3 (execution time 00:00.041s)
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 5.730 s <<< FAILURE! -- in com.jellyai.S103PostgresTest
+[ERROR] com.jellyai.S103PostgresTest.delayedRepairCannotExtendOriginalDeadline -- Time elapsed: 0.418 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2026-12-17 12:00:31+00> but was: <2026-12-17 19:00:31+07>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at com.jellyai.S103PostgresTest.delayedRepairCannotExtendOriginalDeadline(S103PostgresTest.java:205)
+
+[ERROR] com.jellyai.S103PostgresTest.correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock -- Time elapsed: 0.553 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2026-12-17 12:01:01+00> but was: <2026-12-17 19:01:01+07>
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1199)
+	at com.jellyai.S103PostgresTest.correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock(S103PostgresTest.java:234)
+
+[ERROR] Failures: 
+[ERROR]   S103PostgresTest.correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock:234 expected: <2026-12-17 12:01:01+00> but was: <2026-12-17 19:01:01+07>
+[ERROR]   S103PostgresTest.delayedRepairCannotExtendOriginalDeadline:205 expected: <2026-12-17 12:00:31+00> but was: <2026-12-17 19:00:31+07>
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jelly-ai-backend: There are test failures.
+[ERROR] 
+[ERROR] See <verification-checkout>\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Exception: <verification-checkout>\backend\src\test\run-s1-03-postgres.ps1:36
+Line |
+  36 |      if ($LASTEXITCODE -ne 0) { throw 'S1-03 fixture tests failed' }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S1-03 fixture tests failed

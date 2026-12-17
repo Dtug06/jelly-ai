@@ -1,0 +1,9 @@
+{
+  "phase": "high-water-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#defersAppendBeyondCapturedCommittedHighWater+rejectsDuplicateOriginAndMissingRootAtCommit'",
+  "startedUtc": "2026-12-17T13:50:26.259Z",
+  "finishedUtc": "2026-12-17T13:50:48.273Z",
+  "exitCode": 1,
+  "fingerprint": "c5ffeffb4459664446cbbf5faa4617fc2c983e9a086096dd350f964c3c7acb86",
+  "sourceUnchanged": true
+}

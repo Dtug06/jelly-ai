@@ -1,0 +1,9 @@
+{
+  "phase": "normal-entry-precision",
+  "command": "& backend/src/test/run-s1-03-acceptance.ps1",
+  "startedUtc": "2026-12-17T14:01:27.411Z",
+  "finishedUtc": "2026-12-17T14:04:03.961Z",
+  "exitCode": 0,
+  "fingerprint": "5530cba8c804593b0b8975ea0e1aafe49925e50ec70cc1430b41f1927693bc0b",
+  "sourceUnchanged": true
+}

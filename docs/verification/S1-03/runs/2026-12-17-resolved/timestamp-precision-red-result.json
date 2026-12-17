@@ -1,0 +1,9 @@
+{
+  "phase": "timestamp-precision-red",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#roundTripsNanosecondClockThroughPostgresDeadline+absoluteDeadlineStillGuardsTerminalApplyAfterSql'",
+  "startedUtc": "2026-12-17T13:58:16.151Z",
+  "finishedUtc": "2026-12-17T13:58:38.127Z",
+  "exitCode": 1,
+  "fingerprint": "11a194c21f70b80865c255b1297251b30f74e02e8e53e8667af1cbe35288d64f",
+  "sourceUnchanged": true
+}

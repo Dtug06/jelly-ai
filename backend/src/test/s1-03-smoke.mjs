@@ -1,0 +1,67 @@
+// Ordinary HTTP/UI entry, actual backend and inspected disposable PostgreSQL; no Memory write endpoint.
+import assert from 'node:assert/strict'
+import {execFileSync,spawn} from 'node:child_process'
+import {once} from 'node:events'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {setTimeout as delay} from 'node:timers/promises'
+import {applicationEnvironment} from './s1-03-fixture-safety.mjs'
+import {memoryBrowser} from './s1-03-browser.mjs'
+
+execFileSync('node',['src/test/s1-03-fixture-check.mjs'],{stdio:'inherit',windowsHide:true})
+const db=/^jdbc:postgresql:\/\/127\.0\.0\.1:\d+\/(jelly_fixture[a-z0-9_]*)$/.exec(process.env.JELLY_TEST_DB_URL??'')
+assert.ok(db);assert.equal(process.env.JELLY_TEST_CONTAINER,'jelly-s1-03-verify')
+const inspected=JSON.parse(execFileSync('docker',['inspect',process.env.JELLY_TEST_CONTAINER],{encoding:'utf8',windowsHide:true}))[0],container=inspected.Id
+assert.equal(inspected.Config.Labels['com.jellyai.fixture-id'],process.env.JELLY_TEST_FIXTURE_ID)
+const sql=statement=>execFileSync('docker',['exec',container,'psql','-h','127.0.0.1','-U','postgres','-d',db[1],'-v','ON_ERROR_STOP=1','-Atc',statement],{encoding:'utf8',windowsHide:true}).trim()
+const base='http://127.0.0.1:18091',password='synthetic-'+crypto.randomUUID(),sensitive=new Set([password]),children=[]
+const directory=fs.mkdtempSync(path.join(os.tmpdir(),'jelly-s103-registry-')),registry=path.join(directory,'bindings.txt');fs.writeFileSync(registry,'')
+const environment={...applicationEnvironment(process.env),DB_URL:process.env.JELLY_TEST_DB_URL+'?socketTimeout=3&connectTimeout=3',DB_USER:process.env.JELLY_TEST_DB_USER,DB_PASSWORD:process.env.JELLY_TEST_DB_PASSWORD,SERVER_PORT:'18091',JELLY_MOCK_SCENARIO:'error',JELLY_MOCK_DELAY_MS:'0',JELLY_MEMORY_FIXTURE_BINDINGS:'@'+registry,JELLY_MEMORY_MOCK_SCENARIO:'success',JELLY_OWNER_USERNAME:'synthetic-owner',JELLY_OWNER_DISPLAY_NAME:'Synthetic owner',JELLY_OWNER_PASSWORD:password}
+const java=process.env.JAVA_HOME?path.join(process.env.JAVA_HOME,'bin/java'):'java'
+function launch(args=[],memory=false,chatScenario='error'){const child=spawn(java,['-jar','target/jelly-ai-backend-0.0.1-SNAPSHOT.jar',...args],{env:{...environment,JELLY_MOCK_SCENARIO:chatScenario,SPRING_PROFILES_ACTIVE:memory?'local,synthetic-memory':'local'},stdio:['ignore','pipe','pipe'],windowsHide:true});child.diagnostics='';children.push(child);for(const stream of [child.stdout,child.stderr])stream.on('data',data=>{child.diagnostics+=data});return child}
+async function ready(child){for(let i=0;i<240;i++){if(child.exitCode!==null||child.signalCode!==null)throw Error('Fixture backend exited before ready');try{if((await fetch(base+'/actuator/health')).ok)return}catch{}await delay(150)}throw Error('Fixture backend health timeout')}
+async function stop(child){if(!child||child.exitCode!==null||child.signalCode!==null)return;const exit=once(child,'exit');child.kill();await exit}
+async function wait(predicate,label,millis=45000){const deadline=Date.now()+millis;while(Date.now()<deadline){if(await predicate())return;await delay(200)}throw Error('S1-03 normal-entry timeout: '+label)}
+function client(){let cookie,token;return {
+ async request(route,{method='GET',body}={}){const response=await fetch(base+'/api/v1'+route,{method,headers:{...(cookie?{Cookie:cookie}:{}),...(token?{'X-CSRF-TOKEN':token}:{}),...(body?{'Content-Type':'application/json'}:{})},body:body&&JSON.stringify(body)});const set=response.headers.get('set-cookie');if(set){cookie=set.split(';')[0];sensitive.add(cookie)}return response},
+ async csrf(){const response=await this.request('/csrf');assert.equal(response.status,200);token=(await response.json()).token;sensitive.add(token)},
+ async login(username='synthetic-owner'){await this.csrf();assert.equal((await this.request('/auth/login',{method:'POST',body:{username,password}})).status,204);await this.csrf()}
+}}
+async function job(client,id){const response=await client.request('/memory-jobs/'+id);assert.equal(response.status,200);assert.match(response.headers.get('cache-control'),/no-store/);const value=await response.json();assert.deepEqual(Object.keys(value).sort(),['blockIds','jobId','outcome','reason','state']);return value}
+let owner,app,browser,preview
+const source=seq=>sql(`SELECT id FROM evidence WHERE owner='${owner}' AND source_seq=${seq}`)
+const bindings=ids=>{fs.writeFileSync(registry+'.next',ids.map(id=>owner+':'+id+':preference').join(','));fs.renameSync(registry+'.next',registry)}
+async function failed(seq){await wait(()=>sql(`SELECT a.status FROM attempt a JOIN message m ON m.owner=a.owner AND m.turn_id=a.turn_id AND m.role='USER' JOIN evidence e ON e.owner=m.owner AND e.message_id=m.id WHERE a.owner='${owner}' AND e.source_seq=${seq}`)==='FAILED','assistant failure',15000)}
+async function completed(client,seq,outcome){await wait(async()=>{const list=await(await client.request('/memory-jobs')).json();return Array.isArray(list)&&list.some(j=>j.outcome===outcome&&j.jobId===sql(`SELECT id FROM memory_job WHERE owner='${owner}' AND source_seq=${seq}`))},'scheduled source '+seq);return sql(`SELECT id FROM memory_job WHERE owner='${owner}' AND source_seq=${seq}`)}
+function storeRead(view,root){assert.equal(view.blockIds.length,1);const block=view.blockIds[0];assert.equal(sql(`SELECT text FROM memory_block WHERE owner='${owner}' AND id='${block}'`),'The user reports preferring diagrams before code.');assert.equal(sql(`SELECT count(*) FROM memory_block_source WHERE owner='${owner}' AND block_id='${block}' AND source_id='${root}'`),'1');assert.equal(sql(`SELECT count(*) FROM memory_block_source WHERE owner='${owner}' AND block_id='${block}'`),'1')}
+try{
+ const provision=launch(['provision-owner']);assert.equal((await once(provision,'exit'))[0],0);owner=sql('SELECT id FROM account');assert.match(owner,/^[0-9a-f-]{36}$/);sensitive.add(sql(`SELECT credential_hash FROM account WHERE id='${owner}'`))
+ // Policy changes below occur only while this isolated backend is stopped. Race/fence cases run in-process in JUnit.
+ sql(`UPDATE settings SET auto_enabled=true,epoch=epoch+1 WHERE owner='${owner}'`)
+ app=launch();await ready(app)
+ const anonymous=client();assert.equal((await anonymous.request('/memory-jobs/not-a-uuid')).status,401);assert.equal((await anonymous.request('/memory-jobs?state=bad')).status,401)
+ const {preview:serve}=await import('../../../frontend/node_modules/vite/dist/node/index.js');preview=await serve({root:'../frontend',configFile:false,envFile:false,preview:{host:'127.0.0.1',port:18123,strictPort:true,proxy:{'/api':base,'/actuator':base}}})
+ browser=await memoryBrowser(process.env.JELLY_SMOKE_BROWSER,'http://127.0.0.1:18123',password)
+ await browser.send('I prefer diagrams before code.');await failed(1);const first=source(1);assert.match(first,/^[0-9a-f-]{36}$/);await stop(app);bindings([first])
+ app=launch([],true);await ready(app);let c=client();await c.login();const firstJob=await completed(c,1,'PROCESSED');const firstView=await job(c,firstJob);storeRead(firstView,first)
+ // A second ordinary UI send is consumed by the 30-second scheduler in this live JVM.
+ await browser.send('I prefer diagrams before code.');await failed(2);const second=source(2);bindings([first,second]);const secondJob=await completed(c,2,'PROCESSED');const secondView=await job(c,secondJob);storeRead(secondView,second)
+ const edgeJob=await browser.job(secondJob);assert.equal(edgeJob.status,200);assert.match(edgeJob.cache,/no-store/);assert.deepEqual(edgeJob.body.blockIds,secondView.blockIds)
+ assert.equal(sql(`SELECT count(*) FROM memory_call WHERE owner='${owner}'`),'2');assert.equal(sql(`SELECT count(*) FROM message WHERE owner='${owner}' AND role='ASSISTANT'`),'0');assert.equal(sql(`SELECT count(*) FROM attempt_evidence WHERE owner='${owner}' AND use_purpose<>'CURRENT_INPUT'`),'0')
+ console.log('S1-03 Edge/backend PASS: ordinary UI send, failed assistant, scheduled Memory, authenticated job GET and owner-scoped store/root read')
+ await stop(app);app=launch([],true);await ready(app);assert.equal((await c.request('/memory-jobs/'+secondJob)).status,401);c=client();await c.login();assert.deepEqual((await job(c,firstJob)).blockIds,firstView.blockIds);assert.deepEqual((await job(c,secondJob)).blockIds,secondView.blockIds);assert.equal(sql(`SELECT count(*) FROM memory_call WHERE owner='${owner}'`),'2')
+ const foreign=crypto.randomUUID();sql(`INSERT INTO account(id,username,display_name,credential_hash,status) SELECT '${foreign}','synthetic-foreign','Synthetic foreign',credential_hash,'ACTIVE' FROM account WHERE id='${owner}';INSERT INTO settings(owner) VALUES ('${foreign}');INSERT INTO timeline(id,owner,next_seq) VALUES ('${crypto.randomUUID()}','${foreign}',1)`)
+ const outsider=client();await outsider.login('synthetic-foreign');assert.equal((await outsider.request('/memory-jobs/'+firstJob)).status,404);assert.equal((await outsider.request('/memory-jobs/'+crypto.randomUUID())).status,404);assert.deepEqual(await(await outsider.request('/memory-jobs')).json(),[]);assert.equal(sql(`SELECT count(*) FROM memory_block WHERE owner='${foreign}' AND id='${firstView.blockIds[0]}'`),'0');assert.equal((await c.request('/memory-jobs?state=bad')).status,400);assert.equal((await c.request('/memory-jobs/not-a-uuid')).status,400)
+ console.log('S1-03 restart/isolation PASS: same durable blocks and call slots, old session rejected, real foreign principal gets 404')
+ await stop(app);sql(`UPDATE settings SET auto_enabled=false,epoch=epoch+1 WHERE owner='${owner}'`);app=launch([],true);await ready(app);c=client();await c.login();assert.deepEqual((await job(c,firstJob)).blockIds,firstView.blockIds)
+ assert.equal((await c.request('/chat/turns',{method:'POST',body:{clientMessageId:crypto.randomUUID(),text:'I prefer diagrams before code.'}})).status,201);await failed(3);assert.equal(sql(`SELECT auto_allowed_at_ingest FROM evidence WHERE owner='${owner}' AND source_seq=3`),'f');assert.equal(sql(`SELECT count(*) FROM memory_job WHERE owner='${owner}' AND source_seq=3`),'0')
+ await stop(app);sql(`UPDATE settings SET auto_enabled=true,epoch=epoch+1 WHERE owner='${owner}'`);app=launch([],true,'success');await ready(app);c=client();await c.login();const skipped=await job(c,await completed(c,3,'SKIP'));assert.equal(skipped.reason,'INGEST_OFF');assert.deepEqual(skipped.blockIds,[])
+ const thirdTurn=sql(`SELECT m.turn_id FROM message m JOIN evidence e ON e.owner=m.owner AND e.message_id=m.id WHERE e.owner='${owner}' AND e.source_seq=3`);const retryResponse=await c.request('/chat/turns/'+thirdTurn+'/retry',{method:'POST',body:{retryRequestId:crypto.randomUUID()}});assert.equal(retryResponse.status,201);const retry=await retryResponse.json();await wait(async()=>(await(await c.request('/chat/attempts/'+retry.attemptId)).json()).status==='COMPLETED','successful ordinary chat retry',15000);assert.equal(sql(`SELECT count(*) FROM evidence WHERE owner='${owner}'`),'3');assert.equal((await job(c,skipped.jobId)).outcome,'SKIP');assert.equal(sql(`SELECT count(*) FROM memory_call WHERE owner='${owner}'`),'2');console.log('S1-03 retry regression PASS: successful chat retry does not re-ingest or synthesize an off-period source')
+ await stop(app);app=launch([],true);await ready(app);c=client();await c.login()
+ assert.equal((await c.request('/chat/turns',{method:'POST',body:{clientMessageId:crypto.randomUUID(),text:'I prefer diagrams before code.'}})).status,201);await failed(4);await stop(app)
+ sql(`UPDATE evidence SET observed_at=CURRENT_TIMESTAMP-interval '30 days'-interval '1 second',eligibility_revision=eligibility_revision+1 WHERE owner='${owner}' AND source_seq=4`)
+ app=launch([],true);await ready(app);c=client();await c.login();const gap=await job(c,await completed(c,4,'GAP'));assert.equal(gap.reason,'EXPIRED');assert.deepEqual(gap.blockIds,[]);assert.equal(sql(`SELECT count(*) FROM memory_call WHERE owner='${owner}'`),'2');assert.equal(sql(`SELECT count(*) FROM memory_block WHERE owner='${owner}'`),'2');assert.equal(sql(`SELECT count(*) FROM evidence WHERE owner='${owner}'`),'4');assert.equal(sql(`SELECT synthesis_cursor FROM settings WHERE owner='${owner}'`),'4');assert.equal(sql(`SELECT sum(charged_units) FROM attempt WHERE owner='${owner}' AND status='FAILED'`),'56000');assert.equal(sql(`SELECT count(*) FROM attempt WHERE owner='${owner}' AND status='COMPLETED'`),'1')
+ console.log('S1-03 policy/gap PASS: auto-off metadata remains visible, off-period ingest stays excluded, expired synthetic source is a visible GAP, no extra Memory calls or transcript copies')
+}catch(error){try{console.error('Synthetic fixture state: '+sql(`SELECT json_build_object('jobs',(SELECT json_agg(json_build_object('state',state,'outcome',outcome,'reason',reason,'ordinal',ordinal)) FROM memory_job WHERE owner='${owner}'),'calls',(SELECT count(*) FROM memory_call WHERE owner='${owner}'),'cursor',(SELECT synthesis_cursor FROM settings WHERE owner='${owner}'))`))}catch{}if(app){let diagnostic=app.diagnostics;for(const value of sensitive)diagnostic=diagnostic.replaceAll(value,'[redacted]');console.error(diagnostic.slice(-10000))}throw error}
+finally{await browser?.close();await preview?.close();for(const child of children)await stop(child);for(const child of children)for(const value of sensitive)assert.ok(!child.diagnostics.includes(value),'Fixture secret appeared in backend logs');try{fs.unlinkSync(registry);fs.rmdirSync(directory)}catch{}}

@@ -1,0 +1,9 @@
+{
+  "phase": "scheduler-isolation-red",
+  "command": "Push-Location backend; try { .\\mvnw.cmd -o -q '-Dtest=MemorySchedulingTest#memoryWaitDoesNotBlockIndependentScheduledWork' test; exit $LASTEXITCODE } finally { Pop-Location }",
+  "startedUtc": "2026-12-17T13:27:11.452Z",
+  "finishedUtc": "2026-12-17T13:27:32.017Z",
+  "exitCode": 1,
+  "fingerprint": "38e445f85d0b8d4eba98dd935e68e7b413e57f7abf8bdc3a5d203d74103aae7b",
+  "sourceUnchanged": true
+}

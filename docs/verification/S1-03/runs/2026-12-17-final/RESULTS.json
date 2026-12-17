@@ -1,0 +1,800 @@
+{
+  "status": "PASS",
+  "testInputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+  "startedUtc": "2026-12-17T14:09:32.503Z",
+  "commands": [
+    {
+      "name": "maven",
+      "command": ".\\mvnw.cmd -o -q verify",
+      "cwd": "backend",
+      "startedUtc": "2026-12-17T14:09:32.793Z",
+      "finishedUtc": "2026-12-17T14:09:55.913Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "maven.log",
+      "suites": [
+        {
+          "name": "com.jellyai.ApiErrorsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "unexpectedFailureIsSafeAndCorrelatedWithoutSecretDetails",
+            "schemaAndIntegrityFailuresAreNotRetryable",
+            "specificInputHandlerStillPrecedesFallback",
+            "connectionFailuresRemainRetryable"
+          ]
+        },
+        {
+          "name": "com.jellyai.ConversationApiTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "newSendAndReplayUseExactReceiptAndPrincipalOwner",
+            "invalidShapeIsRejectedBeforeUseCase",
+            "attemptFormatDenialPrecedesLookupAndForeignLookupIs404",
+            "cancelRejectsFormatAndUnknownBodyBeforeTargetLookup",
+            "retryUses201Or200ExactReceiptAndOriginalUserMessage",
+            "retryFormatPrecedesTargetAndStateRetainsCanonicalError",
+            "jsonEscapingIsDecodedBeforeExactReplayComparison",
+            "attemptSnapshotUsesExactApprovedWireShapeAndOnlyObserves",
+            "typedConflictRetainsSpecificHandlerAndCanonicalEnvelope",
+            "cancelReturnsPersistedTerminalWinnerAndRepeatsWithoutOptimisticStatus"
+          ]
+        },
+        {
+          "name": "com.jellyai.ConversationWorkerTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "missingAdmissionNeverCallsGateway",
+            "rejectedExecutorReleasesCertifiedNonDispatch",
+            "tickRecoversThenDispatchesExactlyOnceAndFinishesCachedResult",
+            "heartbeatRemainsIndependentOfGatewayWaitAndFencesCancelSignal"
+          ]
+        },
+        {
+          "name": "com.jellyai.DeploymentSecurityTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "deploymentRejectsHttpEvenFromLoopbackAndIgnoresForwardedHeader"
+          ]
+        },
+        {
+          "name": "com.jellyai.LoginThrottleTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "concurrentFailuresCannotBypassLimit",
+            "capacityFailsClosedAndExpiredFailuresFreeStorage",
+            "successClearsFailures",
+            "fifthFailureBlocksBothKeysUntilExpiry"
+          ]
+        },
+        {
+          "name": "com.jellyai.MemoryJobApiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "requiresAuthenticationBeforeParsing",
+            "projectsOnlyOwnerMetadataAndDeniesMutation"
+          ]
+        },
+        {
+          "name": "com.jellyai.MemoryPlanTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "validatesOneGroundedBlock",
+            "consumesApprovedDeclarativeOracleAndUnsupportedCase"
+          ]
+        },
+        {
+          "name": "com.jellyai.MemorySchedulingTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "syntheticProfileStartsOneScheduledMemoryWorker",
+            "memoryWaitDoesNotBlockIndependentScheduledWork",
+            "provisioningNeverStartsMemoryEvenWithSyntheticProfile"
+          ]
+        },
+        {
+          "name": "com.jellyai.OfflineGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "returnsApprovedTypedOfflineOutcomesWithoutPartialText",
+            "cancellationAndExactDeadlinePreventCompletedResult"
+          ]
+        },
+        {
+          "name": "com.jellyai.OwnerApiTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "meRejectsIncompleteOwnerWithoutRepairingTimeline"
+          ]
+        },
+        {
+          "name": "com.jellyai.S102PostgresTest",
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 33,
+          "cases": [
+            "upgradesSeededV1WithoutDataLoss",
+            "enforcesOwnerRoleUniquenessAndDailyCap",
+            "appendAndSequenceRollbackWithoutDuplicateTextOrRetroactiveEligibility",
+            "committedEvidenceIsOwnerScopedAndConcurrentAppendIsIdempotent",
+            "entireAcceptRollsBackWhenEvidenceWriteFails",
+            "acceptCommitsCompleteGraphAndReplayPrecedesInputAndBusy",
+            "simultaneousSameOperationCreatesOneGraphAndReturnsOneReplay",
+            "simultaneousDifferentOperationsRejectLoserAsBusinessBusy",
+            "lateAttemptFailureRollsBackPreviouslyAppendedEvidenceAndSequences",
+            "snapshotIsOwnerScopedReadOnlyAndNeverExposesPartialMessage",
+            "claimHasFencedLeaseAndRenewalCannotResurrectExpiredWork",
+            "absoluteDeadlineIncludesQueueAndRejectsClaimAtExactBoundary",
+            "admissionPinsCurrentInputLineageAndReservesOnceWithMemoryFlagsOff",
+            "admissionHonorsExactDurableDailyCapAndRetainsAcceptedEvidence",
+            "concurrentAdmissionGrantsOnePermitAndOneReservation",
+            "admissionRechecksDeadlineLeaseEpochAndActiveSourceBeforePermit",
+            "finishAtomicallyPublishesAssistantSelectedAttemptAndKnownUsageOnce",
+            "failedAssistantInsertRollsBackFinishAndReservationSettlement",
+            "queuedCancelIsIdempotentAndLateKnownOutcomeOnlyReconcilesStoredUtcDay",
+            "finishGuardsDeadlineLeaseEpochSourceMonotonicAndOutputCap",
+            "concurrentCancelAndFinishHaveOneTerminalWinnerWithoutQuotaDoubleCharge",
+            "staleDispatchCannotPublishOrReconcileAndMissingLineageFailsClosed",
+            "manualRetryPinsFreshEpochDeadlineWithoutDuplicatingMessageOrEvidence",
+            "onlyLatestUnsuccessfulTurnCanRetryButOlderKeyedReplayStillWorks",
+            "concurrentRetryDeduplicatesKeyAndRejectsDifferentKeyAsBusinessBusy",
+            "recoveryPreservesEligibleQueueButNeverRedispatchesRunningWork",
+            "certifiedRejectedHandoffReleasesReservationWithoutInvocationCharge",
+            "quotaReconciliationFailureRollsBackWholePublication",
+            "actualWorkerCallsGatewayOutsideTransactionAndCompletesOnlyOnce",
+            "cancelledBeforeExecutorStartNeverInvokesGateway",
+            "historyReturnsCommittedLatestPage",
+            "cancellationCannotCommitBetweenFinalValidationAndHandoff",
+            "historyRequiresExistingUnpurgedRootButAllowsSuppression"
+          ]
+        },
+        {
+          "name": "com.jellyai.S103PostgresTest",
+          "tests": 44,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 44,
+          "cases": [
+            "preservesSeededEvidence",
+            "commitsOneGroundedBlock",
+            "rejectsUnregisteredAndMismatchedFixture",
+            "checksEligibilityAtCutoff",
+            "projectsOwnerMetadataIndependently",
+            "resumesQuotaWaitWithoutNewAttempt",
+            "rejectsStaleReadSetAndRollsBack",
+            "fencesElapsedAndAbsoluteDeadline",
+            "recoversWithoutSkipping",
+            "rollsBackLineageFailureAtomically",
+            "fencesIndependentClaimersAndPolicyAfterHandoff",
+            "rejectsSameVersionStaleTokenAndLeaseEquality",
+            "quotaRepairExpiresWithoutRepeatingInitialCall",
+            "rejectsDocumentVersionChange",
+            "commitsNoopAndRejectsSensitiveEvenWithSimulatedGrant",
+            "refusesConfirmedSequenceHole",
+            "enforcesOwnerAndRootConstraints",
+            "startsMonotonicBudgetAtInitialReservation",
+            "reconcilesKeyedLateResultAfterTimeoutExactlyOnce",
+            "rejectsMonotonicExpiryAfterWallClockRollback",
+            "rejectsLeaseExpiryWithAbsoluteTimeRemaining",
+            "delayedRepairCannotExtendOriginalDeadline",
+            "policyFenceBeforeHandoffProvesZeroCallsAndRelease",
+            "missingRootsAndLostOwnerPermissionHideMetadata",
+            "advancesFiveThroughSevenOnlyWithExplicitOutcomes",
+            "correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock",
+            "enforcesJobSourceSequenceIdentity",
+            "enforcesJobMessageIdentity",
+            "restartHonorsLiveLeaseThenReconcilesUnknownReservation",
+            "reconcilesCommittedSuccessAfterAmbiguousCommit",
+            "boundsFourAttemptsToEightConservativeSlots",
+            "expiredRepairDeadlineDoesNotReconstituteInput",
+            "exhaustionClosesWithoutWaitingForBackoffOrQuotaReset",
+            "neverReadsExpiredSourceBody",
+            "rechecksAbsoluteDeadlineAfterSqlBeforeHandoff",
+            "rechecksSourceCutoffAtAtomicApplyBoundary",
+            "ownerListIsBoundedNewestFirstAndStateFiltered",
+            "sharedFencePolicyTransactionWinsWhileModelWaits",
+            "defersAppendBeyondCapturedCommittedHighWater",
+            "rejectsDuplicateOriginAndMissingRootAtCommit",
+            "roundTripsNanosecondClockThroughPostgresDeadline",
+            "absoluteDeadlineStillGuardsTerminalApplyAfterSql",
+            "rotatesFairlyAndDoesNotSpinOnDurableWait",
+            "rehearsesAdditiveCorrectiveMigrationOnDisposableFixture"
+          ]
+        },
+        {
+          "name": "com.jellyai.SecurityConfigurationTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "anonymousAttemptObservationRequiresAuthentication",
+            "localHttpExceptionDoesNotPermitRemoteClients",
+            "loginRequiresCsrf",
+            "otherEndpointsAreDenied",
+            "anonymousConversationMutationsDenyBeforeCsrfAndFormat",
+            "authenticatedMutationsStillRequireCsrf",
+            "anonymousLogoutDeniesBeforeCsrf",
+            "anonymousOwnerEndpointReturnsUnauthorized",
+            "healthIsPublic"
+          ]
+        },
+        {
+          "name": "com.jellyai.SyntheticContextTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "rejectsNullAndBlankWithoutInventedNormalization",
+            "enforcesAllApprovedUnicodeAndEnvelopeFixtures",
+            "exactApprovedEnvelopeAndCanon"
+          ]
+        },
+        {
+          "name": "com.jellyai.SyntheticMemoryFixturesTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "reloadsOnlyEnvironmentOwnedBoundedFixtureBindings"
+          ]
+        },
+        {
+          "name": "com.jellyai.UserEvidenceGuardTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "appendRequiresApplicationTransaction",
+            "rejectsUnboundedScansBeforeDatabaseAccess"
+          ]
+        },
+        {
+          "name": "com.jellyai.WorkerConfigurationTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "webConfigurationStartsScheduledConversationWorker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s103-postgres",
+      "command": "& backend/src/test/run-s1-03-postgres.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:09:56.245Z",
+      "finishedUtc": "2026-12-17T14:10:57.025Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "s103-postgres.log",
+      "suites": [
+        {
+          "name": "com.jellyai.S103PostgresTest",
+          "tests": 44,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "preservesSeededEvidence",
+            "commitsOneGroundedBlock",
+            "rejectsUnregisteredAndMismatchedFixture",
+            "checksEligibilityAtCutoff",
+            "projectsOwnerMetadataIndependently",
+            "resumesQuotaWaitWithoutNewAttempt",
+            "rejectsStaleReadSetAndRollsBack",
+            "fencesElapsedAndAbsoluteDeadline",
+            "recoversWithoutSkipping",
+            "rollsBackLineageFailureAtomically",
+            "fencesIndependentClaimersAndPolicyAfterHandoff",
+            "rejectsSameVersionStaleTokenAndLeaseEquality",
+            "quotaRepairExpiresWithoutRepeatingInitialCall",
+            "rejectsDocumentVersionChange",
+            "commitsNoopAndRejectsSensitiveEvenWithSimulatedGrant",
+            "refusesConfirmedSequenceHole",
+            "enforcesOwnerAndRootConstraints",
+            "startsMonotonicBudgetAtInitialReservation",
+            "reconcilesKeyedLateResultAfterTimeoutExactlyOnce",
+            "rejectsMonotonicExpiryAfterWallClockRollback",
+            "rejectsLeaseExpiryWithAbsoluteTimeRemaining",
+            "delayedRepairCannotExtendOriginalDeadline",
+            "policyFenceBeforeHandoffProvesZeroCallsAndRelease",
+            "missingRootsAndLostOwnerPermissionHideMetadata",
+            "advancesFiveThroughSevenOnlyWithExplicitOutcomes",
+            "correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock",
+            "enforcesJobSourceSequenceIdentity",
+            "enforcesJobMessageIdentity",
+            "restartHonorsLiveLeaseThenReconcilesUnknownReservation",
+            "reconcilesCommittedSuccessAfterAmbiguousCommit",
+            "boundsFourAttemptsToEightConservativeSlots",
+            "expiredRepairDeadlineDoesNotReconstituteInput",
+            "exhaustionClosesWithoutWaitingForBackoffOrQuotaReset",
+            "neverReadsExpiredSourceBody",
+            "rechecksAbsoluteDeadlineAfterSqlBeforeHandoff",
+            "rechecksSourceCutoffAtAtomicApplyBoundary",
+            "ownerListIsBoundedNewestFirstAndStateFiltered",
+            "sharedFencePolicyTransactionWinsWhileModelWaits",
+            "defersAppendBeyondCapturedCommittedHighWater",
+            "rejectsDuplicateOriginAndMissingRootAtCommit",
+            "roundTripsNanosecondClockThroughPostgresDeadline",
+            "absoluteDeadlineStillGuardsTerminalApplyAfterSql",
+            "rotatesFairlyAndDoesNotSpinOnDurableWait",
+            "rehearsesAdditiveCorrectiveMigrationOnDisposableFixture"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s102-postgres",
+      "command": "& backend/src/test/run-s1-02-postgres.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:10:57.252Z",
+      "finishedUtc": "2026-12-17T14:11:32.865Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "s102-postgres.log",
+      "suites": [
+        {
+          "name": "com.jellyai.S102PostgresTest",
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "upgradesSeededV1WithoutDataLoss",
+            "enforcesOwnerRoleUniquenessAndDailyCap",
+            "appendAndSequenceRollbackWithoutDuplicateTextOrRetroactiveEligibility",
+            "committedEvidenceIsOwnerScopedAndConcurrentAppendIsIdempotent",
+            "entireAcceptRollsBackWhenEvidenceWriteFails",
+            "acceptCommitsCompleteGraphAndReplayPrecedesInputAndBusy",
+            "simultaneousSameOperationCreatesOneGraphAndReturnsOneReplay",
+            "simultaneousDifferentOperationsRejectLoserAsBusinessBusy",
+            "lateAttemptFailureRollsBackPreviouslyAppendedEvidenceAndSequences",
+            "snapshotIsOwnerScopedReadOnlyAndNeverExposesPartialMessage",
+            "claimHasFencedLeaseAndRenewalCannotResurrectExpiredWork",
+            "absoluteDeadlineIncludesQueueAndRejectsClaimAtExactBoundary",
+            "admissionPinsCurrentInputLineageAndReservesOnceWithMemoryFlagsOff",
+            "admissionHonorsExactDurableDailyCapAndRetainsAcceptedEvidence",
+            "concurrentAdmissionGrantsOnePermitAndOneReservation",
+            "admissionRechecksDeadlineLeaseEpochAndActiveSourceBeforePermit",
+            "finishAtomicallyPublishesAssistantSelectedAttemptAndKnownUsageOnce",
+            "failedAssistantInsertRollsBackFinishAndReservationSettlement",
+            "queuedCancelIsIdempotentAndLateKnownOutcomeOnlyReconcilesStoredUtcDay",
+            "finishGuardsDeadlineLeaseEpochSourceMonotonicAndOutputCap",
+            "concurrentCancelAndFinishHaveOneTerminalWinnerWithoutQuotaDoubleCharge",
+            "staleDispatchCannotPublishOrReconcileAndMissingLineageFailsClosed",
+            "manualRetryPinsFreshEpochDeadlineWithoutDuplicatingMessageOrEvidence",
+            "onlyLatestUnsuccessfulTurnCanRetryButOlderKeyedReplayStillWorks",
+            "concurrentRetryDeduplicatesKeyAndRejectsDifferentKeyAsBusinessBusy",
+            "recoveryPreservesEligibleQueueButNeverRedispatchesRunningWork",
+            "certifiedRejectedHandoffReleasesReservationWithoutInvocationCharge",
+            "quotaReconciliationFailureRollsBackWholePublication",
+            "actualWorkerCallsGatewayOutsideTransactionAndCompletesOnlyOnce",
+            "cancelledBeforeExecutorStartNeverInvokesGateway",
+            "historyReturnsCommittedLatestPage",
+            "cancellationCannotCommitBetweenFinalValidationAndHandoff",
+            "historyRequiresExistingUnpurgedRootButAllowsSuppression"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "frontend-typecheck",
+      "command": "npm run typecheck",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-17T14:11:33.097Z",
+      "finishedUtc": "2026-12-17T14:11:36.694Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "frontend-typecheck.log"
+    },
+    {
+      "name": "frontend-lint",
+      "command": "npm run lint",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-17T14:11:36.950Z",
+      "finishedUtc": "2026-12-17T14:11:44.098Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "frontend-lint.log"
+    },
+    {
+      "name": "frontend-build",
+      "command": "npm run build",
+      "cwd": "frontend",
+      "startedUtc": "2026-12-17T14:11:44.327Z",
+      "finishedUtc": "2026-12-17T14:11:48.497Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "frontend-build.log"
+    },
+    {
+      "name": "node-tests",
+      "command": "node --test backend/src/test/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:11:48.729Z",
+      "finishedUtc": "2026-12-17T14:12:05.227Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "node-tests.log"
+    },
+    {
+      "name": "doc-rule-tests",
+      "command": "node --test tools/verification/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:12:05.362Z",
+      "finishedUtc": "2026-12-17T14:12:06.142Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "doc-rule-tests.log"
+    },
+    {
+      "name": "offline-probe",
+      "command": "node --test tools/provider-probe/*.test.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:12:06.277Z",
+      "finishedUtc": "2026-12-17T14:12:06.985Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "offline-probe.log"
+    },
+    {
+      "name": "s103-http-edge",
+      "command": "& backend/src/test/run-s1-03-acceptance.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:12:07.131Z",
+      "finishedUtc": "2026-12-17T14:18:02.180Z",
+      "exitCode": 1,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "s103-http-edge.log"
+    },
+    {
+      "name": "s103-http-edge",
+      "command": "& backend/src/test/run-s1-03-acceptance.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:18:58.081Z",
+      "finishedUtc": "2026-12-17T14:21:37.093Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "s103-http-edge-retry1.log"
+    },
+    {
+      "name": "s101-s102-http-edge",
+      "command": "& backend/src/test/run-s1-01-acceptance.ps1 -Browser 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe' -Frontend integrated-s102",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:21:37.227Z",
+      "finishedUtc": "2026-12-17T14:24:14.301Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "s101-s102-http-edge.log"
+    },
+    {
+      "name": "diff",
+      "command": "git -c core.safecrlf=false diff --check",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:24:14.536Z",
+      "finishedUtc": "2026-12-17T14:24:15.544Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "diff.log"
+    },
+    {
+      "name": "final-docs",
+      "command": "node tools/verification/check-s1-docs.mjs",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T14:24:15.992Z",
+      "finishedUtc": "2026-12-17T14:24:17.020Z",
+      "exitCode": 0,
+      "inputFingerprint": "a62f08ab86f3b2c3090c9e1568789124b9b46976afc9a2df281b80c1f2428d0e",
+      "inputsUnchanged": true,
+      "log": "final-docs.log"
+    }
+  ],
+  "closureMetadataChanges": [
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "beforeSha256": "61b1f9aca92d3ffedc1beb2feda624e6cdedf37621138fd7c5e04b49ea8d1901",
+      "afterSha256": "f28fd69094551da295b82ec61f73135adefdfab0734869035721edb66e18b0ae",
+      "change": "Lifecycle state words only"
+    },
+    {
+      "path": "docs/tasks/S1_WALKING_SKELETON.md",
+      "beforeSha256": "6774e8df8483260c4f6b21910f9ffb1055060ee0f332df2ecb7636e5f44aebc0",
+      "afterSha256": "33cc6015fef154758b7d1bc6554ad0b47e87c486495f3fd897638bac6d5eb65e",
+      "change": "Lifecycle state words only"
+    },
+    {
+      "path": "docs/tasks/S1-03_GROUNDED_SYNTHESIS.md",
+      "beforeSha256": "c6a4cc005b67d643738844a5ebea18976e8dc7938dbb62a803b910f3d6390d38",
+      "afterSha256": "5117a446ae294c36ce1f1c55b2293e3ffadd9bf3f84b8b9b684332c5cc4a2fe4",
+      "change": "Lifecycle state words only"
+    },
+    {
+      "path": "docs/tasks/S1-03_DECISION_PACKET.md",
+      "beforeSha256": "be883827590bcb6ff6579cba844e1efc384ea0a2877714ed8d51a1eab03c17c1",
+      "afterSha256": "8d3da66def1794bd307625136c99148c22ec27f95b1665404503ec49441e3df6",
+      "change": "Lifecycle state words only"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "beforeSha256": "f28fd69094551da295b82ec61f73135adefdfab0734869035721edb66e18b0ae",
+      "afterSha256": "76b3c8b7b87bf15317093be3635cdd4296fbe5e0d5a357aa5f7f120323b91764",
+      "change": "Completion-status qualifier only",
+      "nonStatusContentSha256": "5996667688efa05064ec872acc21bb71dde8e1b4782c9d212b4cf9a22753d230"
+    },
+    {
+      "path": "docs/tasks/S1_WALKING_SKELETON.md",
+      "beforeSha256": "33cc6015fef154758b7d1bc6554ad0b47e87c486495f3fd897638bac6d5eb65e",
+      "afterSha256": "9454f52bdc7c1612497c438cbf3bc000da03555052dcaf4905e5ef4d53c29178",
+      "change": "Completion-status qualifier only",
+      "nonStatusContentSha256": "096be4281ff53b41d3f408db262c6d7b830a290988b480daf0e673927dca75dc"
+    },
+    {
+      "path": "docs/tasks/S1-03_GROUNDED_SYNTHESIS.md",
+      "beforeSha256": "5117a446ae294c36ce1f1c55b2293e3ffadd9bf3f84b8b9b684332c5cc4a2fe4",
+      "afterSha256": "7cd4e58ba9820aad29c3eec9faf4b223bf61b03eec44410887836aa931dbe522",
+      "change": "Completion-status qualifier only",
+      "nonStatusContentSha256": "b15d65029388bd77b62266057637d1aa6b0c489762e5f13307b401288a200e07"
+    },
+    {
+      "path": "docs/tasks/S1-03_DECISION_PACKET.md",
+      "beforeSha256": "8d3da66def1794bd307625136c99148c22ec27f95b1665404503ec49441e3df6",
+      "afterSha256": "c7a2e91231a28e5b5df53821cebe75820f2184d3282b2150fd61f9283fe6a2cc",
+      "change": "Completion-status qualifier only",
+      "nonStatusContentSha256": "4ab41e92e91f666b06d9d8387fc5a012523a60be5c2b1555677a0d3dec73e57a"
+    }
+  ],
+  "note": "Runtime, tests, fixture and approved rule inputs remain byte-identical. Only lifecycle words in the four named summary/task files may change from IN_PROGRESS to COMPLETE after gates; their normalized full content is checked. Final raw-byte source fingerprint is captured at closure. No acceptance/release. Final closure also clarified pending/through-final-gates wording in those same completion-status summaries. The recorded non-status hashes prove rules unchanged; final raw source hashes and final documentation/secret checks include that metadata.",
+  "jarSha256": "199d3979010253e3bad179326aa549ffdac48ad823ecb674a9314f4ae7b6d86e",
+  "finishedUtc": "2026-12-17T14:24:17.402Z",
+  "resumedUtc": "2026-12-17T14:18:55.346Z",
+  "priorInfrastructureFailure": "Gate failed s103-http-edge",
+  "sourceFingerprint": "06abaed07df5039ccc6e263dbeae1104fabba44c2e6d2c1227cbb42baa475e2c",
+  "completionMetadataClarified": true,
+  "tddException": "RED_EXCEPTION.md: owner resolution relayed 19:57 ICT, [private reference withheld]; only existing pre-RED branches on 55b1ff17 snapshot; no tests waived, no reconstructed RED",
+  "environment": {
+    "java": "24.0.1 (target 21)",
+    "node": "22.18.0",
+    "postgres": "17.7 / 170007",
+    "docker": "29.7.2",
+    "edge": "159.0.4402.55",
+    "provider": "offline synthetic mocks only"
+  },
+  "phaseReceipts": [
+    {
+      "phase": "deadline-late-green",
+      "exitCode": 0,
+      "fingerprint": "e9b3945e71044e8a723397123eb201452bb44694f3e1778ac9e1fcb927117707",
+      "receipt": "../2026-12-17-resolved/deadline-late-green-result.json"
+    },
+    {
+      "phase": "deadline-late-red",
+      "exitCode": 1,
+      "fingerprint": "c606bf497e2999f09ddb099b5babfde1436f5f973670f9c747f1515529882d49",
+      "receipt": "../2026-12-17-resolved/deadline-late-red-result.json"
+    },
+    {
+      "phase": "declared-oracle-verification",
+      "exitCode": 0,
+      "fingerprint": "ed7a51c6c5361c8e9271821c404d6c4768449f088dc6534aea5e7b221c83294d",
+      "receipt": "../2026-12-17-resolved/declared-oracle-verification-result.json"
+    },
+    {
+      "phase": "exhaustion-green",
+      "exitCode": 0,
+      "fingerprint": "6e065a2d8d0c40a6e135a4a4dd1224787269c862027a2042b97658275a5f193b",
+      "receipt": "../2026-12-17-resolved/exhaustion-green-result.json"
+    },
+    {
+      "phase": "exhaustion-red",
+      "exitCode": 1,
+      "fingerprint": "46395f662cfe90f0165be6baa6351713661e5ac4a94af74ef1ad4e684553f344",
+      "receipt": "../2026-12-17-resolved/exhaustion-red-result.json"
+    },
+    {
+      "phase": "fence-cursor-correction-verification",
+      "exitCode": 1,
+      "fingerprint": "9e2ae4065c3888440743a7ae07fdcb360344113a5ac429b04dae08cac790b42e",
+      "receipt": "../2026-12-17-resolved/fence-cursor-correction-verification-result.json"
+    },
+    {
+      "phase": "final-boundary-green",
+      "exitCode": 0,
+      "fingerprint": "3d7d63d9650a9f0c878a65eebce0692f6c335697ada42113a51f7e9a9fc79a0c",
+      "receipt": "../2026-12-17-resolved/final-boundary-green-result.json"
+    },
+    {
+      "phase": "final-boundary-red",
+      "exitCode": 1,
+      "fingerprint": "184dae7787a1697522e866f0efd8671715f2fc31631358c9e1b7b2e8156e2cad",
+      "receipt": "../2026-12-17-resolved/final-boundary-red-result.json"
+    },
+    {
+      "phase": "final-projection-fairness-verification",
+      "exitCode": 0,
+      "fingerprint": "ed7a51c6c5361c8e9271821c404d6c4768449f088dc6534aea5e7b221c83294d",
+      "receipt": "../2026-12-17-resolved/final-projection-fairness-verification-result.json"
+    },
+    {
+      "phase": "fixture-file-green",
+      "exitCode": 0,
+      "fingerprint": "b147ba23e254189076abae43b1e49df2dd26ece5dffe40a43c4064b29cfe7eef",
+      "receipt": "../2026-12-17-resolved/fixture-file-green-result.json"
+    },
+    {
+      "phase": "fixture-file-red",
+      "exitCode": 1,
+      "fingerprint": "6962a190f047cec632b6ab5f958ff592cff54fe4f39c2a5b539d168774443004",
+      "receipt": "../2026-12-17-resolved/fixture-file-red-result.json"
+    },
+    {
+      "phase": "high-water-green",
+      "exitCode": 0,
+      "fingerprint": "1a68f95c09b398b413cdb06cffc3e40fabaa13eafb7ac16c6356977e6f18376e",
+      "receipt": "../2026-12-17-resolved/high-water-green-result.json"
+    },
+    {
+      "phase": "high-water-red",
+      "exitCode": 1,
+      "fingerprint": "c5ffeffb4459664446cbbf5faa4617fc2c983e9a086096dd350f964c3c7acb86",
+      "receipt": "../2026-12-17-resolved/high-water-red-result.json"
+    },
+    {
+      "phase": "job-source-identity-green",
+      "exitCode": 0,
+      "fingerprint": "81c82234f7c82acb2e9b56429b772a99ae886a81af875ff2bb8d56f4e7a4b662",
+      "receipt": "../2026-12-17-resolved/job-source-identity-green-result.json"
+    },
+    {
+      "phase": "job-source-identity-red",
+      "exitCode": 1,
+      "fingerprint": "a325f9821066d8232e62704301b7ddee3ce47d0730eccd4fb6f707ffab6bc3a4",
+      "receipt": "../2026-12-17-resolved/job-source-identity-red-result.json"
+    },
+    {
+      "phase": "job-source-identity-red2",
+      "exitCode": 1,
+      "fingerprint": "5a9827069bc48674598cf30aefcec7685341c73850156f156ac6edff85d3a941",
+      "receipt": "../2026-12-17-resolved/job-source-identity-red2-result.json"
+    },
+    {
+      "phase": "normal-entry-after-recovery",
+      "exitCode": 1,
+      "fingerprint": "1a68f95c09b398b413cdb06cffc3e40fabaa13eafb7ac16c6356977e6f18376e",
+      "receipt": "../2026-12-17-resolved/normal-entry-after-recovery-result.json"
+    },
+    {
+      "phase": "normal-entry-initial",
+      "exitCode": 1,
+      "fingerprint": "d53bee4f7fcf0219a44acc4ab843eda0819319d55662243c79fc1062ad52b378",
+      "receipt": "../2026-12-17-resolved/normal-entry-initial-result.json"
+    },
+    {
+      "phase": "normal-entry-precision",
+      "exitCode": 0,
+      "fingerprint": "5530cba8c804593b0b8975ea0e1aafe49925e50ec70cc1430b41f1927693bc0b",
+      "receipt": "../2026-12-17-resolved/normal-entry-precision-result.json"
+    },
+    {
+      "phase": "scheduler-isolation-green",
+      "exitCode": 0,
+      "fingerprint": "184dae7787a1697522e866f0efd8671715f2fc31631358c9e1b7b2e8156e2cad",
+      "receipt": "../2026-12-17-resolved/scheduler-isolation-green-result.json"
+    },
+    {
+      "phase": "scheduler-isolation-red",
+      "exitCode": 1,
+      "fingerprint": "38e445f85d0b8d4eba98dd935e68e7b413e57f7abf8bdc3a5d203d74103aae7b",
+      "receipt": "../2026-12-17-resolved/scheduler-isolation-red-result.json"
+    },
+    {
+      "phase": "timestamp-assertion-verification",
+      "exitCode": 0,
+      "fingerprint": "6962a190f047cec632b6ab5f958ff592cff54fe4f39c2a5b539d168774443004",
+      "receipt": "../2026-12-17-resolved/timestamp-assertion-verification-result.json"
+    },
+    {
+      "phase": "timestamp-precision-green",
+      "exitCode": 0,
+      "fingerprint": "5530cba8c804593b0b8975ea0e1aafe49925e50ec70cc1430b41f1927693bc0b",
+      "receipt": "../2026-12-17-resolved/timestamp-precision-green-result.json"
+    },
+    {
+      "phase": "timestamp-precision-red",
+      "exitCode": 1,
+      "fingerprint": "11a194c21f70b80865c255b1297251b30f74e02e8e53e8667af1cbe35288d64f",
+      "receipt": "../2026-12-17-resolved/timestamp-precision-red-result.json"
+    }
+  ],
+  "notRun": [
+    "Real providers/personal data, S1-04, wider Vault/consent/privacy operations, production deployment: prohibited/deferred, not required by this synthetic slice"
+  ],
+  "currentGateResults": {
+    "maven": 0,
+    "s103-postgres": 0,
+    "s102-postgres": 0,
+    "frontend-typecheck": 0,
+    "frontend-lint": 0,
+    "frontend-build": 0,
+    "node-tests": 0,
+    "doc-rule-tests": 0,
+    "offline-probe": 0,
+    "s103-http-edge": 0,
+    "s101-s102-http-edge": 0,
+    "diff": 0,
+    "final-docs": 0
+  },
+  "scopeCheck": {
+    "checkedUtc": "2026-12-17T14:24:25.441Z",
+    "fingerprint": "06abaed07df5039ccc6e263dbeae1104fabba44c2e6d2c1227cbb42baa475e2c",
+    "sourceFiles": 198,
+    "sourceUnchanged": true,
+    "indexEmpty": true,
+    "head": "90d5a62fd84444bccbae3894a75a84338d0aa1cd",
+    "trackedRuntimeDelta": [
+      "backend/src/main/java/com/jellyai/SecurityConfiguration.java",
+      "backend/src/main/java/com/jellyai/conversation/AttemptLifecycle.java"
+    ],
+    "frontendAndOldGatewayUnchanged": true,
+    "pinnedHistoryAndV1V2Unchanged": true,
+    "verificationFixturesRemoved": true,
+    "releaseAndOwnerAcceptanceNotAsserted": true
+  },
+  "secretScan": {
+    "command": "docker run --rm --pull never --network none --mount type=bind,source=<read-only-source-copy>,target=/scan,readonly zricethezav/gitleaks:v8.30.0 dir /scan --redact=100 --no-banner",
+    "startedUtc": "2026-12-17T14:24:26.134Z",
+    "finishedUtc": "2026-12-17T14:24:28.005Z",
+    "exitCode": 0,
+    "includes": "all tracked/unignored candidates including final generated evidence plus frontend dist; no network",
+    "log": "secret-scan.log"
+  },
+  "completedUtc": "2026-12-17T14:24:28.006Z"
+}

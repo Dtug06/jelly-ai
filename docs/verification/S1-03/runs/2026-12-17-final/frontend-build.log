@@ -1,0 +1,13 @@
+
+> jelly-ai-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.28 kB │ gzip:  0.22 kB
+dist/assets/index-C3_pbh4G.js  199.62 kB │ gzip: 63.10 kB
+
+✓ built in 204ms

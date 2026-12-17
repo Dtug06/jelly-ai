@@ -95,3 +95,7 @@ Source-lineage conservatism can hide an assistant message that also contains use
 ## Approved S1-02 boundary only
 
 Evidence append/sequence and committed scan ownership follow [Domain Model](03_DOMAIN_MODEL.md). S1-02 accepts one user-message root before generation, ingest eligibility and CURRENT_INPUT lineage. No Memory worker/blocks/recall/explicit remember/edit/consent API is implemented or approved by this slice; future S1-03/04 use the same committed source contract. Other Memory proposals retain their status.
+
+## Approved synthetic S1-03 scope
+
+The scoped worker processes one contiguous registered source per job on startup and at 30-second ticks. A bounded plan contains NOOP or one create-only USER_REPORTED block with a direct eligible root and NORMAL priority in a neutral document. Grounding uses an independent fixture oracle. The worker records PROCESSED, NOOP, SKIP or GAP atomically with cursor advance. Job wait, retries, correction precedence and metadata projection are defined by the [approved packet, A–G](../../tasks/S1-03_DECISION_PACKET.md). Broader batches, Core mutation, recall and privacy operations remain future scope.

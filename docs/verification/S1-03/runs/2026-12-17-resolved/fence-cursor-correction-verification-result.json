@@ -1,0 +1,9 @@
+{
+  "phase": "fence-cursor-correction-verification",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#rejectsMonotonicExpiryAfterWallClockRollback+rejectsLeaseExpiryWithAbsoluteTimeRemaining+delayedRepairCannotExtendOriginalDeadline+policyFenceBeforeHandoffProvesZeroCallsAndRelease+missingRootsAndLostOwnerPermissionHideMetadata+advancesFiveThroughSevenOnlyWithExplicitOutcomes+correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock'",
+  "startedUtc": "2026-12-17T13:07:25.814Z",
+  "finishedUtc": "2026-12-17T13:07:47.325Z",
+  "exitCode": 1,
+  "fingerprint": "9e2ae4065c3888440743a7ae07fdcb360344113a5ac429b04dae08cac790b42e",
+  "sourceUnchanged": true
+}

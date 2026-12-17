@@ -1,0 +1,9 @@
+{
+  "phase": "job-source-identity-green",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#enforcesJobSourceSequenceIdentity+enforcesJobMessageIdentity+restartHonorsLiveLeaseThenReconcilesUnknownReservation+reconcilesCommittedSuccessAfterAmbiguousCommit+preservesSeededEvidence+boundsFourAttemptsToEightConservativeSlots+expiredRepairDeadlineDoesNotReconstituteInput+resumesQuotaWaitWithoutNewAttempt+quotaRepairExpiresWithoutRepeatingInitialCall'",
+  "startedUtc": "2026-12-17T13:19:31.205Z",
+  "finishedUtc": "2026-12-17T13:20:04.298Z",
+  "exitCode": 0,
+  "fingerprint": "81c82234f7c82acb2e9b56429b772a99ae886a81af875ff2bb8d56f4e7a4b662",
+  "sourceUnchanged": true
+}

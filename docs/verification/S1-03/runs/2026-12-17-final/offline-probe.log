@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: HTTP 400
+ok 1 - HTTP 400
+  ---
+  duration_ms: 24.4769
+  type: 'test'
+  ...
+# Subtest: HTTP 401
+ok 2 - HTTP 401
+  ---
+  duration_ms: 0.1957
+  type: 'test'
+  ...
+# Subtest: HTTP 429
+ok 3 - HTTP 429
+  ---
+  duration_ms: 0.1704
+  type: 'test'
+  ...
+# Subtest: HTTP 500
+ok 4 - HTTP 500
+  ---
+  duration_ms: 0.0968
+  type: 'test'
+  ...
+# Subtest: HTTP 503
+ok 5 - HTTP 503
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: connection
+ok 6 - connection
+  ---
+  duration_ms: 6.7704
+  type: 'test'
+  ...
+# Subtest: read
+ok 7 - read
+  ---
+  duration_ms: 6.3157
+  type: 'test'
+  ...
+# Subtest: client cancellation
+ok 8 - client cancellation
+  ---
+  duration_ms: 14.9377
+  type: 'test'
+  ...
+# Subtest: EOF without completion
+ok 9 - EOF without completion
+  ---
+  duration_ms: 0.9308
+  type: 'test'
+  ...
+# Subtest: interruption after partial text
+ok 10 - interruption after partial text
+  ---
+  duration_ms: 0.6171
+  type: 'test'
+  ...
+# Subtest: valid control
+ok 11 - valid control
+  ---
+  duration_ms: 0.1831
+  type: 'test'
+  ...
+# Subtest: malformed JSON
+ok 12 - malformed JSON
+  ---
+  duration_ms: 0.0909
+  type: 'test'
+  ...
+# Subtest: truncated JSON
+ok 13 - truncated JSON
+  ---
+  duration_ms: 0.0809
+  type: 'test'
+  ...
+# Subtest: missing required field
+ok 14 - missing required field
+  ---
+  duration_ms: 0.0436
+  type: 'test'
+  ...
+# Subtest: invalid enum
+ok 15 - invalid enum
+  ---
+  duration_ms: 0.041
+  type: 'test'
+  ...
+# Subtest: unknown tool
+ok 16 - unknown tool
+  ---
+  duration_ms: 0.1915
+  type: 'test'
+  ...
+# Subtest: invalid arguments
+ok 17 - invalid arguments
+  ---
+  duration_ms: 0.0875
+  type: 'test'
+  ...
+# Subtest: multiple calls retain distinct IDs
+ok 18 - multiple calls retain distinct IDs
+  ---
+  duration_ms: 0.0713
+  type: 'test'
+  ...
+# Subtest: missing usage is unknown
+ok 19 - missing usage is unknown
+  ---
+  duration_ms: 0.1031
+  type: 'test'
+  ...
+# Subtest: complete stream, including CRLF split across chunks
+ok 20 - complete stream, including CRLF split across chunks
+  ---
+  duration_ms: 29.4627
+  type: 'test'
+  ...
+# Subtest: malformed JSON before otherwise valid completion
+ok 21 - malformed JSON before otherwise valid completion
+  ---
+  duration_ms: 0.6709
+  type: 'test'
+  ...
+# Subtest: provider error before otherwise valid completion
+ok 22 - provider error before otherwise valid completion
+  ---
+  duration_ms: 0.4952
+  type: 'test'
+  ...
+# Subtest: missing [DONE]
+ok 23 - missing [DONE]
+  ---
+  duration_ms: 0.3077
+  type: 'test'
+  ...
+# Subtest: truncated finish
+ok 24 - truncated finish
+  ---
+  duration_ms: 0.3943
+  type: 'test'
+  ...
+# Subtest: unfinished trailing frame
+ok 25 - unfinished trailing frame
+  ---
+  duration_ms: 0.3414
+  type: 'test'
+  ...
+# Subtest: data event after completion
+ok 26 - data event after completion
+  ---
+  duration_ms: 0.4296
+  type: 'test'
+  ...
+# Subtest: disconnect after partial output
+ok 27 - disconnect after partial output
+  ---
+  duration_ms: 0.4225
+  type: 'test'
+  ...
+# Subtest: wrong media type
+ok 28 - wrong media type
+  ---
+  duration_ms: 1.0939
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 167.6915

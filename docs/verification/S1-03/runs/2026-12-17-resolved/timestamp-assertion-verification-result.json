@@ -1,0 +1,9 @@
+{
+  "phase": "timestamp-assertion-verification",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#delayedRepairCannotExtendOriginalDeadline+correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock'",
+  "startedUtc": "2026-12-17T13:09:14.239Z",
+  "finishedUtc": "2026-12-17T13:09:30.464Z",
+  "exitCode": 0,
+  "fingerprint": "6962a190f047cec632b6ab5f958ff592cff54fe4f39c2a5b539d168774443004",
+  "sourceUnchanged": true
+}
