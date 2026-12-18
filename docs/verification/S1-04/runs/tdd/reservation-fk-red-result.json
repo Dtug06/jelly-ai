@@ -1,0 +1,10 @@
+{
+  "phase": "reservation-fk-red",
+  "selector": "S104PostgresTest#databaseBindingCannotPointAtAnotherAttemptReservation",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#databaseBindingCannotPointAtAnotherAttemptReservation'",
+  "startedUtc": "2026-12-17T19:21:22.109Z",
+  "finishedUtc": "2026-12-17T19:21:33.994Z",
+  "exitCode": 1,
+  "fingerprint": "0dd463e7741c3a3db290ad0fd6aeb8ec5b0775f61dd3b7f18ae28b2311bf483e",
+  "sourceUnchanged": true
+}

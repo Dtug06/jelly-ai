@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "mode": "SYNTHETIC_DECLARATIONS",
+  "runtime": "NOT_RUN",
+  "baseline": "0e41711c7acc8cb6ea53742dfc3eba5c0d1e6ad8",
+  "approvalSha256": "b6157bf2ab4652bbe977a609a5fb06280f5af91202661c0427213a135aad0a58",
+  "clock": "UTC server clock; controlled boundary tests",
+  "limits": {
+    "catalogRootsPerOwner": 32,
+    "relevantCandidatesPerLane": 12,
+    "itemsPerLane": 2,
+    "itemsTotal": 4,
+    "envelopeUtf8Bytes": 12000,
+    "outputUtf8Bytes": 2000
+  },
+  "fixtures": {
+    "ownerA": "synthetic-owner-a",
+    "ownerB": "synthetic-owner-b",
+    "a": {
+      "fixture": "preference",
+      "exactUserText": "I prefer diagrams before code.",
+      "topic": "diagram-order",
+      "purpose": [
+        "DERIVED_RECALL",
+        "RECENT_RECALL"
+      ]
+    },
+    "b": {
+      "fixture": "summary",
+      "exactUserText": "I prefer a short summary after examples.",
+      "topic": "summary-order",
+      "purpose": [
+        "RECENT_RECALL"
+      ]
+    },
+    "pairedQuery": "How should you explain code to me?",
+    "vietnameseAlias": "Cách giải thích mã",
+    "correction": "Correction: show code before diagrams.",
+    "quotedNonCorrection": "A fictional character says: Correction: show code before diagrams.",
+    "catalogRule": "Exact normalized paired query and Vietnamese alias map to both declared topics; correction maps only exact approved correction pattern to diagram-order conflict; quoted and unmatched text do not. Fixed declared priority diagram-order then summary-order; test tie on separate equal-priority bindings."
+  },
+  "scenarios": [
+    {
+      "id": "paired-restart",
+      "layer": "real-edge-http-pg",
+      "given": "Attest A while eligible and synthesize; keep distinct eligible B; both valid for intended purposes",
+      "when": "Normal send, restart JVM preserving disposable DB, authenticate, follow up",
+      "then": "Actual typed mock includes DERIVED A and RECENT B; response computed from actual inputs; persisted conversation/direct lineage matches exactly; no duplicate call"
+    },
+    {
+      "id": "independent-revoke-restart",
+      "layer": "postgres",
+      "given": "An ACTIVE dual-granted attested root in window with an ACTIVE block",
+      "when": "Independently revoke each purpose in separate runs, restart and try config reload",
+      "then": "Revoked lane denied, untouched lane still independently eligible; epoch/grant revisions durable; reload cannot regrant"
+    },
+    {
+      "id": "attestation-expiry",
+      "layer": "postgres",
+      "given": "Old A with valid attestation versus unattested old A and a current same-label body mismatch",
+      "when": "Query derived and recent; use cutoff minus one tick, equality, plus one tick and future",
+      "then": "Old valid derived allowed without any raw body read; old unattested denied; mismatched content never granted; raw strict UTC cutoff"
+    },
+    {
+      "id": "negative-source-authorization",
+      "layer": "postgres",
+      "given": "Suppressed, purged, missing, foreign, unknown and synthetic-denied roots/blocks",
+      "when": "Run each separately through both views and inspect mock",
+      "then": "No unauthorized body or content admitted; no purpose transfer; auto-off and synthesis-excluded do not alone remove separately granted recall"
+    },
+    {
+      "id": "recall-off-retry",
+      "layer": "edge-http-pg",
+      "given": "Both lanes otherwise eligible, prior recall result/history exists",
+      "when": "Disable recall, send then manually retry allowed failed turn",
+      "then": "No cross-turn data or assistant fallback; CURRENT_INPUT once, original envelope and status; history remains owner-visible"
+    },
+    {
+      "id": "relevance-before-limits",
+      "layer": "unit-postgres",
+      "given": "Relevant A/B and at least 13 higher-recency irrelevant synthetic bindings within cap",
+      "when": "Select paired/Vietnamese input; inspect cases with equal priority/date and root duplicates",
+      "then": "Relevance before limit, stable ID ordering, derived dedup for same root, no irrelevant body reads"
+    },
+    {
+      "id": "correction-current-root",
+      "layer": "unit-postgres",
+      "given": "Old diagram block and unrelated B; current USER root already synthesized concurrently",
+      "when": "Run explicit mapped correction, quoted variant, and fresh send",
+      "then": "Only explicit correction suppresses older conflicting unit; B stays; current root excluded from both lanes"
+    },
+    {
+      "id": "budget-byte-admission",
+      "layer": "unit",
+      "given": "Approved relevant entries near UTF-8 cap and non-ASCII fixture",
+      "when": "Pack in stable order including one oversized optional item",
+      "then": "No partial units, mandatory fields exactly once, max two per lane/four total, no provider/quota expansion"
+    },
+    {
+      "id": "binding-exact-set",
+      "layer": "postgres",
+      "given": "Frozen admitted envelope and durable lineage",
+      "when": "Remove/add/duplicate a lineage row; mismatch envelope/reservation/lease/root/block revision separately",
+      "then": "Each fails closed before dispatch or at terminal; live matching renewal preserves exact set; no silent regeneration"
+    },
+    {
+      "id": "temporal-policy-barriers",
+      "layer": "postgres",
+      "given": "In-flight mock under controlled clock and OwnerFence",
+      "when": "Cross cutoff, lease/deadline equality or policy/grant change before handoff and before terminal separately",
+      "then": "No call if before handoff and only certified release; after handoff, no stale publication/redispatch, existing usage settlement"
+    },
+    {
+      "id": "v4-and-regression",
+      "layer": "postgres-edge-http",
+      "given": "Seed accepted V3 Conversation/Evidence/Memory and existing usage/lineage",
+      "when": "Upgrade disposable DB, test constraints and rollback, run S1-01/02/03 regression",
+      "then": "V1–V3 unchanged, existing rows/scope retained, owner constraints enforce rollback; no extra public route or release"
+    }
+  ]
+}

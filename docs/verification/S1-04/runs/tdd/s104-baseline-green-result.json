@@ -1,0 +1,10 @@
+{
+  "phase": "s104-baseline-green",
+  "selector": "S104PostgresTest",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest'",
+  "startedUtc": "2026-12-17T19:12:14.838Z",
+  "finishedUtc": "2026-12-17T19:12:37.794Z",
+  "exitCode": 0,
+  "fingerprint": "49496c8fcf32df88e153dd329d2cdeaef66cb2239145a8be8b6d285e93c2ac78",
+  "sourceUnchanged": true
+}

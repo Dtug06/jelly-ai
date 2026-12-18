@@ -1,0 +1,25 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"redacted","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"redacted-id","state":{"database":"jelly_fixture_redacted","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+13:49:33.878 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+13:49:34.015 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+13:49:34.024 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.051s)
+13:49:34.050 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+13:49:34.127 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+13:49:34.150 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+13:49:34.204 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+13:49:34.256 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.052s)
+13:49:34.349 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+13:49:34.391 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.015s)
+13:49:34.433 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 2
+13:49:34.451 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+13:49:34.505 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+13:49:34.554 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v4 (execution time 00:00.067s)
+13:49:34.652 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+13:49:34.688 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.017s)
+13:49:34.713 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 4
+13:49:34.715 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Schema "public" is up to date. No migration necessary.
+13:50:20.570 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+13:50:20.604 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 5 migrations (execution time 00:00.013s)
+13:50:20.628 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 4
+13:50:20.634 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - fixture additive repair"
+13:50:20.651 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v5 (execution time 00:00.007s)

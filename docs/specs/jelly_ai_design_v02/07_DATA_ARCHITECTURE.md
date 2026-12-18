@@ -105,3 +105,7 @@ Schema role enforcement must prevent Evidence pointing to ASSISTANT: e.g. a chec
 ## Approved synthetic S1-03 scope
 
 V3 is specified as additive after immutable V1/V2. The scope covers the cursor, Evidence revision and outcomes, owner-keyed job with lease/phase/due time/attempt deadline, durable call ledger, neutral document, block and direct lineage. Preserve existing allocations and ingest flags. Commit block, lineage, outcome, terminal job and cursor CAS together. Hold settings first, then quota UTC buckets, job, roots and document. See [approved packet, C/D/E/F](../../tasks/S1-03_DECISION_PACKET.md).
+
+## Approved synthetic S1-04 boundary
+
+S1-04 adds V4 only: purpose-bound durable fixture grant and preverified exact-content attestation; RECENT_RECALL attempt-to-Evidence revisions; DERIVED_RECALL attempt-to-block/root with composite ownership and revisions; and bounded envelope/lineage binding to the existing reservation. V1–V3 bytes and legacy CURRENT_INPUT rows are immutable. No raw copies; retain only references and internal integrity/provenance metadata. Prove forward V3→V4 preservation, constraints and rollback in a disposable database. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.

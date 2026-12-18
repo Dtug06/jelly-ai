@@ -52,3 +52,7 @@ Daily durable quota/reservation is owned by [Data Architecture](07_DATA_ARCHITEC
 ## Approved synthetic S1-03 scope
 
 The Memory mock request carries the schema revision, one authorized fixture body and server-issued source/document handles. S1-03 limits each attempt to 8,000 input bytes and 2,000 output bytes per call, two calls including at most one schema repair, zero tools and 30 seconds across dispatch, repair and apply. Separate durable Memory accounting allows four attempts per source and 16 call slots per owner UTC day. See [approved packet, E](../../tasks/S1-03_DECISION_PACKET.md).
+
+## Approved synthetic S1-04 boundary
+
+S1-04 Context uses the approved finite topic/correction catalog, applies relevance before candidate bounds, excludes the current root in both lanes, deduplicates and admits whole typed entries under the existing byte cap: at most two per lane, four overall. Empty recall preserves the S1-02 mandatory-only envelope. Current explicit mapped correction wins; no keyword-only correction or synthetic-context inference outside approved fixtures. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.

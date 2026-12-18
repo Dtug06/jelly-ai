@@ -1,0 +1,10 @@
+{
+  "phase": "s102-fixture-compatibility2",
+  "selector": "S102PostgresTest#upgradesSeededV1WithoutDataLoss+admissionPinsCurrentInputLineageAndReservesOnceWithMemoryFlagsOff+finishAtomicallyPublishesAssistantSelectedAttemptAndKnownUsageOnce",
+  "command": "& backend/src/test/run-s1-02-postgres.ps1 -Tests 'S102PostgresTest#upgradesSeededV1WithoutDataLoss+admissionPinsCurrentInputLineageAndReservesOnceWithMemoryFlagsOff+finishAtomicallyPublishesAssistantSelectedAttemptAndKnownUsageOnce'",
+  "startedUtc": "2026-12-17T19:23:09.655Z",
+  "finishedUtc": "2026-12-17T19:23:18.067Z",
+  "exitCode": 1,
+  "fingerprint": "ee12899db049869845eca65986907b3a83486a3656468032259c847a6b0af252",
+  "sourceUnchanged": true
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "revoke-red",
+  "selector": "S104PostgresTest#revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt'",
+  "startedUtc": "2026-12-17T18:46:48.945Z",
+  "finishedUtc": "2026-12-17T18:47:08.206Z",
+  "exitCode": 1,
+  "fingerprint": "913718cf6d01787f042010e44b2058e2672a28c1896002a9df03b2244219ed93",
+  "sourceUnchanged": true
+}

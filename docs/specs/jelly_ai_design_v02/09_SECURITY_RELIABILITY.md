@@ -59,3 +59,7 @@ Auth-before-CSRF-before-format/owner/replay/input/state precedence in API08 appl
 ## Approved synthetic S1-03 scope
 
 Require the trusted synthetic allowlist before dispatch. Use one shared OwnerFence and a separately enforced live lease, persisted absolute and monotonic deadline, epoch and read set. Retry and quota waits preserve accounting and deadlines across restart. Expose coarse reason codes only. Synthetic S1-03 does not expose settings or privacy mutations. See [approved packet, A/C/D/E/G](../../tasks/S1-03_DECISION_PACKET.md).
+
+## Approved synthetic S1-04 boundary
+
+S1-04 rechecks the complete frozen set, purpose-specific durable grant, revision, root membership, epoch, lease, deadline and raw cutoff immediately before fenced handoff and again at atomic publication. Missing or extra lineage or envelope mismatch fails closed. Revoke one purpose durably without granting another; no unversioned reload, raw-expired read, stale commit, ambiguous redispatch or quota refund without certified non-handoff. No wait in a DB transaction or under the owner fence. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.

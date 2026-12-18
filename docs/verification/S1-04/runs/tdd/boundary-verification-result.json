@@ -1,0 +1,10 @@
+{
+  "phase": "boundary-verification",
+  "selector": "S104PostgresTest#derivedAndValidationNeverReadExpiredRawAndIrrelevantCandidatesNeverReadBodies+boundsCatalogAndRechecksRawUtcEqualityFutureAndCatalogDrift+sharedFenceAllowsRevocationDuringWaitAndPreventsStalePublicationWithKnownSettlement+compositeOwnershipPurposeAndMetadataConstraintsRollbackWithoutChangingVerifiedSource",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#derivedAndValidationNeverReadExpiredRawAndIrrelevantCandidatesNeverReadBodies+boundsCatalogAndRechecksRawUtcEqualityFutureAndCatalogDrift+sharedFenceAllowsRevocationDuringWaitAndPreventsStalePublicationWithKnownSettlement+compositeOwnershipPurposeAndMetadataConstraintsRollbackWithoutChangingVerifiedSource'",
+  "startedUtc": "2026-12-17T19:14:36.018Z",
+  "finishedUtc": "2026-12-17T19:14:44.281Z",
+  "exitCode": 1,
+  "fingerprint": "a4a9ca0015dacfc080a1b011dcd977803203b46ae54d3c5a101cdf4bd6dd6c88",
+  "sourceUnchanged": true
+}

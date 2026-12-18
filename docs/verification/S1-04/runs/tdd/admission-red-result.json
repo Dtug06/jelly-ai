@@ -1,0 +1,10 @@
+{
+  "phase": "admission-red",
+  "selector": "S104PostgresTest#normalAdmissionBindsExactEnvelopeAndOnlyAdmittedLineageWithoutPromptStorage",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#normalAdmissionBindsExactEnvelopeAndOnlyAdmittedLineageWithoutPromptStorage'",
+  "startedUtc": "2026-12-17T18:58:35.049Z",
+  "finishedUtc": "2026-12-17T18:58:55.101Z",
+  "exitCode": 1,
+  "fingerprint": "038efbf61aaf07199019691d7457b9ac8eeb3e20276cb6634fda15f5774736e5",
+  "sourceUnchanged": true
+}

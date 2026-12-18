@@ -1,0 +1,10 @@
+{
+  "phase": "temporal-red",
+  "selector": "S104PostgresTest#rechecksTemporalLimitAfterFinalSqlAndCommitBeforeActualHandoff+rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#rechecksTemporalLimitAfterFinalSqlAndCommitBeforeActualHandoff+rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite'",
+  "startedUtc": "2026-12-17T19:08:10.172Z",
+  "finishedUtc": "2026-12-17T19:08:22.343Z",
+  "exitCode": 1,
+  "fingerprint": "cfa57cbd3cfe065f16c6fccc272b5420924134f01b19ef8d85220aaff7c811a2",
+  "sourceUnchanged": true
+}

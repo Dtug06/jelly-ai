@@ -1,0 +1,473 @@
+{
+  "status": "FAIL",
+  "testInputFingerprint": "2ca2ed551e71eecf8c5f4b0761a2c73545c621e4acd359e33ea33cf6ead4b414",
+  "startedUtc": "2026-12-17T19:31:23.141Z",
+  "commands": [
+    {
+      "name": "maven",
+      "command": ".\\mvnw.cmd -o -q verify",
+      "cwd": "backend",
+      "startedUtc": "2026-12-17T19:31:23.328Z",
+      "finishedUtc": "2026-12-17T19:31:33.214Z",
+      "exitCode": 0,
+      "inputFingerprint": "2ca2ed551e71eecf8c5f4b0761a2c73545c621e4acd359e33ea33cf6ead4b414",
+      "inputsUnchanged": true,
+      "log": "maven.log",
+      "suites": [
+        {
+          "name": "com.jellyai.ApiErrorsTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "unexpectedFailureIsSafeAndCorrelatedWithoutSecretDetails",
+            "schemaAndIntegrityFailuresAreNotRetryable",
+            "specificInputHandlerStillPrecedesFallback",
+            "connectionFailuresRemainRetryable"
+          ]
+        },
+        {
+          "name": "com.jellyai.ConversationApiTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "newSendAndReplayUseExactReceiptAndPrincipalOwner",
+            "invalidShapeIsRejectedBeforeUseCase",
+            "attemptFormatDenialPrecedesLookupAndForeignLookupIs404",
+            "cancelRejectsFormatAndUnknownBodyBeforeTargetLookup",
+            "retryUses201Or200ExactReceiptAndOriginalUserMessage",
+            "retryFormatPrecedesTargetAndStateRetainsCanonicalError",
+            "jsonEscapingIsDecodedBeforeExactReplayComparison",
+            "attemptSnapshotUsesExactApprovedWireShapeAndOnlyObserves",
+            "typedConflictRetainsSpecificHandlerAndCanonicalEnvelope",
+            "cancelReturnsPersistedTerminalWinnerAndRepeatsWithoutOptimisticStatus"
+          ]
+        },
+        {
+          "name": "com.jellyai.ConversationWorkerTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "missingAdmissionNeverCallsGateway",
+            "rejectedExecutorReleasesCertifiedNonDispatch",
+            "tickRecoversThenDispatchesExactlyOnceAndFinishesCachedResult",
+            "heartbeatRemainsIndependentOfGatewayWaitAndFencesCancelSignal"
+          ]
+        },
+        {
+          "name": "com.jellyai.DeploymentSecurityTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "deploymentRejectsHttpEvenFromLoopbackAndIgnoresForwardedHeader"
+          ]
+        },
+        {
+          "name": "com.jellyai.LoginThrottleTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "concurrentFailuresCannotBypassLimit",
+            "capacityFailsClosedAndExpiredFailuresFreeStorage",
+            "successClearsFailures",
+            "fifthFailureBlocksBothKeysUntilExpiry"
+          ]
+        },
+        {
+          "name": "com.jellyai.MemoryJobApiTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "requiresAuthenticationBeforeParsing",
+            "projectsOnlyOwnerMetadataAndDeniesMutation"
+          ]
+        },
+        {
+          "name": "com.jellyai.MemoryPlanTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "validatesOneGroundedBlock",
+            "consumesApprovedDeclarativeOracleAndUnsupportedCase",
+            "unsupportedIdentifiableClaimCannotBecomeSchemaRepair"
+          ]
+        },
+        {
+          "name": "com.jellyai.MemorySchedulingTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "syntheticProfileStartsOneScheduledMemoryWorker",
+            "memoryWaitDoesNotBlockIndependentScheduledWork",
+            "provisioningNeverStartsMemoryEvenWithSyntheticProfile"
+          ]
+        },
+        {
+          "name": "com.jellyai.OfflineGatewayTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "returnsApprovedTypedOfflineOutcomesWithoutPartialText",
+            "cancellationAndExactDeadlinePreventCompletedResult"
+          ]
+        },
+        {
+          "name": "com.jellyai.OwnerApiTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "meRejectsIncompleteOwnerWithoutRepairingTimeline"
+          ]
+        },
+        {
+          "name": "com.jellyai.RecallCatalogTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "recognizesOnlyFiniteWholePatternsAndExplicitUnquotedCorrection"
+          ]
+        },
+        {
+          "name": "com.jellyai.RecallGatewayTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "proofResponseIsComputedFromActualSerializedUnitsAndChangesWhenEitherLaneIsRemoved"
+          ]
+        },
+        {
+          "name": "com.jellyai.RecallPackingTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "admitsBothLanesWithStableRankingRootPreferenceDedupAndCaps",
+            "skipsWholeOversizedOptionalUtf8UnitAndContinuesWithoutChangingMandatory"
+          ]
+        },
+        {
+          "name": "com.jellyai.S102PostgresTest",
+          "tests": 33,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 33,
+          "cases": [
+            "upgradesSeededV1WithoutDataLoss",
+            "enforcesOwnerRoleUniquenessAndDailyCap",
+            "appendAndSequenceRollbackWithoutDuplicateTextOrRetroactiveEligibility",
+            "committedEvidenceIsOwnerScopedAndConcurrentAppendIsIdempotent",
+            "entireAcceptRollsBackWhenEvidenceWriteFails",
+            "acceptCommitsCompleteGraphAndReplayPrecedesInputAndBusy",
+            "simultaneousSameOperationCreatesOneGraphAndReturnsOneReplay",
+            "simultaneousDifferentOperationsRejectLoserAsBusinessBusy",
+            "lateAttemptFailureRollsBackPreviouslyAppendedEvidenceAndSequences",
+            "snapshotIsOwnerScopedReadOnlyAndNeverExposesPartialMessage",
+            "claimHasFencedLeaseAndRenewalCannotResurrectExpiredWork",
+            "absoluteDeadlineIncludesQueueAndRejectsClaimAtExactBoundary",
+            "admissionPinsCurrentInputLineageAndReservesOnceWithMemoryFlagsOff",
+            "admissionHonorsExactDurableDailyCapAndRetainsAcceptedEvidence",
+            "concurrentAdmissionGrantsOnePermitAndOneReservation",
+            "admissionRechecksDeadlineLeaseEpochAndActiveSourceBeforePermit",
+            "finishAtomicallyPublishesAssistantSelectedAttemptAndKnownUsageOnce",
+            "failedAssistantInsertRollsBackFinishAndReservationSettlement",
+            "queuedCancelIsIdempotentAndLateKnownOutcomeOnlyReconcilesStoredUtcDay",
+            "finishGuardsDeadlineLeaseEpochSourceMonotonicAndOutputCap",
+            "concurrentCancelAndFinishHaveOneTerminalWinnerWithoutQuotaDoubleCharge",
+            "staleDispatchCannotPublishOrReconcileAndMissingLineageFailsClosed",
+            "manualRetryPinsFreshEpochDeadlineWithoutDuplicatingMessageOrEvidence",
+            "onlyLatestUnsuccessfulTurnCanRetryButOlderKeyedReplayStillWorks",
+            "concurrentRetryDeduplicatesKeyAndRejectsDifferentKeyAsBusinessBusy",
+            "recoveryPreservesEligibleQueueButNeverRedispatchesRunningWork",
+            "certifiedRejectedHandoffReleasesReservationWithoutInvocationCharge",
+            "quotaReconciliationFailureRollsBackWholePublication",
+            "actualWorkerCallsGatewayOutsideTransactionAndCompletesOnlyOnce",
+            "cancelledBeforeExecutorStartNeverInvokesGateway",
+            "historyReturnsCommittedLatestPage",
+            "cancellationCannotCommitBetweenFinalValidationAndHandoff",
+            "historyRequiresExistingUnpurgedRootButAllowsSuppression"
+          ]
+        },
+        {
+          "name": "com.jellyai.S103PostgresTest",
+          "tests": 49,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 49,
+          "cases": [
+            "preservesSeededEvidence",
+            "commitsOneGroundedBlock",
+            "rejectsUnregisteredAndMismatchedFixture",
+            "checksEligibilityAtCutoff",
+            "projectsOwnerMetadataIndependently",
+            "resumesQuotaWaitWithoutNewAttempt",
+            "rejectsStaleReadSetAndRollsBack",
+            "fencesElapsedAndAbsoluteDeadline",
+            "recoversWithoutSkipping",
+            "rollsBackLineageFailureAtomically",
+            "fencesIndependentClaimersAndPolicyAfterHandoff",
+            "rejectsSameVersionStaleTokenAndLeaseEquality",
+            "quotaRepairExpiresWithoutRepeatingInitialCall",
+            "rejectsDocumentVersionChange",
+            "commitsNoopAndRejectsSensitiveEvenWithSimulatedGrant",
+            "refusesConfirmedSequenceHole",
+            "enforcesOwnerAndRootConstraints",
+            "startsMonotonicBudgetAtInitialReservation",
+            "reconcilesKeyedLateResultAfterTimeoutExactlyOnce",
+            "rejectsMonotonicExpiryAfterWallClockRollback",
+            "rejectsLeaseExpiryWithAbsoluteTimeRemaining",
+            "delayedRepairCannotExtendOriginalDeadline",
+            "policyFenceBeforeHandoffProvesZeroCallsAndRelease",
+            "missingRootsAndLostOwnerPermissionHideMetadata",
+            "advancesFiveThroughSevenOnlyWithExplicitOutcomes",
+            "correctionCreatesOnlyItsDatedRootWithoutRewritingPriorBlock",
+            "enforcesJobSourceSequenceIdentity",
+            "enforcesJobMessageIdentity",
+            "restartHonorsLiveLeaseThenReconcilesUnknownReservation",
+            "reconcilesCommittedSuccessAfterAmbiguousCommit",
+            "boundsFourAttemptsToEightConservativeSlots",
+            "expiredRepairDeadlineDoesNotReconstituteInput",
+            "exhaustionClosesWithoutWaitingForBackoffOrQuotaReset",
+            "neverReadsExpiredSourceBody",
+            "rechecksAbsoluteDeadlineAfterSqlBeforeHandoff",
+            "rechecksSourceCutoffAtAtomicApplyBoundary",
+            "ownerListIsBoundedNewestFirstAndStateFiltered",
+            "sharedFencePolicyTransactionWinsWhileModelWaits",
+            "defersAppendBeyondCapturedCommittedHighWater",
+            "rejectsDuplicateOriginAndMissingRootAtCommit",
+            "roundTripsNanosecondClockThroughPostgresDeadline",
+            "absoluteDeadlineStillGuardsTerminalApplyAfterSql",
+            "rotatesFairlyAndDoesNotSpinOnDurableWait",
+            "releasesTimersAfterSuccessAndEachRetry(TestInfo)",
+            "retainsLiveRepairTimerAcrossQuotaAndWallRollbackThenReleases",
+            "releasesTimerAfterExpiredLeaseRecovery",
+            "timerCleanupFollowsDurabilityAcrossRollbackAndUnknownRetryCommit(TestInfo)",
+            "quoteOracleRejectsMalformedForeignFixtureClaimWithoutRepair",
+            "rehearsesAdditiveCorrectiveMigrationOnDisposableFixture"
+          ]
+        },
+        {
+          "name": "com.jellyai.S104FixtureBridgeTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1,
+          "cases": [
+            "applyExplicitFixtureTransition"
+          ]
+        },
+        {
+          "name": "com.jellyai.S104PostgresTest",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 18,
+          "cases": [
+            "databaseBindingCannotPointAtAnotherAttemptReservation",
+            "authorizesEachPurposeWithoutReadingExpiredBodyAndRejectsIdentityDrift",
+            "revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt",
+            "compositeOwnershipPurposeAndMetadataConstraintsRollbackWithoutChangingVerifiedSource",
+            "rechecksTemporalLimitAfterFinalSqlAndCommitBeforeActualHandoff",
+            "rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite",
+            "sharedFenceAllowsRevocationDuringWaitAndPreventsStalePublicationWithKnownSettlement",
+            "derivedAndValidationNeverReadExpiredRawAndIrrelevantCandidatesNeverReadBodies",
+            "deniesChangedFrozenSetAtTerminalButSettlesKnownKeyedUsageExactlyOnce",
+            "doesNotCreateAttestationIfRawAuthorizationExpiresDuringVerification",
+            "rejectsSubstitutedSameSizeEnvelopeAndPreservesExactBindingOnRenewal",
+            "boundsCatalogAndRechecksRawUtcEqualityFutureAndCatalogDrift",
+            "attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots",
+            "additiveV4PreservesV3AndCreatesConstrainedRecallStorage",
+            "rejectsMissingAdditionalChangedOrUnboundFrozenLineageBeforeActualHandoff",
+            "composesOldDerivedAndDistinctRecentBeforeLimitsWithCorrectionAndCurrentRootOmission",
+            "normalCompletionAndManualRetryKeepCurrentOnlyAndNeverRedispatchAfterRestart",
+            "normalAdmissionBindsExactEnvelopeAndOnlyAdmittedLineageWithoutPromptStorage"
+          ]
+        },
+        {
+          "name": "com.jellyai.SecurityConfigurationTest",
+          "tests": 9,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "anonymousAttemptObservationRequiresAuthentication",
+            "localHttpExceptionDoesNotPermitRemoteClients",
+            "loginRequiresCsrf",
+            "otherEndpointsAreDenied",
+            "anonymousConversationMutationsDenyBeforeCsrfAndFormat",
+            "authenticatedMutationsStillRequireCsrf",
+            "anonymousLogoutDeniesBeforeCsrf",
+            "anonymousOwnerEndpointReturnsUnauthorized",
+            "healthIsPublic"
+          ]
+        },
+        {
+          "name": "com.jellyai.SyntheticContextTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "rejectsNullAndBlankWithoutInventedNormalization",
+            "enforcesAllApprovedUnicodeAndEnvelopeFixtures",
+            "exactApprovedEnvelopeAndCanon"
+          ]
+        },
+        {
+          "name": "com.jellyai.SyntheticMemoryFixturesTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "reloadsOnlyEnvironmentOwnedBoundedFixtureBindings"
+          ]
+        },
+        {
+          "name": "com.jellyai.UserEvidenceGuardTest",
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "appendRequiresApplicationTransaction",
+            "rejectsUnboundedScansBeforeDatabaseAccess"
+          ]
+        },
+        {
+          "name": "com.jellyai.WorkerConfigurationTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "webConfigurationStartsScheduledConversationWorker"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s104-postgres",
+      "command": "& backend/src/test/run-s1-04-postgres.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T19:31:33.375Z",
+      "finishedUtc": "2026-12-17T19:31:58.743Z",
+      "exitCode": 0,
+      "inputFingerprint": "2ca2ed551e71eecf8c5f4b0761a2c73545c621e4acd359e33ea33cf6ead4b414",
+      "inputsUnchanged": true,
+      "log": "s104-postgres.log",
+      "suites": [
+        {
+          "name": "com.jellyai.S104PostgresTest",
+          "tests": 18,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "databaseBindingCannotPointAtAnotherAttemptReservation",
+            "authorizesEachPurposeWithoutReadingExpiredBodyAndRejectsIdentityDrift",
+            "revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt",
+            "compositeOwnershipPurposeAndMetadataConstraintsRollbackWithoutChangingVerifiedSource",
+            "rechecksTemporalLimitAfterFinalSqlAndCommitBeforeActualHandoff",
+            "rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite",
+            "sharedFenceAllowsRevocationDuringWaitAndPreventsStalePublicationWithKnownSettlement",
+            "derivedAndValidationNeverReadExpiredRawAndIrrelevantCandidatesNeverReadBodies",
+            "deniesChangedFrozenSetAtTerminalButSettlesKnownKeyedUsageExactlyOnce",
+            "doesNotCreateAttestationIfRawAuthorizationExpiresDuringVerification",
+            "rejectsSubstitutedSameSizeEnvelopeAndPreservesExactBindingOnRenewal",
+            "boundsCatalogAndRechecksRawUtcEqualityFutureAndCatalogDrift",
+            "attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots",
+            "additiveV4PreservesV3AndCreatesConstrainedRecallStorage",
+            "rejectsMissingAdditionalChangedOrUnboundFrozenLineageBeforeActualHandoff",
+            "composesOldDerivedAndDistinctRecentBeforeLimitsWithCorrectionAndCurrentRootOmission",
+            "normalCompletionAndManualRetryKeepCurrentOnlyAndNeverRedispatchAfterRestart",
+            "normalAdmissionBindsExactEnvelopeAndOnlyAdmittedLineageWithoutPromptStorage"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "s102-postgres",
+      "command": "& backend/src/test/run-s1-02-postgres.ps1",
+      "cwd": ".",
+      "startedUtc": "2026-12-17T19:31:58.866Z",
+      "finishedUtc": "2026-12-17T19:32:20.212Z",
+      "exitCode": 1,
+      "inputFingerprint": "2ca2ed551e71eecf8c5f4b0761a2c73545c621e4acd359e33ea33cf6ead4b414",
+      "inputsUnchanged": true,
+      "log": "s102-postgres.log",
+      "suites": [
+        {
+          "name": "com.jellyai.S102PostgresTest",
+          "tests": 33,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "cases": [
+            "upgradesSeededV1WithoutDataLoss",
+            "enforcesOwnerRoleUniquenessAndDailyCap",
+            "appendAndSequenceRollbackWithoutDuplicateTextOrRetroactiveEligibility",
+            "committedEvidenceIsOwnerScopedAndConcurrentAppendIsIdempotent",
+            "entireAcceptRollsBackWhenEvidenceWriteFails",
+            "acceptCommitsCompleteGraphAndReplayPrecedesInputAndBusy",
+            "simultaneousSameOperationCreatesOneGraphAndReturnsOneReplay",
+            "simultaneousDifferentOperationsRejectLoserAsBusinessBusy",
+            "lateAttemptFailureRollsBackPreviouslyAppendedEvidenceAndSequences",
+            "snapshotIsOwnerScopedReadOnlyAndNeverExposesPartialMessage",
+            "claimHasFencedLeaseAndRenewalCannotResurrectExpiredWork",
+            "absoluteDeadlineIncludesQueueAndRejectsClaimAtExactBoundary",
+            "admissionPinsCurrentInputLineageAndReservesOnceWithMemoryFlagsOff",
+            "admissionHonorsExactDurableDailyCapAndRetainsAcceptedEvidence",
+            "concurrentAdmissionGrantsOnePermitAndOneReservation",
+            "admissionRechecksDeadlineLeaseEpochAndActiveSourceBeforePermit",
+            "finishAtomicallyPublishesAssistantSelectedAttemptAndKnownUsageOnce",
+            "failedAssistantInsertRollsBackFinishAndReservationSettlement",
+            "queuedCancelIsIdempotentAndLateKnownOutcomeOnlyReconcilesStoredUtcDay",
+            "finishGuardsDeadlineLeaseEpochSourceMonotonicAndOutputCap",
+            "concurrentCancelAndFinishHaveOneTerminalWinnerWithoutQuotaDoubleCharge",
+            "staleDispatchCannotPublishOrReconcileAndMissingLineageFailsClosed",
+            "manualRetryPinsFreshEpochDeadlineWithoutDuplicatingMessageOrEvidence",
+            "onlyLatestUnsuccessfulTurnCanRetryButOlderKeyedReplayStillWorks",
+            "concurrentRetryDeduplicatesKeyAndRejectsDifferentKeyAsBusinessBusy",
+            "recoveryPreservesEligibleQueueButNeverRedispatchesRunningWork",
+            "certifiedRejectedHandoffReleasesReservationWithoutInvocationCharge",
+            "quotaReconciliationFailureRollsBackWholePublication",
+            "actualWorkerCallsGatewayOutsideTransactionAndCompletesOnlyOnce",
+            "cancelledBeforeExecutorStartNeverInvokesGateway",
+            "historyReturnsCommittedLatestPage",
+            "cancellationCannotCommitBetweenFinalValidationAndHandoff",
+            "historyRequiresExistingUnpurgedRootButAllowsSuppression"
+          ]
+        }
+      ]
+    }
+  ],
+  "closureMetadataChanges": [],
+  "note": "All code/test/rule/fixture inputs frozen across every fresh gate. Only three named lifecycle summaries may change IN_PROGRESS to COMPLETE; normalized full contents and before/after raw hashes are verified. Final raw source manifest and final docs/secret checks cover completed metadata. No owner acceptance/release.",
+  "jarSha256": "e97f829c5d1acc58038e24622f136c7e219aa55bc1592e509097760406a362d7",
+  "failure": "Gate failed s102-postgres",
+  "finishedUtc": "2026-12-17T19:32:20.216Z"
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "attestation-red",
+  "selector": "S104PostgresTest#attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots'",
+  "startedUtc": "2026-12-17T18:44:37.536Z",
+  "finishedUtc": "2026-12-17T18:44:48.792Z",
+  "exitCode": 1,
+  "fingerprint": "5cee64c9420e757a00b506153a9f21d22ec2b3f5a9e47c74ef63b7c307ce8ff9",
+  "sourceUnchanged": true
+}

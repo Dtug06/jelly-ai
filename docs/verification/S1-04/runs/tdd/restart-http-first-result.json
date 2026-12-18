@@ -1,0 +1,10 @@
+{
+  "phase": "restart-http-first",
+  "selector": "S104HTTP",
+  "command": "& backend/src/test/run-s1-04-acceptance.ps1",
+  "startedUtc": "2026-12-17T19:19:16.406Z",
+  "finishedUtc": "2026-12-17T19:20:55.419Z",
+  "exitCode": 0,
+  "fingerprint": "62d91b4db6c98cc898feea8862d133ccb20b17b804328e2c8e0343b4af951776",
+  "sourceUnchanged": true
+}

@@ -99,3 +99,7 @@ Evidence append/sequence and committed scan ownership follow [Domain Model](03_D
 ## Approved synthetic S1-03 scope
 
 The scoped worker processes one contiguous registered source per job on startup and at 30-second ticks. A bounded plan contains NOOP or one create-only USER_REPORTED block with a direct eligible root and NORMAL priority in a neutral document. Grounding uses an independent fixture oracle. The worker records PROCESSED, NOOP, SKIP or GAP atomically with cursor advance. Job wait, retries, correction precedence and metadata projection are defined by the [approved packet, A–G](../../tasks/S1-03_DECISION_PACKET.md). Broader batches, Core mutation, recall and privacy operations remain future scope.
+
+## Approved synthetic S1-04 boundary
+
+Authorized synthetic S1-04 recall adds separate RECENT_RECALL and DERIVED_RECALL views (CT-03). Authorize eligible USER metadata before any raw read; strict 30×24h for raw only. Derived recall uses independently granted direct roots and exact-content fixture attestations established while the authorized raw body was eligible; never reread expired raw for derived authorization. Recall-off and source denials fail closed. Auto, history and synthesis flags remain independent. No assistant, tool or Vault expansion. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.

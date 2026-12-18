@@ -1,0 +1,10 @@
+{
+  "phase": "revoke-green",
+  "selector": "S104PostgresTest#revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt+attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt+attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots'",
+  "startedUtc": "2026-12-17T18:47:29.568Z",
+  "finishedUtc": "2026-12-17T18:47:50.556Z",
+  "exitCode": 0,
+  "fingerprint": "68aa14e1d1d1571e2e4c3f381d16138b2c3a0e2f1fb6d2935d0b760511a9cce2",
+  "sourceUnchanged": true
+}

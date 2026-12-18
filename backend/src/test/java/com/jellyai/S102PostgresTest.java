@@ -141,7 +141,7 @@ class S102PostgresTest {
     static void clearConversationFixture() throws Exception {
         try(var c=db();var s=c.createStatement()) {
             c.setAutoCommit(false);
-            s.execute("DELETE FROM attempt_evidence");s.execute("UPDATE turn SET selected_attempt=NULL");s.execute("DELETE FROM evidence");s.execute("DELETE FROM message");s.execute("DELETE FROM attempt");s.execute("DELETE FROM turn");s.execute("DELETE FROM usage_day");s.execute("UPDATE timeline SET next_seq=1");s.execute("UPDATE settings SET next_source_seq=1,auto_enabled=false,epoch=1");c.commit();
+            s.execute("DELETE FROM attempt_memory_root");s.execute("DELETE FROM attempt_context_binding");s.execute("DELETE FROM attempt_evidence");s.execute("UPDATE turn SET selected_attempt=NULL");s.execute("DELETE FROM evidence");s.execute("DELETE FROM message");s.execute("DELETE FROM attempt");s.execute("DELETE FROM turn");s.execute("DELETE FROM usage_day");s.execute("UPDATE timeline SET next_seq=1");s.execute("UPDATE settings SET next_source_seq=1,auto_enabled=false,epoch=1");c.commit();
         }
     }
     @Test @Order(5) void entireAcceptRollsBackWhenEvidenceWriteFails() throws Exception {

@@ -1,0 +1,10 @@
+{
+  "phase": "handoff-binding-red",
+  "selector": "S104PostgresTest#rejectsMissingAdditionalChangedOrUnboundFrozenLineageBeforeActualHandoff+rejectsSubstitutedSameSizeEnvelopeAndPreservesExactBindingOnRenewal",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#rejectsMissingAdditionalChangedOrUnboundFrozenLineageBeforeActualHandoff+rejectsSubstitutedSameSizeEnvelopeAndPreservesExactBindingOnRenewal'",
+  "startedUtc": "2026-12-17T19:02:17.176Z",
+  "finishedUtc": "2026-12-17T19:02:37.981Z",
+  "exitCode": 1,
+  "fingerprint": "6f45698118f8717a8e0c7bd5c921ebf7df11ce5d39273f098a6509965616fcb2",
+  "sourceUnchanged": true
+}

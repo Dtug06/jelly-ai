@@ -118,3 +118,7 @@ S1-02 retry denial precision: an owner-viewable original turn whose CURRENT_INPU
 **CT-06 mock.** Provider-neutral typed Memory operation returns a deterministic plan, NOOP, failure, timeout or cancellation with bounded mock-byte accounting. Repair uses the same allowed input and a normalized reason after fresh guards.
 
 **Job metadata.** Authenticated GET by ID or newest-first list with limit 20 and optional exact state filter. Return job ID, state, coarse reason/outcome and owner-visible block IDs. Missing session is 401, invalid format is 400, and unknown or foreign ID is 404. No content, writes or recall. See [approved packet, A–G](../../tasks/S1-03_DECISION_PACKET.md).
+
+## Approved synthetic S1-04 boundary
+
+Scoped S1-04: CT-03 supplies internal purpose-authorized recent USER and derived block views. CT-02 binds the serialized envelope identity and exact admitted lineage to owner, attempt, reservation, lease and epoch; CT-06 receives that exact envelope, and CT-07/09 prohibit stale terminal publication. CT-08 reuses shared OwnerFence for synthetic transitions. Existing public request shapes and endpoints, accounting, and CURRENT_INPUT-only manual retry are unchanged; no recall/public policy/tool routes. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.

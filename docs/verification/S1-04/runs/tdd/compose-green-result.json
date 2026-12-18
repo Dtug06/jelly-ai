@@ -1,0 +1,10 @@
+{
+  "phase": "compose-green",
+  "selector": "S104PostgresTest#composesOldDerivedAndDistinctRecentBeforeLimitsWithCorrectionAndCurrentRootOmission",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#composesOldDerivedAndDistinctRecentBeforeLimitsWithCorrectionAndCurrentRootOmission'",
+  "startedUtc": "2026-12-17T18:56:03.413Z",
+  "finishedUtc": "2026-12-17T18:56:25.659Z",
+  "exitCode": 1,
+  "fingerprint": "9e583adf6d1054f9ce47b25daf4a69cd4276ebf68851d794f8de94e138548a8f",
+  "sourceUnchanged": true
+}

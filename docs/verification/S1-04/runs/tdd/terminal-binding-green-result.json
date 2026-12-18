@@ -1,0 +1,10 @@
+{
+  "phase": "terminal-binding-green",
+  "selector": "S104PostgresTest#deniesChangedFrozenSetAtTerminalButSettlesKnownKeyedUsageExactlyOnce+normalCompletionAndManualRetryKeepCurrentOnlyAndNeverRedispatchAfterRestart",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#deniesChangedFrozenSetAtTerminalButSettlesKnownKeyedUsageExactlyOnce+normalCompletionAndManualRetryKeepCurrentOnlyAndNeverRedispatchAfterRestart'",
+  "startedUtc": "2026-12-17T19:06:22.585Z",
+  "finishedUtc": "2026-12-17T19:06:40.754Z",
+  "exitCode": 0,
+  "fingerprint": "94c59322f008865e55ec7300c1624aa67ddf53c1fc1b7e80a858764b02725947",
+  "sourceUnchanged": true
+}

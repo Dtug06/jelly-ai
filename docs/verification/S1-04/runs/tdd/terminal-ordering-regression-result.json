@@ -1,0 +1,10 @@
+{
+  "phase": "terminal-ordering-regression",
+  "selector": "S104PostgresTest#deniesChangedFrozenSetAtTerminalButSettlesKnownKeyedUsageExactlyOnce+rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#deniesChangedFrozenSetAtTerminalButSettlesKnownKeyedUsageExactlyOnce+rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite'",
+  "startedUtc": "2026-12-17T19:25:31.756Z",
+  "finishedUtc": "2026-12-17T19:25:46.535Z",
+  "exitCode": 0,
+  "fingerprint": "14a8c1fe516042f11152ce51869343030555470e70758f5ab0075512f830bca8",
+  "sourceUnchanged": true
+}
