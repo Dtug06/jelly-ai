@@ -97,3 +97,7 @@ Targeted PR-02/03/04/08/11; BR-01–06/13/14/18/20/21/22/25; CT-01/02/06/07/09 a
 ## Approved synthetic S1-03 scope
 
 Synthetic S1-03 specification is owner-approved. Planned acceptance covers one grounded committed USER source through normal send, failed assistant, worker, authenticated job status and real restart. Keep AT-10/12/14/23/24 partial. No runtime result follows from the readiness record. See [task](../../tasks/S1-03_GROUNDED_SYNTHESIS.md).
+
+## Approved synthetic S1-04 boundary
+
+S1-04 synthetic paired restart acceptance requires real UI/HTTP, same disposable PostgreSQL across JVM restart, distinct recent USER Evidence and a derived block, and observed proof at the typed mock boundary plus durable lineage. Negative fixtures cover revocation, cutoff, current-root exclusion, correction, ordering and exact binding at both barriers. Broader AT-04/09/11/15/16/28 remain partial unless separately exercised. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.

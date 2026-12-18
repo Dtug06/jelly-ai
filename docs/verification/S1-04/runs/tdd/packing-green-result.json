@@ -1,0 +1,10 @@
+{
+  "phase": "packing-green",
+  "selector": "RecallPackingTest,RecallCatalogTest",
+  "command": "Push-Location backend; try { .\\mvnw.cmd -o -q '-Dtest=RecallPackingTest,RecallCatalogTest' test; exit $LASTEXITCODE } finally { Pop-Location }",
+  "startedUtc": "2026-12-17T18:53:26.205Z",
+  "finishedUtc": "2026-12-17T18:53:42.932Z",
+  "exitCode": 0,
+  "fingerprint": "a222a8996ba30714e291623ba863ceed6e219323f372c59860e864196e02866c",
+  "sourceUnchanged": true
+}

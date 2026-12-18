@@ -1,0 +1,10 @@
+{
+  "phase": "roots-green",
+  "selector": "S104PostgresTest#authorizesEachPurposeWithoutReadingExpiredBodyAndRejectsIdentityDrift+revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#authorizesEachPurposeWithoutReadingExpiredBodyAndRejectsIdentityDrift+revokesOnlyOnePurposeDurablyWithoutReloadRestoringIt'",
+  "startedUtc": "2026-12-17T18:49:11.038Z",
+  "finishedUtc": "2026-12-17T18:49:31.402Z",
+  "exitCode": 0,
+  "fingerprint": "d29a3b2021dd5695dd35a6d238ee02e24a173cfdfb5f507dceb1ca2a073c5bd4",
+  "sourceUnchanged": true
+}

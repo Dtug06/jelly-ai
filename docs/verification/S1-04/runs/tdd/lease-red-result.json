@@ -1,0 +1,10 @@
+{
+  "phase": "lease-red",
+  "selector": "S104PostgresTest#priorLeaseExpiresDuringFrozenValidation",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#priorLeaseExpiresDuringFrozenValidation'",
+  "startedUtc": "2026-12-18T06:46:48.577Z",
+  "finishedUtc": "2026-12-18T06:47:01.844Z",
+  "exitCode": 1,
+  "fingerprint": "b5ba55d1f5c21169188fcce2cb4aeba2734731c18a2aa77b4ac164a9f1dd257f",
+  "sourceUnchanged": true
+}

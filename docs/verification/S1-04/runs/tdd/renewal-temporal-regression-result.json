@@ -1,0 +1,10 @@
+{
+  "phase": "renewal-temporal-regression",
+  "selector": "S104PostgresTest#rechecksTemporalLimitAfterFinalSqlAndCommitBeforeActualHandoff+rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite+rejectsMissingAdditionalChangedOrUnboundFrozenLineageBeforeActualHandoff",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#rechecksTemporalLimitAfterFinalSqlAndCommitBeforeActualHandoff+rollsBackExpiredTerminalPublicationAndSettlesKnownUsageAfterLastWrite+rejectsMissingAdditionalChangedOrUnboundFrozenLineageBeforeActualHandoff'",
+  "startedUtc": "2026-12-17T19:33:37.902Z",
+  "finishedUtc": "2026-12-17T19:33:53.236Z",
+  "exitCode": 0,
+  "fingerprint": "633c8f2d79f2f7e04f7ea691cb615c2bec2380e3c9f381b0444b290b4031a888",
+  "sourceUnchanged": true
+}

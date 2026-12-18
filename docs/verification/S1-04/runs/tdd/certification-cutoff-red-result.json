@@ -1,0 +1,10 @@
+{
+  "phase": "certification-cutoff-red",
+  "selector": "S104PostgresTest#doesNotCreateAttestationIfRawAuthorizationExpiresDuringVerification",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#doesNotCreateAttestationIfRawAuthorizationExpiresDuringVerification'",
+  "startedUtc": "2026-12-17T19:26:35.258Z",
+  "finishedUtc": "2026-12-17T19:26:46.305Z",
+  "exitCode": 1,
+  "fingerprint": "e56cca69d12eddce120fa70117e7d6601294b4abb610a76789c3c3599b057648",
+  "sourceUnchanged": true
+}

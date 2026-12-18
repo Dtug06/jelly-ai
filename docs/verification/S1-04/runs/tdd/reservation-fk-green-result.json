@@ -1,0 +1,10 @@
+{
+  "phase": "reservation-fk-green",
+  "selector": "S104PostgresTest#databaseBindingCannotPointAtAnotherAttemptReservation+additiveV4PreservesV3AndCreatesConstrainedRecallStorage",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#databaseBindingCannotPointAtAnotherAttemptReservation+additiveV4PreservesV3AndCreatesConstrainedRecallStorage'",
+  "startedUtc": "2026-12-17T19:22:00.858Z",
+  "finishedUtc": "2026-12-17T19:22:10.114Z",
+  "exitCode": 0,
+  "fingerprint": "ee12899db049869845eca65986907b3a83486a3656468032259c847a6b0af252",
+  "sourceUnchanged": true
+}

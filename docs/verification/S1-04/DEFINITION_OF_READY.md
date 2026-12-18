@@ -1,0 +1,20 @@
+# S1-04 — Definition of Ready
+
+| Gate | Evidence / criteria |
+|---|---|
+| Objective, decisions, approvals | [Task](../../tasks/S1-04_AUTHORIZED_MEMORY_RECALL.md), [R1–R4/M1–M3](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [approval/attestation condition](OWNER_APPROVAL.md); baseline accepted main. Architect PASS: no further review unless semantics change. |
+| Contracts, ownership and safety | Scoped canonical Memory, Context, Data, API and Reliability sections + decision register; one OwnerFence, short SQL, fresh temporal and exact lineage checks at both barriers, durable revocation, exact verification without expired raw reads, no prompt storage or external calls. |
+| Acceptance | [Fixture declarations](../../tasks/fixtures/S1-04/scenarios.json); each assertion is planned, not executed. |
+| Test layers | Focused unit selectors for fixture mapping/ordering and exact UTF-8 packing, narrow real PostgreSQL selectors for attestation, grant and exact-set admission, then normal-entry pairing after JVM restart. |
+| Baseline / resource preflight | Windows selected; HEAD and observed origin/main both at `0e41711c7acc8cb6ea53742dfc3eba5c0d1e6ad8`. Codex list showed no other active Jelly writer, empty index, readiness-only delta. Plus reported 70% 5-hour/64% weekly available and zero credits at readiness check; recheck at handoff. Docker 29.7.2, PostgreSQL 17.7 (170007): fresh unique local cached-image fixture, loopback only, tmpfs/no volumes or bind mounts, zero public tables over TCP, then removed only that disposable container. Edge 159.0.4402.55 and Node v22.18.0 found. |
+| Context and ambiguity | [Context manifest](CONTEXT_MANIFEST.json) records exact files and branch. No open blocking semantic decision. Use named selectors as test intent; bind actual selectors and command/evidence during TDD. |
+
+**Runtime NOT RUN.** Before any implementation edits, the single Goal writer rechecks identity, hashes, empty index, competing writers, included quota, cached dependencies, and a freshly verified disposable fixture. No S1-03 RED waiver applies.
+
+## Ordered increments and mandatory final gates
+
+1. Exact fixture attestation, durable purpose grants and the no-expired-body rule; real V3→V4 preservation/constraint/rollback tests on disposable PostgreSQL 17.7. Pin exact tested migration bytes.
+2. Purpose-authorized CT-03 views, approved relevance/correction, pre-limit filtering, dedup/current-root omission, stable ranking, caps and budget. Narrow behavior RED and deterministic unit tests.
+3. CT-02/07/09 exact immutable binding and lineage, reservation/renewal, two temporal barriers and durable recovery; real PostgreSQL with controlled clock and latches. Reuse one OwnerFence and existing known/conservative settlement and CURRENT_INPUT-only retry.
+4. Real loopback backend + Edge normal UI/HTTP send, S1-03 block A, distinct recent Evidence B, JVM stop/start with same DB, then follow-up and actual typed mock input. Add small guarded S1-04 acceptance runner/test case only; reuse fixture guards and infrastructure. Positive pair and negative controls must inspect mock admission, lineage and committed history, not a fixed magic response.
+5. Final snapshot: backend Maven offline verification, guarded S1-04 PostgreSQL/no skips and existing S1-02/03 PostgreSQL runners, actual S1-04 and S1-01/02/03 HTTP/Edge regressions, frontend typecheck/lint/build, existing Node and doc-rule tests, offline mock/provider checks, docs/links, diff/scope/secret scan, V1–V3 and historical verification unchanged. Match actual runner selectors to [fixture matrix](../../tasks/fixtures/S1-04/scenarios.json). No existing verification counts as execution of a changed input. Retain actual command, exit, source and JAR identity, versions, test counts, failures/limitations and RED receipts. One independent review; consolidate material corrections, review deltas, rerun mandatory final gates on any changed runtime inputs. Report measured telemetry coverage in the same handoff, with no quota-to-token inference.

@@ -34,3 +34,7 @@ The owner-selected ModelAPI.vn `gpt-6.2-sol` was probed with synthetic requests.
 </details>
 
 - **S1-03 synthetic grounded synthesis** — Implementation COMPLETE with final gate receipts for approved A–G/M1–M5. Owner review ACCEPTED under delegated authority; NOT_RELEASED. The snapshot-bound [RED exception](verification/S1-03/RED_EXCEPTION.md) does not waive tests or subsequent RED. See the [task](tasks/S1-03_GROUNDED_SYNTHESIS.md) and [handoff](verification/S1-03/HANDOFF.md). Wider AT-10/12/14/23/24 remain partial.
+
+## S1-04 synthetic recall
+
+[Authorized Memory Recall & Restart Continuity](tasks/S1-04_AUTHORIZED_MEMORY_RECALL.md): Implementation COMPLETE; owner review ACCEPTED; NOT_RELEASED. Evidence is indexed by the [handoff](verification/S1-04/HANDOFF.md). Both recent USER Evidence and derived Memory are in scope; broader recall and privacy paths remain partial.

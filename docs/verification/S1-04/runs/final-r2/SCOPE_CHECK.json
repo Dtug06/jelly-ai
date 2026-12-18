@@ -1,0 +1,22 @@
+{
+  "checkedUtc": "2026-12-17T19:44:58.120Z",
+  "fingerprint": "fe10952875d2a356c714aecfa0c31666a0f8b3fc366ab97ab55d1247b1a76464",
+  "sourceFiles": 406,
+  "sourceUnchanged": true,
+  "head": "0e41711c7acc8cb6ea53742dfc3eba5c0d1e6ad8",
+  "indexEmpty": true,
+  "V1V2V3Unchanged": true,
+  "historicalVerificationUnchanged": true,
+  "authorityPacketUnchanged": true,
+  "frontendPublicApiSecurityAndS103RuntimeUnchanged": true,
+  "trackedBackendDelta": [
+    "backend/src/main/java/com/jellyai/conversation/AttemptLifecycle.java",
+    "backend/src/main/java/com/jellyai/conversation/ConversationBodies.java",
+    "backend/src/main/java/com/jellyai/gateway/OfflineGateway.java",
+    "backend/src/test/java/com/jellyai/S102PostgresTest.java",
+    "backend/src/test/java/com/jellyai/S103PostgresTest.java"
+  ],
+  "fixturesRemoved": true,
+  "jarMatches": true,
+  "noOwnerAcceptanceOrRelease": true
+}

@@ -1,0 +1,10 @@
+{
+  "phase": "s103-fixture-compatibility",
+  "selector": "S103PostgresTest#rehearsesAdditiveCorrectiveMigrationOnDisposableFixture",
+  "command": "& backend/src/test/run-s1-03-postgres.ps1 -Tests 'S103PostgresTest#rehearsesAdditiveCorrectiveMigrationOnDisposableFixture'",
+  "startedUtc": "2026-12-17T19:22:47.589Z",
+  "finishedUtc": "2026-12-17T19:22:55.838Z",
+  "exitCode": 1,
+  "fingerprint": "ee12899db049869845eca65986907b3a83486a3656468032259c847a6b0af252",
+  "sourceUnchanged": true
+}

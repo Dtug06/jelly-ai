@@ -1,0 +1,10 @@
+{
+  "phase": "certification-cutoff-green",
+  "selector": "S104PostgresTest#doesNotCreateAttestationIfRawAuthorizationExpiresDuringVerification+attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#doesNotCreateAttestationIfRawAuthorizationExpiresDuringVerification+attestsOnlyExactEligibleAuthorizedUtf8AndNeverBackfillsExpiredRoots'",
+  "startedUtc": "2026-12-17T19:27:44.629Z",
+  "finishedUtc": "2026-12-17T19:27:56.468Z",
+  "exitCode": 0,
+  "fingerprint": "6b381c1077c8c22ee9e372a10571f39fe1deca86394ebd3836151a31047d6da4",
+  "sourceUnchanged": true
+}

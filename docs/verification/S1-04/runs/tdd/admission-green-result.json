@@ -1,0 +1,10 @@
+{
+  "phase": "admission-green",
+  "selector": "S104PostgresTest#normalAdmissionBindsExactEnvelopeAndOnlyAdmittedLineageWithoutPromptStorage+composesOldDerivedAndDistinctRecentBeforeLimitsWithCorrectionAndCurrentRootOmission",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#normalAdmissionBindsExactEnvelopeAndOnlyAdmittedLineageWithoutPromptStorage+composesOldDerivedAndDistinctRecentBeforeLimitsWithCorrectionAndCurrentRootOmission'",
+  "startedUtc": "2026-12-17T19:00:04.831Z",
+  "finishedUtc": "2026-12-17T19:00:27.947Z",
+  "exitCode": 0,
+  "fingerprint": "23de2b8f8a5c6150ce455284b26cdfc93c7837a99202daa38dd47b7760652ec9",
+  "sourceUnchanged": true
+}

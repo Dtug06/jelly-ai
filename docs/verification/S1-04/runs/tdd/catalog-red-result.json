@@ -1,0 +1,10 @@
+{
+  "phase": "catalog-red",
+  "selector": "RecallCatalogTest",
+  "command": "Push-Location backend; try { .\\mvnw.cmd -o -q '-Dtest=RecallCatalogTest' test; exit $LASTEXITCODE } finally { Pop-Location }",
+  "startedUtc": "2026-12-17T18:50:01.526Z",
+  "finishedUtc": "2026-12-17T18:50:17.618Z",
+  "exitCode": 1,
+  "fingerprint": "0e046bbe139c1f59ed6470b60144fd4d897ff84011baad73c97ca76cdbdb309d",
+  "sourceUnchanged": true
+}

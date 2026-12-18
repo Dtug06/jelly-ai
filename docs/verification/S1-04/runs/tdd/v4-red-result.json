@@ -1,0 +1,10 @@
+{
+  "phase": "v4-red",
+  "selector": "S104PostgresTest#additiveV4PreservesV3AndCreatesConstrainedRecallStorage",
+  "command": "& backend/src/test/run-s1-04-postgres.ps1 -Tests 'S104PostgresTest#additiveV4PreservesV3AndCreatesConstrainedRecallStorage'",
+  "startedUtc": "2026-12-17T18:42:03.694Z",
+  "finishedUtc": "2026-12-17T18:42:13.906Z",
+  "exitCode": 1,
+  "fingerprint": "65d75d0a79513c7c69a1a01ca9cefa37ccd16cfa4f01627fe190c100f5f83a07",
+  "sourceUnchanged": true
+}

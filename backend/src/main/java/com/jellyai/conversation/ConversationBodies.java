@@ -10,4 +10,7 @@ public final class ConversationBodies {
   return jdbc.sql("SELECT content FROM message WHERE owner=? AND id=? AND role='USER' AND octet_length(content)<=8000")
    .params(owner,message).query(String.class).optional();
  }
-}
+ public Optional<String> recallUser(UUID owner,UUID message){
+  if(!org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive())throw new IllegalStateException("Authorized recall transaction required");
+  return jdbc.sql("SELECT content FROM message WHERE owner=? AND id=? AND role='USER' AND octet_length(content)<=8000").params(owner,message).query(String.class).optional();
+ }}

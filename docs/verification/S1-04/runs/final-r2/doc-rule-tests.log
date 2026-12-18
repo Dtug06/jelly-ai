@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: links: missing local target is rejected
+ok 1 - links: missing local target is rejected
+  ---
+  duration_ms: 3.6669
+  type: 'test'
+  ...
+# Subtest: links: missing anchor is rejected
+ok 2 - links: missing anchor is rejected
+  ---
+  duration_ms: 2.9875
+  type: 'test'
+  ...
+# Subtest: links: inline/reference/shortcut/duplicate/unicode/explicit anchors accepted
+ok 3 - links: inline/reference/shortcut/duplicate/unicode/explicit anchors accepted
+  ---
+  duration_ms: 3.119
+  type: 'test'
+  ...
+# Subtest: links: unresolved explicit reference rejected
+ok 4 - links: unresolved explicit reference rejected
+  ---
+  duration_ms: 1.1194
+  type: 'test'
+  ...
+# Subtest: links: fenced and inline code examples are not requirements
+ok 5 - links: fenced and inline code examples are not requirements
+  ---
+  duration_ms: 1.2508
+  type: 'test'
+  ...
+# Subtest: links: external protocols are not local paths
+ok 6 - links: external protocols are not local paths
+  ---
+  duration_ms: 1.0226
+  type: 'test'
+  ...
+# Subtest: relations: contradictory decision status rejected
+ok 7 - relations: contradictory decision status rejected
+  ---
+  duration_ms: 0.3143
+  type: 'test'
+  ...
+# Subtest: relations: future matching approval and scope accepted
+ok 8 - relations: future matching approval and scope accepted
+  ---
+  duration_ms: 0.094
+  type: 'test'
+  ...
+# Subtest: relations: explicit scope mismatch and unknown decision rejected
+ok 9 - relations: explicit scope mismatch and unknown decision rejected
+  ---
+  duration_ms: 0.2503
+  type: 'test'
+  ...
+# Subtest: relations: legitimate task transition accepted when current records agree
+ok 10 - relations: legitimate task transition accepted when current records agree
+  ---
+  duration_ms: 0.295
+  type: 'test'
+  ...
+# Subtest: relations: conflicting task status rejected
+ok 11 - relations: conflicting task status rejected
+  ---
+  duration_ms: 0.1125
+  type: 'test'
+  ...
+# Subtest: manifest: missing fields rejected
+ok 12 - manifest: missing fields rejected
+  ---
+  duration_ms: 0.2161
+  type: 'test'
+  ...
+# Subtest: manifest: blank or unjustified N/A rejected
+ok 13 - manifest: blank or unjustified N/A rejected
+  ---
+  duration_ms: 0.1678
+  type: 'test'
+  ...
+# Subtest: manifest: complete fields with justified N/A accepted
+ok 14 - manifest: complete fields with justified N/A accepted
+  ---
+  duration_ms: 0.1008
+  type: 'test'
+  ...
+# Subtest: IDs: unknown requirement rejected, code example ignored
+ok 15 - IDs: unknown requirement rejected, code example ignored
+  ---
+  duration_ms: 0.2888
+  type: 'test'
+  ...
+# Subtest: IDs: archive has no current semantic assertions
+ok 16 - IDs: archive has no current semantic assertions
+  ---
+  duration_ms: 0.0705
+  type: 'test'
+  ...
+# Subtest: links: code-formatted heading text contributes to anchor
+ok 17 - links: code-formatted heading text contributes to anchor
+  ---
+  duration_ms: 1.7137
+  type: 'test'
+  ...
+# Subtest: links: setext headings support anchors
+ok 18 - links: setext headings support anchors
+  ---
+  duration_ms: 1.5626
+  type: 'test'
+  ...
+# Subtest: lifecycle: complete/pending/unreleased is valid and not DONE
+ok 19 - lifecycle: complete/pending/unreleased is valid and not DONE
+  ---
+  duration_ms: 0.1702
+  type: 'test'
+  ...
+# Subtest: lifecycle: invalid review/implementation combination rejected
+ok 20 - lifecycle: invalid review/implementation combination rejected
+  ---
+  duration_ms: 0.0529
+  type: 'test'
+  ...
+# Subtest: lifecycle: release without acceptance rejected
+ok 21 - lifecycle: release without acceptance rejected
+  ---
+  duration_ms: 0.0404
+  type: 'test'
+  ...
+# Subtest: lifecycle: accepted requires approval evidence
+ok 22 - lifecycle: accepted requires approval evidence
+  ---
+  duration_ms: 0.0369
+  type: 'test'
+  ...
+# Subtest: lifecycle: accepted unreleased and separately evidenced release valid
+ok 23 - lifecycle: accepted unreleased and separately evidenced release valid
+  ---
+  duration_ms: 0.1284
+  type: 'test'
+  ...
+# Subtest: lifecycle: valid READY to IN_PROGRESS and invalid DRAFT to COMPLETE
+ok 24 - lifecycle: valid READY to IN_PROGRESS and invalid DRAFT to COMPLETE
+  ---
+  duration_ms: 0.068
+  type: 'test'
+  ...
+# Subtest: lifecycle: unknown implementation rejected
+ok 25 - lifecycle: unknown implementation rejected
+  ---
+  duration_ms: 0.042
+  type: 'test'
+  ...
+# Subtest: navigation: workflow policy is consumed from its marked block
+ok 26 - navigation: workflow policy is consumed from its marked block
+  ---
+  duration_ms: 0.2022
+  type: 'test'
+  ...
+# Subtest: navigation: missing policy fails closed
+ok 27 - navigation: missing policy fails closed
+  ---
+  duration_ms: 0.2555
+  type: 'test'
+  ...
+# Subtest: metadata: implementation, owner review, release read independently
+ok 28 - metadata: implementation, owner review, release read independently
+  ---
+  duration_ms: 0.2696
+  type: 'test'
+  ...
+# Subtest: metadata: legacy DRAFT record uses documented defaults
+ok 29 - metadata: legacy DRAFT record uses documented defaults
+  ---
+  duration_ms: 0.1848
+  type: 'test'
+  ...
+# Subtest: navigation: actual record-storage anchors and template links resolve
+ok 30 - navigation: actual record-storage anchors and template links resolve
+  ---
+  duration_ms: 4.1424
+  type: 'test'
+  ...
+# Subtest: navigation: README is branch-neutral and report has no machine path
+ok 31 - navigation: README is branch-neutral and report has no machine path
+  ---
+  duration_ms: 0.5411
+  type: 'test'
+  ...
+# Subtest: main legacy readiness table is DRAFT without interpreting approval conditions as implementation
+ok 32 - main legacy readiness table is DRAFT without interpreting approval conditions as implementation
+  ---
+  duration_ms: 0.2841
+  type: 'test'
+  ...
+# Subtest: legacy table without explicit status fails closed
+ok 33 - legacy table without explicit status fails closed
+  ---
+  duration_ms: 0.1094
+  type: 'test'
+  ...
+# Subtest: structured table permits future explicit lifecycle status
+ok 34 - structured table permits future explicit lifecycle status
+  ---
+  duration_ms: 0.0815
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 95.2889

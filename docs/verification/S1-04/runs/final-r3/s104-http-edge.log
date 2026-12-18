@@ -1,0 +1,115 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"redacted","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"redacted-id","state":{"database":"jelly_fixture_redacted","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+The `envFile` option is deprecated, please use `envDir: false` instead.
+1:51:19 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:21 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:25 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:31 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:33 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:37 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S104 fixture bridge PASS action=certify; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+1:51:42 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:47 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S104 fixture bridge PASS action=enable; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+1:51:52 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:51:57 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:52:02 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S1-04 Edge/JVM restart PASS: ordinary A/B sends, real S1-03 block, authenticated follow-ups, actual typed mock units/digest, exact durable lineage and committed history
+1:52:19 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+1:52:21 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:52:25 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S104 fixture bridge PASS action=revoke; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+1:52:30 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:52:35 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:52:42 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+1:52:44 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:52:48 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S104 fixture bridge PASS action=revoke; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+1:52:53 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:52:58 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S1-04 independent grant/restart PASS: each revoked lane stays denied after reload; the independently permitted lane survives; mock receives the actual remaining units
+1:53:04 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+1:53:06 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:10 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S104 fixture bridge PASS action=disable; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+1:53:15 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:20 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:27 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+1:53:29 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:33 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:40 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:216:20)
+1:53:42 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:46 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S104 fixture bridge PASS action=enable; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+1:53:51 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+1:53:56 PM [vite] http proxy error: /api/v1/chat/attempts/redacted-id
+Error: connect ECONNREFUSED 127.0.0.1:18091
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+S1-04 recall-off/retry PASS: mandatory input only, owner history retained, no re-ingest or new Memory call, CURRENT_INPUT-only retry after restart
+S1-04 foreign-principal PASS: owner attempt 404, zero recalled lineage, actual mandatory-only mock response

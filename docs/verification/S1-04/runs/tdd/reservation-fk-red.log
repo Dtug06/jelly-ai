@@ -1,0 +1,41 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"redacted","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"redacted-id","state":{"database":"jelly_fixture_redacted","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+02:21:31.599 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+02:21:31.671 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+02:21:31.676 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.021s)
+02:21:31.690 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+02:21:31.746 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+02:21:31.759 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+02:21:31.795 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+02:21:31.837 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+02:21:31.880 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.068s)
+02:21:31.939 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+02:21:31.959 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.008s)
+02:21:31.978 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 3
+02:21:31.986 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+02:21:32.010 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 1 migration to schema "public", now at version v4 (execution time 00:00.017s)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.075 s <<< FAILURE! -- in com.jellyai.S104PostgresTest
+[ERROR] com.jellyai.S104PostgresTest.databaseBindingCannotPointAtAnotherAttemptReservation -- Time elapsed: 0.809 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: A globally valid reservation belonging to another attempt cannot satisfy this binding ==> Expected java.sql.SQLException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3260)
+	at com.jellyai.S104PostgresTest.databaseBindingCannotPointAtAnotherAttemptReservation(S104PostgresTest.java:182)
+
+[ERROR] Failures:
+[ERROR]   S104PostgresTest.databaseBindingCannotPointAtAnotherAttemptReservation:182 A globally valid reservation belonging to another attempt cannot satisfy this binding ==> Expected java.sql.SQLException to be thrown, but nothing was thrown.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jelly-ai-backend: There are test failures.
+[ERROR]
+[ERROR] See <repo>\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Exception: <repo>\backend\src\test\run-s1-04-postgres.ps1:36
+Line |
+  36 |      if ($LASTEXITCODE -ne 0) { throw 'S1-03 fixture tests failed' }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S1-03 fixture tests failed

@@ -1,0 +1,61 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"redacted","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"redacted-id","state":{"database":"jelly_fixture_redacted","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+02:22:54.598 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+02:22:54.668 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+02:22:54.675 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.027s)
+02:22:54.690 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+02:22:54.740 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+02:22:54.753 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+02:22:54.788 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+02:22:54.827 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.039s)
+02:22:54.877 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+02:22:54.899 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 4 migrations (execution time 00:00.009s)
+02:22:54.917 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 2
+02:22:54.927 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+02:22:54.966 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+02:22:54.989 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 2 migrations to schema "public", now at version v4 (execution time 00:00.042s)
+02:22:55.071 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:55441/jelly_fixture_redacted (PostgreSQL 17.7)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.369 s <<< FAILURE! -- in com.jellyai.S103PostgresTest
+[ERROR] com.jellyai.S103PostgresTest.rehearsesAdditiveCorrectiveMigrationOnDisposableFixture -- Time elapsed: 0.117 s <<< ERROR!
+org.flywaydb.core.api.FlywayException:
+Found more than one migration with version 4
+Offenders:
+-> <fixture-temp>\V4__fixture_additive_repair.sql (SQL)
+-> <repo>\backend\target\classes\db\migration\V4__authorized_recall.sql (SQL)
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.checkForIncompatibilities(CompositeMigrationResolver.java:106)
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.doFindAvailableMigrations(CompositeMigrationResolver.java:145)
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.resolveMigrations(CompositeMigrationResolver.java:128)
+	at org.flywaydb.core.internal.resolver.CompositeMigrationResolver.resolveMigrations(CompositeMigrationResolver.java:134)
+	at org.flywaydb.core.internal.info.MigrationInfoServiceImpl.refresh(MigrationInfoServiceImpl.java:84)
+	at org.flywaydb.core.internal.command.DbValidate.lambda$validate$0(DbValidate.java:125)
+	at org.flywaydb.core.internal.jdbc.TransactionalExecutionTemplate.execute(TransactionalExecutionTemplate.java:59)
+	at org.flywaydb.core.internal.command.DbValidate.validate(DbValidate.java:116)
+	at org.flywaydb.core.Flyway.doValidate(Flyway.java:538)
+	at org.flywaydb.core.Flyway.lambda$migrate$2(Flyway.java:182)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:241)
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:124)
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:178)
+	at com.jellyai.S103PostgresTest.rehearsesAdditiveCorrectiveMigrationOnDisposableFixture(S103PostgresTest.java:357)
+
+[ERROR] Errors:
+[ERROR]   S103PostgresTest.rehearsesAdditiveCorrectiveMigrationOnDisposableFixture:357 � Flyway Found more than one migration with version 4
+Offenders:
+-> <fixture-temp>\V4__fixture_additive_repair.sql (SQL)
+-> <repo>\backend\target\classes\db\migration\V4__authorized_recall.sql (SQL)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jelly-ai-backend:
+[ERROR]
+[ERROR] See <repo>\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Exception: <repo>\backend\src\test\run-s1-03-postgres.ps1:36
+Line |
+  36 |      if ($LASTEXITCODE -ne 0) { throw 'S1-03 fixture tests failed' }
+     |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S1-03 fixture tests failed

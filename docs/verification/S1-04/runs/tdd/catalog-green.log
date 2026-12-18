@@ -1,0 +1,12 @@
+[ERROR] COMPILATION ERROR :
+[ERROR] /<repo>/backend/src/main/java/com/jellyai/context/RecallCatalog.java:[19,109] illegal escape character
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project jelly-ai-backend: Compilation failure
+[ERROR] /<repo>/backend/src/main/java/com/jellyai/context/RecallCatalog.java:[19,109] illegal escape character
+[ERROR]
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

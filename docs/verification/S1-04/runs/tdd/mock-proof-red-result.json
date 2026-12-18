@@ -1,0 +1,10 @@
+{
+  "phase": "mock-proof-red",
+  "selector": "RecallGatewayTest",
+  "command": "Push-Location backend; try { .\\mvnw.cmd -o -q '-Dtest=RecallGatewayTest' test; exit $LASTEXITCODE } finally { Pop-Location }",
+  "startedUtc": "2026-12-17T19:11:03.147Z",
+  "finishedUtc": "2026-12-17T19:11:11.685Z",
+  "exitCode": 1,
+  "fingerprint": "4e4f002ea4f46caccb9f10c50d419672b396d0b86d978d78940ac412fe8d958e",
+  "sourceUnchanged": true
+}

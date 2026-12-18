@@ -16,7 +16,7 @@ public class OfflineGateway implements ModelGateway {
  private final long delayMillis;
  public OfflineGateway(Clock clock,@Value("${jelly.mock.scenario:success}") String scenario,
                        @Value("${jelly.mock.delay-ms:1000}") long delayMillis){
-  if(!Set.of("success","finished-empty","error","partial-eof","timeout","cancel","unexpected-tool").contains(scenario)||delayMillis<0)throw new IllegalArgumentException("Invalid offline gateway configuration");
+  if(!Set.of("success","recall-proof","finished-empty","error","partial-eof","timeout","cancel","unexpected-tool").contains(scenario)||delayMillis<0)throw new IllegalArgumentException("Invalid offline gateway configuration");
   this.clock=clock;this.scenario=scenario;this.delayMillis=delayMillis;
  }
  public Result generate(Envelope request,Instant deadline,BooleanSupplier cancelled){
@@ -31,6 +31,7 @@ public class OfflineGateway implements ModelGateway {
    catch(InterruptedException e){Thread.currentThread().interrupt();return new Result(Kind.CANCELLED,null,null,Usage.unknown());}
   }
   return switch(scenario){
+   case "recall-proof" -> recallProof(request);
    case "success" -> complete("Phản hồi mock.",request.units());
    case "finished-empty" -> complete("",request.units());
    case "error" -> failure("PROVIDER_UNAVAILABLE",Usage.unknown());
@@ -40,6 +41,25 @@ public class OfflineGateway implements ModelGateway {
    case "unexpected-tool" -> failure("UNEXPECTED_TOOL_PROPOSAL",Usage.unknown());
    default -> throw new IllegalStateException("Invalid offline gateway configuration");
   };
+ }
+ private static Result recallProof(Envelope request){
+  try{
+   if(request.units()!=request.serialized().getBytes(StandardCharsets.UTF_8).length||request.units()>12000)return failure("BUDGET_EXCEEDED",Usage.unknown());
+   var root=tools.jackson.databind.json.JsonMapper.builder().build().readTree(request.serialized());if(!root.has("input")||!root.has("identity")||!root.has("runtime"))return failure("INTERNAL_ERROR",Usage.unknown());
+   var units=root.get("recall");var parts=new java.util.ArrayList<String>();var kinds=new java.util.ArrayList<String>();var handles=new java.util.ArrayList<String>();int recent=0,derived=0;
+   if(units!=null){if(!units.isArray()||units.size()>4)return failure("INTERNAL_ERROR",Usage.unknown());for(var unit:units){
+    String kind=unit.get("kind").asString(),handle=unit.get("handle").asString(),text=unit.get("text").asString();Instant.parse(unit.get("observedAt").asString());
+    if(!handle.equals("R"+(parts.size()+1))||text==null||text.isEmpty())return failure("INTERNAL_ERROR",Usage.unknown());
+    if(kind.equals("RECENT_RECALL")){if(++recent>2||text.getBytes(StandardCharsets.UTF_8).length>8000)return failure("BUDGET_EXCEEDED",Usage.unknown());}
+    else if(kind.equals("DERIVED_RECALL")){if(++derived>2||text.getBytes(StandardCharsets.UTF_8).length>2000)return failure("BUDGET_EXCEEDED",Usage.unknown());}
+    else return failure("INTERNAL_ERROR",Usage.unknown());
+    parts.add(kind+"["+handle+"]="+text);kinds.add(kind);handles.add(handle);
+   }}
+   String response=parts.isEmpty()?"Mock recall: NONE.":"Mock recall: "+String.join(" | ",parts);if(response.getBytes(StandardCharsets.UTF_8).length>2000)return failure("BUDGET_EXCEEDED",Usage.unknown());
+   // Test-only synthetic proof: bounded kind/handle/count/digest, never prompt bodies.
+   System.out.println("S104_MOCK count="+parts.size()+" kinds="+String.join(",",kinds)+" handles="+String.join(",",handles)+" digest="+com.jellyai.context.RecallCatalog.digest(request.serialized()));
+   return complete(response,request.units());
+  }catch(RuntimeException invalid){return failure("INTERNAL_ERROR",Usage.unknown());}
  }
  private static Result complete(String text,int input){return new Result(Kind.COMPLETE,text,null,new Usage(UsageKind.KNOWN,input,text.getBytes(StandardCharsets.UTF_8).length));}
  private static Result failure(String code,Usage usage){return new Result(Kind.FAILURE,null,code,usage);}
