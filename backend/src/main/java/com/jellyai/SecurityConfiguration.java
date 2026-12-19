@@ -49,6 +49,7 @@ class SecurityConfiguration {
                         .authenticationEntryPoint((request, response, exception) -> {
                             String path = request.getRequestURI();
                             if (path.equals("/api/v1/memory-jobs") || path.matches("/api/v1/memory-jobs/[^/]+") || path.equals("/api/v1/me") || path.equals("/api/v1/chat/messages")
+                                    || path.equals("/api/v1/settings/memory")
                                     || path.matches("/api/v1/chat/attempts/[^/]+")) {
                                 ApiErrors.write(response, 401, "UNAUTHENTICATED", "Authentication required");
                             } else {
@@ -62,13 +63,24 @@ class SecurityConfiguration {
                                 ApiErrors.write(response, 403, "FORBIDDEN", "Access denied");
                             }
                         }))
-                .authorizeHttpRequests(auth -> auth
+                .authorizeHttpRequests(auth -> {
+                    if(environment.matchesProfiles("synthetic-memory") &&
+                       environment.containsProperty("jelly.privacy.journal") &&
+                       environment.containsProperty("jelly.privacy.watermark")){
+                        auth.requestMatchers(HttpMethod.GET,"/api/v1/chat/messages/*/memory-source",
+                                "/api/v1/privacy/operations/*","/api/v1/memories","/api/v1/memories/*").authenticated()
+                            .requestMatchers(HttpMethod.PATCH,"/api/v1/settings/memory","/api/v1/memory-blocks/*","/api/v1/memories/*").authenticated()
+                            .requestMatchers(HttpMethod.POST,"/api/v1/privacy/consents","/api/v1/memories/remember",
+                                "/api/v1/privacy/preview","/api/v1/privacy/apply","/api/v1/memory-jobs/*/cancel").authenticated();
+                    }
+                    auth
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/api/v1/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/me", "/api/v1/chat/messages", "/api/v1/chat/attempts/*", "/api/v1/memory-jobs", "/api/v1/memory-jobs/*").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/me", "/api/v1/settings/memory", "/api/v1/chat/messages", "/api/v1/chat/attempts/*", "/api/v1/memory-jobs", "/api/v1/memory-jobs/*").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/logout", "/api/v1/chat/turns",
                                 "/api/v1/chat/turns/*/retry", "/api/v1/chat/attempts/*/cancel").authenticated()
-                        .anyRequest().denyAll())
+                        .anyRequest().denyAll();
+                })
                 .build();
     }
 

@@ -103,3 +103,7 @@ The scoped worker processes one contiguous registered source per job on startup 
 ## Approved synthetic S1-04 boundary
 
 Authorized synthetic S1-04 recall adds separate RECENT_RECALL and DERIVED_RECALL views (CT-03). Authorize eligible USER metadata before any raw read; strict 30×24h for raw only. Derived recall uses independently granted direct roots and exact-content fixture attestations established while the authorized raw body was eligible; never reread expired raw for derived authorization. Recall-off and source denials fail closed. Auto, history and synthesis flags remain independent. No assistant, tool or Vault expansion. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.
+
+## S2 synthetic scope
+
+[Atomic plans and derived support](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

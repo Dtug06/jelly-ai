@@ -22,15 +22,20 @@ export async function memoryBrowser(executable,frontend,password){
   const evaluate=async expression=>{const result=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(result.exceptionDetails)throw Error('Edge fixture evaluation failed');return result.result?.value}
   const wait=async expression=>{for(let i=0;i<100;i++){if(await evaluate(expression))return;await delay(100)}throw Error('Edge fixture did not reach expected view')}
   return {
+   evaluate,
+   async narrow(){await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})},
+   async memoryFlags(){
+    return evaluate(`fetch('/api/v1/settings/memory').then(async r=>({status:r.status,cache:r.headers.get('cache-control'),body:await r.json()}))`)
+   },
    async send(text){
     await call('Page.navigate',{url:frontend});await wait('Boolean(document.querySelector("[name=username]")) || document.querySelector("h2")?.textContent === "Dòng thời gian"')
     if(await evaluate('Boolean(document.querySelector("[name=username]"))')){
      await evaluate(`document.querySelector('[name=username]').value='synthetic-owner';document.querySelector('[name=password]').value=${JSON.stringify(password)};document.querySelector('form').requestSubmit()`)
     }
     await wait('document.querySelector("h2")?.textContent === "Dòng thời gian"');await wait('document.querySelector("textarea")?.form.querySelector("button").disabled === false')
-    const count=await evaluate('document.querySelectorAll("ol li").length')
+    await evaluate('window.previousLastRow=document.querySelector("ol li:last-child");true')
     await evaluate(`document.querySelector('textarea').value=${JSON.stringify(text)};document.querySelector('textarea').form.requestSubmit()`)
-    await wait('document.querySelectorAll("ol li").length > '+count)
+    await wait('Boolean(document.querySelector("ol li:last-child")) && document.querySelector("ol li:last-child")!==window.previousLastRow')
    },
    async job(id){return evaluate(`fetch('/api/v1/memory-jobs/'+${JSON.stringify(id)}).then(async r=>({status:r.status,cache:r.headers.get('cache-control'),body:await r.json()}))`)},
    async close(){socket?.close();if(browser.exitCode===null&&browser.signalCode===null){const exit=once(browser,'exit');browser.kill();await exit}const resolved=path.resolve(profile);if(!resolved.startsWith(temporary+path.sep)||!path.basename(resolved).startsWith('jelly-s103-edge-'))throw Error('Unsafe browser fixture path');try{fs.rmSync(resolved,{recursive:true,force:true})}catch{/* Edge may retain a transient profile handle; never touch other profiles. */}}

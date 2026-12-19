@@ -112,3 +112,7 @@ OwnerFence covers short policy/admission/dispatch-initiation/cancel/finish bound
 ## Approved synthetic S1-03 scope
 
 Synthetic S1-03 specifies one shared reentrant OwnerFence for Conversation, Memory and isolated fixture policy transitions. Extract the existing Conversation lock map under implementation authority and preserve its handoff/cancel semantics. Memory claim and apply use separate transactions. The shared fence covers handoff initiation and publication. SQL and the owner fence end before awaiting mock results. See [approved packet, C/D](../../tasks/S1-03_DECISION_PACKET.md).
+
+## S2 synthetic scope
+
+[OwnerFence and module boundaries](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

@@ -38,6 +38,25 @@ async function bridge(action,extra={}){
  const child=spawn('cmd.exe',['/d','/c','mvnw.cmd','-o','-q','-Dtest=S104FixtureBridgeTest','test'],{env:{...process.env,JELLY_S104_BRIDGE:process.env.JELLY_TEST_FIXTURE_ID,JELLY_S104_OWNER:owner,JELLY_S104_ACTION:action,...extra},stdio:['ignore','pipe','pipe'],windowsHide:true});let output='';for(const stream of [child.stdout,child.stderr])stream.on('data',data=>output+=data);const [code]=await once(child,'exit');if(code!==0){for(const value of sensitive)output=output.replaceAll(value,'[redacted]');console.error(output.slice(-8000));throw Error('S104 fixture bridge failed')};console.log(output.split(/\r?\n/).filter(line=>line.startsWith('S104 fixture bridge PASS')).join('\n'))
 }
 async function authenticated(){const c=client();await c.login();return c}
+async function checkReadOnlySettings(browser,session){
+ const before=sql("SELECT auto_enabled||'|'||recall_enabled||'|'||version||'|'||epoch FROM settings")
+ const [auto,recall,version]=before.split('|')
+ assert.equal((await client().request('/settings/memory')).status,401)
+ const flags=await browser.memoryFlags()
+ assert.equal(flags.status,200)
+ assert.match(flags.cache,/no-store/)
+ assert.deepEqual(flags.body,{autoEnabled:auto==='true',recallEnabled:recall==='true',version:Number(version)})
+
+ for(const route of ['/settings/memory','/privacy/consents','/privacy/preview','/privacy/apply','/memories/remember']){
+  for(const method of ['POST','PUT','PATCH','DELETE']){
+   const response=await session.request(route,{method,body:{requestId:crypto.randomUUID()}})
+   assert.ok([403,404,405].includes(response.status),method+' '+route+' returned '+response.status)
+  }
+ }
+ assert.equal(sql("SELECT auto_enabled||'|'||recall_enabled||'|'||version||'|'||epoch FROM settings"),before)
+ assert.equal(sql('SELECT count(*) FROM policy_receipt'),'0')
+ console.log('S201 Edge flags and authenticated disabled mutation routes PASS')
+}
 async function response(c,id){const r=await c.request('/chat/attempts/'+id);assert.equal(r.status,200);const value=await r.json();assert.equal(value.status,'COMPLETED');return value.message.text}
 function proof(id,expectedKinds,application){
  const digest=sql('SELECT envelope_digest FROM attempt_context_binding WHERE owner=\''+owner+'\' AND attempt_id=\''+id+'\'');const count=expectedKinds.length
@@ -55,6 +74,7 @@ try{
  await bridge('certify',{JELLY_S104_REGISTRATIONS:a+':preference:RECENT_RECALL+DERIVED_RECALL,'+b+':summary:RECENT_RECALL'});await bridge('enable')
  app=launch([],true,'recall-proof');await ready(app);let c=await authenticated();await browser.send(Q);const pair=await terminal(3);assert.equal(await response(c,pair),'Mock recall: DERIVED_RECALL[R1]='+A+' | RECENT_RECALL[R2]='+B);proof(pair,['DERIVED_RECALL','RECENT_RECALL'],app)
  assert.equal(sql('SELECT count(*) FROM attempt_memory_root WHERE attempt_id=\''+pair+'\' AND source_id=\''+a+'\''),'1');assert.equal(sql('SELECT count(*) FROM attempt_evidence WHERE attempt_id=\''+pair+'\' AND evidence_id=\''+b+'\' AND use_purpose=\'RECENT_RECALL\''),'1')
+ await checkReadOnlySettings(browser,c)
  const history=await(await c.request('/chat/messages?limit=50')).json();assert.ok(JSON.stringify(history).includes(A));assert.ok(JSON.stringify(history).includes(B));const blocks=sql('SELECT count(*) FROM memory_block'),calls=sql('SELECT count(*) FROM memory_call');await stop(app)
  // Paired proof survives another real JVM restart without new blocks or Memory calls.
  app=launch([],true,'recall-proof');await ready(app);assert.equal((await c.request('/chat/attempts/'+pair)).status,401);c=await authenticated();await browser.send('Cách giải thích mã');const again=await terminal(4);assert.equal(await response(c,again),'Mock recall: DERIVED_RECALL[R1]='+A+' | RECENT_RECALL[R2]='+B);proof(again,['DERIVED_RECALL','RECENT_RECALL'],app);assert.equal(sql('SELECT count(*) FROM memory_block'),blocks);assert.equal(sql('SELECT count(*) FROM memory_call'),calls);console.log('S1-04 Edge/JVM restart PASS: ordinary A/B sends, real S1-03 block, authenticated follow-ups, actual typed mock units/digest, exact durable lineage and committed history')

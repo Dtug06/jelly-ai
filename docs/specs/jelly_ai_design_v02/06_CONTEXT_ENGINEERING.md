@@ -56,3 +56,7 @@ The Memory mock request carries the schema revision, one authorized fixture body
 ## Approved synthetic S1-04 boundary
 
 S1-04 Context uses the approved finite topic/correction catalog, applies relevance before candidate bounds, excludes the current root in both lanes, deduplicates and admits whole typed entries under the existing byte cap: at most two per lane, four overall. Empty recall preserves the S1-02 mandatory-only envelope. Current explicit mapped correction wins; no keyword-only correction or synthetic-context inference outside approved fixtures. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.
+
+## S2 synthetic scope
+
+[Frozen input, cutoff and eligibility](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

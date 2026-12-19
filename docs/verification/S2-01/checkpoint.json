@@ -1,0 +1,11 @@
+{
+  "stage": "ACCEPTED",
+  "head": "cc4cf8cb140acec988a48cb3f844082edf5aa1d6",
+  "candidateSha256": "693487b16155c814b95b6815cfc08e7a0824d2ddce09cdcc1bcbaaecfa85d0be",
+  "implementation": "COMPLETE",
+  "ownerAcceptance": "ACCEPTED",
+  "release": "NOT_RELEASED",
+  "acceptanceReceipt": "docs/verification/S2-06/runs/owner-closure/OWNER_ACCEPTANCE.md",
+  "verification": "docs/verification/S2-06/FINAL_VERIFICATION.md",
+  "scope": "Public summary. Original execution checkpoint retained privately."
+}

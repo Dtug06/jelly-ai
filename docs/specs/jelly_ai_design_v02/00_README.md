@@ -77,3 +77,7 @@ Only remaining unapproved scopes in D08–D20 require further review. Scoped S1-
 | Restore from backup | 09; CT-08 | Verify independent deletion manifest before serving | Operational complexity, owner approval needed |
 
 This review does not claim semantic consistency is mathematically proven. The schema is a candidate; there are 15 core logical relations plus 2 operational relations, not a promise of minimal table count. The goal is eliminating duplicate knowledge and independent state machines, not minimizing tables at expense of traceability. Owner approval and executable tests are the next gate.
+
+## S2 synthetic scope
+
+[Stage scope and trace](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

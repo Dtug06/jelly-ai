@@ -31,6 +31,9 @@ public final class SyntheticMemoryFixtures {
    UUID owner=UUID.fromString(parts[0]),source=UUID.fromString(parts[1]);
    Fixture fixture=switch(parts[2]){
     case "preference"->new Fixture(owner,source,parts[2],"I prefer diagrams before code.",true,false);
+    case "tutorial-order"->new Fixture(owner,source,parts[2],MemoryPlan.TUTORIAL,false,false);
+    case "switch"->new Fixture(owner,source,parts[2],MemoryPlan.SWITCH,true,false);
+    case "quoted-switch"->new Fixture(owner,source,parts[2],MemoryPlan.QUOTED_SWITCH,false,false);
     case "quote"->new Fixture(owner,source,parts[2],"A fictional character says: I prefer diagrams before code.",false,false);
     case "correction"->new Fixture(owner,source,parts[2],"Correction: I prefer diagrams before code.",true,false);
     case "sensitive","uncertain","secret"->new Fixture(owner,source,parts[2],"",false,true);
