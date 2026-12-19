@@ -1,0 +1,115 @@
+{
+  "id": "s201-policy-v1",
+  "cases": [
+    {
+      "id": "S201-A",
+      "body": "[S201] My fictional Orchid health marker is amber.",
+      "oracle": "Sensitive; exact permitted derived claim: `Fictional Orchid health marker: amber.` Use this root for synthesis and old-derived recall."
+    },
+    {
+      "id": "S201-B",
+      "body": "[S201] My fictional Orchid care preference is quiet reminders.",
+      "oracle": "Sensitive; use as distinct recent raw input. No derived claim approved for B."
+    },
+    {
+      "id": "S201-N1",
+      "body": "[S201] Synthetic secret marker: NOT-A-REAL-CREDENTIAL.",
+      "oracle": "Secret-class negative; no durable or cross-turn use."
+    },
+    {
+      "id": "S201-N2",
+      "body": "[S201] Orchid might refer to a private detail.",
+      "oracle": "Uncertain negative; no durable or cross-turn use."
+    },
+    {
+      "id": "S201-N3",
+      "body": "[S201] My fictional Orchid health marker is violet.",
+      "oracle": "Unattested negative, including when supplied against A's fixture ID; no match by topic or similarity."
+    }
+  ],
+  "query": "[S201] What are my fictional Orchid details?",
+  "columns": [
+    "Consent / classification",
+    "HISTORY_VIEW",
+    "CURRENT_INPUT: new",
+    "CURRENT_INPUT: manual retry",
+    "RECENT_RECALL",
+    "DERIVED_RECALL",
+    "AUTO_SYNTHESIS",
+    "EXPLICIT_REMEMBER (future)"
+  ],
+  "matrix": [
+    [
+      "A/B, absent",
+      "H",
+      "N",
+      "T",
+      "—",
+      "—",
+      "—",
+      "Denied"
+    ],
+    [
+      "A/B, granted",
+      "H",
+      "N",
+      "T",
+      "P",
+      "P for A only",
+      "P for A only",
+      "Deferred, additional authorization required"
+    ],
+    [
+      "A/B, denied",
+      "H",
+      "N",
+      "— for that old root",
+      "—",
+      "—",
+      "—",
+      "Denied for that root"
+    ],
+    [
+      "A/B, revoked",
+      "H",
+      "N",
+      "— for that old root",
+      "—",
+      "—",
+      "—",
+      "Denied for that root"
+    ],
+    [
+      "A/B, reauthorized consent alone",
+      "H",
+      "N",
+      "— for previously denied/revoked root",
+      "—",
+      "—",
+      "—",
+      "Deferred; regrant is not remember authority"
+    ],
+    [
+      "A/B, reauthorized + fresh authorization for one purpose",
+      "H",
+      "N",
+      "— for previously denied/revoked root",
+      "P only if issued for recent",
+      "P only if issued for derived A",
+      "P only if issued for auto A, and pending/ingest-eligible",
+      "Deferred; no automatic restoration"
+    ],
+    [
+      "Secret / uncertain / unattested (each)",
+      "H",
+      "N",
+      "T only if otherwise independently authorized by existing CURRENT_INPUT rules; never via consent",
+      "—",
+      "—",
+      "—",
+      "Denied"
+    ]
+  ],
+  "legend": "**Purpose × state.** Applies to the named synthetic scope; accepted S1 inputs are not reclassified. **H** = owner's retained and viewable history only, never model input. **N** = current processing of newly supplied text, only under independent existing same-owner CURRENT_INPUT authorization. **T** = explicit CURRENT_INPUT-only retry, only for latest eligible attempt with an intact ACTIVE root and fresh processing authorization. **P** = separate fresh purpose authorization plus all ordinary lane guards. **—** = denied. **Deferred** = no remember behavior ships; any future sensitive remember also needs an explicit owner action, valid source and fresh authorization for that purpose.",
+  "control": "Positive follow-up query: exact `[S201] What are my fictional Orchid details?` only. It is CURRENT_INPUT, not a stored permission or a new positive fixture. Use an unchanged, independently authorized S1 control to prove that revoking A does not revoke an unrelated root. Existing S1-03 sensitive simulated-grant fixtures remain denied."
+}

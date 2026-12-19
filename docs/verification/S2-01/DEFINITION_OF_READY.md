@@ -1,0 +1,10 @@
+# Stage and S2-01 | READY
+
+- Scope and references: docs/tasks/S2_MEMORY_INTEGRITY.md and TRACEABILITY.md rows 01-06. Entry is Policy and Consent only. Synthetic catalog only, deterministic mock, no public permission mutations or broader classification.
+- Approval: docs/tasks/S2_DECISION_REGISTER.md, approved owner header and final M5 in canonical 11. No open product question.
+- Contracts and ownership: CHANGE_IMPACT.md and canonical 11 P1-P4. Consume accepted S1 identity, attempts, USER roots, worker cursor and recall. Produce fenced policy checks, durable purpose state, replay receipts and authenticated flag reads. S1 receipts inherited only per docs/IMPLEMENTATION_STATUS.md.
+- Acceptance: TRACEABILITY.md risk table and docs/tasks/fixtures/s201-policy-v1.json. First RED planned for A absent, retained history visible but no recall. Cover every matrix row, restart, concurrent transitions and actual gateway input before closing entry.
+- Strategy: checkpoint.json lists planned backend selectors from backend, none exist yet. Existing focused control ./mvnw.cmd -o "-Dtest=RecallCatalogTest,RecallGatewayTest,RecallPackingTest" test. Follow docs/verification/S1-04/RUNBOOK.md for isolated DB, acceptance and regression layers. Add actual browser and crash/restore evidence at applicable slices.
+- Privacy: AGENTS.md and Security09. No live providers, credentials, user databases, paid credits or publication.
+- Environment: FINAL_VERIFICATION.md. Offline locked install, dependency tree, typecheck and build passed. Base and source hashes verified, one observed S2 writer and included allowance available. Recheck on resume. Later slices require fresh local DoR.
+- R1 blocks dependent synthesis until authorization and atomic lineage clear. R2 blocks dependent UI until synthesis, conflict and manual protection clear. R3 requires actual crash and older restore before privacy mutations or S2-06. Each needs independent ChatGPT Work PASS via owner relay attached to reviewed snapshot. Reopen affected gates on change. Unaffected approved iteration is autonomous once started.

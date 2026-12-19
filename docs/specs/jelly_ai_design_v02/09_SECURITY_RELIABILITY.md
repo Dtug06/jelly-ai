@@ -63,3 +63,7 @@ Require the trusted synthetic allowlist before dispatch. Use one shared OwnerFen
 ## Approved synthetic S1-04 boundary
 
 S1-04 rechecks the complete frozen set, purpose-specific durable grant, revision, root membership, epoch, lease, deadline and raw cutoff immediately before fenced handoff and again at atomic publication. Missing or extra lineage or envelope mismatch fails closed. Revoke one purpose durably without granting another; no unversioned reload, raw-expired read, stale commit, ambiguous redispatch or quota refund without certified non-handoff. No wait in a DB transaction or under the owner fence. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.
+
+## S2 synthetic scope
+
+[Durable intent before restriction and restore](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

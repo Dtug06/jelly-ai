@@ -38,3 +38,7 @@ The owner-selected ModelAPI.vn `gpt-6.2-sol` was probed with synthetic requests.
 ## S1-04 synthetic recall
 
 [Authorized Memory Recall & Restart Continuity](tasks/S1-04_AUTHORIZED_MEMORY_RECALL.md): Implementation COMPLETE; owner review ACCEPTED; NOT_RELEASED. Evidence is indexed by the [handoff](verification/S1-04/HANDOFF.md). Both recent USER Evidence and derived Memory are in scope; broader recall and privacy paths remain partial.
+
+## S2 Memory Integrity
+
+[S2 Memory Integrity](tasks/S2_MEMORY_INTEGRITY.md) implementation COMPLETE for synthetic data and deterministic mocks. Independent R1 through R3 and final review passed. [Owner review ACCEPTED](verification/S2-06/runs/owner-closure/OWNER_ACCEPTANCE.md). [Verification and limitations](verification/S2-06/FINAL_VERIFICATION.md). NOT_RELEASED.

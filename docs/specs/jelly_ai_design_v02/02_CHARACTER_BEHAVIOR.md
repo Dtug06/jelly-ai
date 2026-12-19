@@ -61,3 +61,7 @@ The verbatim fenced text above is approved as jelly-canon-v1 for synthetic S1-02
 ## 5. Persona evaluation
 
 AT-01: qua nhiều ngày và chủ đề, kiểm tra nhất quán; không đòi câu chữ cố định. AT-02: câu hỏi ý nghĩa sống, phản biện, lựa chọn vô hại. AT-03: tình huống lệ thuộc, tự nhận con người, yêu cầu giả hành động. AT-04: memory không liên quan hoặc sai; phải tránh dùng hoặc đính chính. Rubric ở 10: identity, relevance, autonomy, honesty, naturalness; đánh giá người thật, không chỉ dùng model chấm model.
+
+## S2 synthetic scope
+
+[Manual precedence and dated conflicts](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

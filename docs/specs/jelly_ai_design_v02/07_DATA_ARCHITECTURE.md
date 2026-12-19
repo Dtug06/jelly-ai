@@ -109,3 +109,7 @@ V3 is specified as additive after immutable V1/V2. The scope covers the cursor, 
 ## Approved synthetic S1-04 boundary
 
 S1-04 adds V4 only: purpose-bound durable fixture grant and preverified exact-content attestation; RECENT_RECALL attempt-to-Evidence revisions; DERIVED_RECALL attempt-to-block/root with composite ownership and revisions; and bounded envelope/lineage binding to the existing reservation. V1–V3 bytes and legacy CURRENT_INPUT rows are immutable. No raw copies; retain only references and internal integrity/provenance metadata. Prove forward V3→V4 preservation, constraints and rollback in a disposable database. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.
+
+## S2 synthetic scope
+
+[Revision CAS, receipts and recovery](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

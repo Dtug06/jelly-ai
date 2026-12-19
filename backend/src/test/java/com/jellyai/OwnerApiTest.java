@@ -15,6 +15,26 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class OwnerApiTest {
+    @Test void memoryFlags() throws Exception {
+        UUID owner = UUID.randomUUID();
+        var policies = new com.jellyai.account.OwnerPolicies(null) {
+            @Override public Optional<Flags> flags(UUID principal) {
+                assertEquals(owner,principal);
+                return Optional.of(new Flags(true,false,7));
+            }
+        };
+        var mvc = org.springframework.test.web.servlet.setup.MockMvcBuilders
+                .standaloneSetup(new MemorySettingsApi(policies,new com.jellyai.account.OwnerFence())).build();
+        var request = org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                .get("/api/v1/settings/memory")
+                .principal(UsernamePasswordAuthenticationToken.authenticated(owner,null,List.of()));
+        var result = mvc.perform(request).andReturn().getResponse();
+        assertEquals(200,result.getStatus());
+        assertEquals("no-store",result.getHeader("Cache-Control"));
+        var mapper = tools.jackson.databind.json.JsonMapper.builder().build();
+        assertEquals(mapper.readTree("{\"autoEnabled\":true,\"recallEnabled\":false,\"version\":7}"),
+                mapper.readTree(result.getContentAsString()));
+    }
     @Test
     void meRejectsIncompleteOwnerWithoutRepairingTimeline() {
         var accounts = mock(Accounts.class);

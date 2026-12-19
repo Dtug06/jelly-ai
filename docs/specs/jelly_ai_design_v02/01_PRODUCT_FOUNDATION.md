@@ -56,3 +56,7 @@ Jelly tự tổng hợp thói quen từ lời kể có nguồn, không quan sát
 ## Approved synthetic S1-02 boundary
 
 S1-02 is a bounded implementation of PR-02/03/04/08/11. PR-03 streaming is deferred in this slice in favor of approved persisted polling under D16/D17; final durable outcomes/retry/cancel remain required and there is only one generation lifecycle. This does not complete all product PR/AT coverage or approve Memory/privacy/tools/release. See [effective scoped decisions](../../tasks/S1_DECISION_REGISTER.md#effective-s1-02-decision-packet).
+
+## S2 synthetic scope
+
+[Independent controls and explicit Allow/Withdraw](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

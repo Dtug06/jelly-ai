@@ -101,3 +101,7 @@ Synthetic S1-03 specification is owner-approved. Planned acceptance covers one g
 ## Approved synthetic S1-04 boundary
 
 S1-04 synthetic paired restart acceptance requires real UI/HTTP, same disposable PostgreSQL across JVM restart, distinct recent USER Evidence and a derived block, and observed proof at the typed mock boundary plus durable lineage. Negative fixtures cover revocation, cutoff, current-root exclusion, correction, ordering and exact binding at both barriers. Broader AT-04/09/11/15/16/28 remain partial unless separately exercised. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.
+
+## S2 synthetic scope
+
+[Six slices and mandatory witnesses](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

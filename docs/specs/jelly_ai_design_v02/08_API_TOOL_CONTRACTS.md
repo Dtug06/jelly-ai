@@ -122,3 +122,7 @@ S1-02 retry denial precision: an owner-viewable original turn whose CURRENT_INPU
 ## Approved synthetic S1-04 boundary
 
 Scoped S1-04: CT-03 supplies internal purpose-authorized recent USER and derived block views. CT-02 binds the serialized envelope identity and exact admitted lineage to owner, attempt, reservation, lease and epoch; CT-06 receives that exact envelope, and CT-07/09 prohibit stale terminal publication. CT-08 reuses shared OwnerFence for synthetic transitions. Existing public request shapes and endpoints, accounting, and CURRENT_INPUT-only manual retry are unchanged; no recall/public policy/tool routes. See [approved S1-04 packet](../../tasks/S1-04_RECALL_DECISION_PACKET.md) and [owner attestation condition](../../verification/S1-04/OWNER_APPROVAL.md). Existing proposed or previously accepted broader scopes are not changed.
+
+## S2 synthetic scope
+
+[Read-only entry and gated mutations](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.

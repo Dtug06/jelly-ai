@@ -1,3 +1,4 @@
+import { MemoryPanel } from './MemoryPanel'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { isActive, latestRetryable, pollingDelay, retryOperation, sendOperation, OperationRejected, SessionExpired, submitCancellation, submitOperation, type AttemptStatus, type HistoryItem, type Operation, type Snapshot } from './conversation'
 
@@ -131,13 +132,14 @@ export function Conversation({ onSessionExpired }: { onSessionExpired: () => voi
     } catch (failure) { if (!(failure instanceof SessionExpired)) setError('Không thể tải tin nhắn trước.') }
     finally { setBusy(false) }
   }
+  const [selection, select] = useState<{id:string,key:string}>()
   const retryTurn = latestRetryable(items)
   const active = Boolean(attempt && isActive(attempt.status))
   return <section aria-label="Hội thoại">
     {loading && <p role="status">Đang tải lịch sử…</p>}
     {error && <><p role="alert">{error}</p><button onClick={() => { setError(''); void history().catch(() => setError('Không thể tải lịch sử.')) }} disabled={busy}>Tải lại lịch sử</button></>}
     {cursor && <button onClick={older} disabled={busy}>Tin nhắn trước</button>}
-    <ol aria-label="Lịch sử hội thoại">{items.map(item => <li key={item.id}><strong>{item.role === 'USER' ? 'Bạn' : 'Jelly'}</strong><p style={{ whiteSpace: 'pre-wrap' }}>{item.text}</p>{item.role === 'USER' && (item.attemptStatus === 'FAILED' || item.attemptStatus === 'CANCELLED') && <p>{item.attemptStatus === 'FAILED' ? 'Chưa tạo được phản hồi.' : 'Đã hủy phản hồi.'}</p>}</li>)}</ol>
+    <ol aria-label="Lịch sử hội thoại">{items.map(item => <li key={item.id}><strong>{item.role === 'USER' ? 'Bạn' : 'Jelly'}</strong><p style={{ whiteSpace: 'pre-wrap' }}>{item.text}</p>{item.role === 'USER' && <button data-memory="source" onClick={() => select({id:item.id,key:crypto.randomUUID()})}>Qu&#7843;n l&#253; ngu&#7891;n</button>}{item.role === 'USER' && (item.attemptStatus === 'FAILED' || item.attemptStatus === 'CANCELLED') && <p>{item.attemptStatus === 'FAILED' ? 'Chưa tạo được phản hồi.' : 'Đã hủy phản hồi.'}</p>}</li>)}</ol>
     {!loading && items.length === 0 && <p>Chưa có tin nhắn.</p>}
     {active && <><p role="status">Đang chờ phản hồi…</p><button onClick={cancel} disabled={busy}>Hủy phản hồi</button></>}
     {!active && retryTurn && <button onClick={() => void submit(retryOperation(retryTurn, crypto.randomUUID()))} disabled={busy || Boolean(pending)}>Thử lại lượt</button>}
@@ -146,5 +148,6 @@ export function Conversation({ onSessionExpired }: { onSessionExpired: () => voi
       <label>Tin nhắn <textarea name="text" required disabled={busy || active || Boolean(pending)} /></label>
       <button disabled={loading || busy || active || Boolean(pending)}>Gửi</button>
     </form>
+    <MemoryPanel key={selection?.key} message={selection?.id} expired={onSessionExpired} clear={() => { historyVersion.current++; setItems([]); setCursor(null); setAttempt(null); setPending(null) }} refresh={() => history()} />
   </section>
 }

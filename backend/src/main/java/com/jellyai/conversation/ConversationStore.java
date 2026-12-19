@@ -20,13 +20,21 @@ public class ConversationStore {
  public record AttemptError(String code,boolean retryable){}
  public record Snapshot(UUID attemptId,UUID turnId,String status,MessageView message,AttemptError error,java.util.List<Object> sources){}
  private record Observed(UUID turnId,UUID messageId,String status,String errorCode){}
+ private void requireReplayVisible(UUID owner,UUID attempt){
+  if(jdbc.sql("SELECT count(*) FROM attempt WHERE owner=? AND id=? AND privacy_invalid")
+     .params(owner,attempt).query(Integer.class).single()>0)throw new ConversationFault(404,"NOT_FOUND");
+ }
  public Snapshot snapshot(UUID owner,UUID attempt){
+  return gate.withOwner(owner,()->guardedsnapshot(owner,attempt));
+ }
+ private Snapshot guardedsnapshot(UUID owner,UUID attempt){
+  requireReplayVisible(owner,attempt);
   return readTx.execute(transaction->{
    if(policies.read(owner).isEmpty() || !jdbc.sql("SELECT EXISTS(SELECT 1 FROM timeline WHERE owner=?)").param(owner).query(Boolean.class).single())throw new ConversationFault(503,"OWNER_STATE_INVALID");
    var observed=jdbc.sql("SELECT a.turn_id,m.id,a.status,a.error_code FROM attempt a JOIN message m ON m.owner=a.owner AND m.turn_id=a.turn_id AND m.role='USER' WHERE a.owner=? AND a.id=?")
     .params(owner,attempt).query((rs,row)->new Observed(rs.getObject(1,UUID.class),rs.getObject(2,UUID.class),rs.getString(3),rs.getString(4))).optional().orElseThrow(()->new ConversationFault(404,"NOT_FOUND"));
    var source=evidence.chatSource(owner,observed.messageId()).orElseThrow(()->new ConversationFault(404,"NOT_FOUND"));
-   if(source.state().equals("PURGED"))throw new ConversationFault(404,"NOT_FOUND");
+   if(source.state().equals("PURGED")||jdbc.sql("SELECT count(*) FROM evidence WHERE owner=? AND id=? AND NOT metadata_visible").params(owner,source.id()).query(Integer.class).single()>0)throw new ConversationFault(404,"NOT_FOUND");
    MessageView message=null;
    if(observed.status().equals("COMPLETED"))message=jdbc.sql("SELECT id,content,created_at FROM message WHERE owner=? AND attempt_id=? AND role='ASSISTANT'").params(owner,attempt)
     .query((rs,row)->new MessageView(rs.getObject(1,UUID.class),rs.getString(2),rs.getTimestamp(3).toInstant())).optional().orElseThrow(()->new IllegalStateException("Completed attempt requires committed message"));
@@ -42,6 +50,7 @@ public class ConversationStore {
  }
  public record Accepted(Receipt receipt,boolean created){}
  private record Existing(UUID turnId,UUID messageId,UUID attemptId,String text,String status){}
+ private com.jellyai.account.OwnerFence gate=new com.jellyai.account.OwnerFence();
  private final JdbcClient jdbc;
  private final TransactionTemplate tx;
  private final TransactionTemplate readTx;
@@ -49,12 +58,19 @@ public class ConversationStore {
  private final UserEvidence evidence;
  private final SyntheticContext context;
  private final Clock clock;
+ @org.springframework.beans.factory.annotation.Autowired
+ public ConversationStore(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,UserEvidence evidence,SyntheticContext context,Clock clock,com.jellyai.account.OwnerFence fence){
+  this(jdbc,manager,policies,evidence,context,clock);gate=fence;
+ }
  public ConversationStore(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,UserEvidence evidence,SyntheticContext context,Clock clock){
   this.jdbc=jdbc;this.tx=new TransactionTemplate(manager);this.readTx=new TransactionTemplate(manager);this.readTx.setReadOnly(true);this.policies=policies;this.evidence=evidence;this.context=context;this.clock=clock;
  }
  private record RetryAttempt(UUID id,UUID key,long ordinal,String status){}
  private record Input(UUID id,long sequence){}
  public Accepted retry(UUID owner,UUID turn,UUID retryId){
+  return gate.withOwner(owner,()->guardedretry(owner,turn,retryId));
+ }
+ private Accepted guardedretry(UUID owner,UUID turn,UUID retryId){
   Objects.requireNonNull(owner);Objects.requireNonNull(turn);Objects.requireNonNull(retryId);
   return tx.execute(transaction->{
    var policy=policies.lock(owner).orElseThrow(()->new ConversationFault(503,"OWNER_STATE_INVALID"));
@@ -64,9 +80,11 @@ public class ConversationStore {
    var attempts=jdbc.sql("SELECT id,retry_id,ordinal,status FROM attempt WHERE owner=? AND turn_id=? ORDER BY id FOR UPDATE").params(owner,turn).query((rs,row)->new RetryAttempt(rs.getObject(1,UUID.class),rs.getObject(2,UUID.class),rs.getLong(3),rs.getString(4))).list();
    if(attempts.isEmpty())throw new IllegalStateException("Turn requires initial attempt");
    var source=evidence.lockChatSource(owner,input.id()).orElseThrow(()->new ConversationFault(404,"NOT_FOUND"));
-   if(source.state().equals("PURGED"))throw new ConversationFault(404,"NOT_FOUND");
+   if(source.state().equals("PURGED")||jdbc.sql("SELECT count(*) FROM evidence WHERE owner=? AND id=? AND NOT metadata_visible").params(owner,source.id()).query(Integer.class).single()>0)throw new ConversationFault(404,"NOT_FOUND");
    var replay=attempts.stream().filter(a->retryId.equals(a.key())).findFirst();
+   if(replay.isPresent())requireReplayVisible(owner,replay.get().id());
    if(replay.isPresent())return new Accepted(receipt(turn,input.id(),replay.get().id(),replay.get().status()),false);
+   if(policies.retryBlocked(owner,source.id()))throw new ConversationFault(409,"INVALID_STATE");
    if(!source.state().equals("ACTIVE"))throw new ConversationFault(409,"INVALID_STATE");
    long latestSequence=jdbc.sql("SELECT max(seq) FROM message WHERE owner=? AND timeline=? AND role='USER'").params(owner,timeline).query(Long.class).single();
    if(input.sequence()!=latestSequence)throw new ConversationFault(409,"INVALID_STATE");
@@ -81,6 +99,9 @@ public class ConversationStore {
   });
  }
  public Accepted accept(UUID owner,UUID clientId,String text){
+  return gate.withOwner(owner,()->guardedaccept(owner,clientId,text));
+ }
+ private Accepted guardedaccept(UUID owner,UUID clientId,String text){
   Objects.requireNonNull(owner);Objects.requireNonNull(clientId);
   return tx.execute(transaction->{
    var policy=policies.lock(owner).orElseThrow(()->new ConversationFault(503,"OWNER_STATE_INVALID"));
@@ -93,8 +114,9 @@ public class ConversationStore {
     """).params(owner,timeline,clientId).query((rs,row)->new Existing(rs.getObject(1,UUID.class),rs.getObject(2,UUID.class),rs.getObject(3,UUID.class),rs.getString(4),rs.getString(5))).optional();
    if(existing.isPresent()){
     var original=existing.get();
+    requireReplayVisible(owner,original.attemptId());
     var source=evidence.lockChatSource(owner,original.messageId()).orElseThrow(()->new ConversationFault(404,"NOT_FOUND"));
-    if(source.state().equals("PURGED"))throw new ConversationFault(404,"NOT_FOUND");
+    if(source.state().equals("PURGED")||jdbc.sql("SELECT count(*) FROM evidence WHERE owner=? AND id=? AND NOT metadata_visible").params(owner,source.id()).query(Integer.class).single()>0)throw new ConversationFault(404,"NOT_FOUND");
     if(!Objects.equals(original.text(),text))throw new ConversationFault(409,"IDEMPOTENCY_CONFLICT");
     return new Accepted(receipt(original.turnId(),original.messageId(),original.attemptId(),original.status()),false);
    }

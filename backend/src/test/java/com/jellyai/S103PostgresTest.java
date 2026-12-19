@@ -353,8 +353,9 @@ class S103PostgresTest {
  }
  @Test @Order(99) void rehearsesAdditiveCorrectiveMigrationOnDisposableFixture()throws Exception{
   String before=scalar("SELECT e.id||'|'||e.source_seq||'|'||e.message_id||'|'||u.used_units FROM evidence e JOIN usage_day u ON u.owner=e.owner");
-  java.nio.file.Files.writeString(correctiveDirectory.resolve("V5__fixture_additive_repair.sql"),"ALTER TABLE memory_job ADD COLUMN fixture_rehearsal smallint NOT NULL DEFAULT 0 CHECK(fixture_rehearsal>=0);\n");
-  Flyway.configure().dataSource(url,user,password).locations("classpath:db/migration","filesystem:"+correctiveDirectory.toAbsolutePath()).load().migrate();assertEquals("5",scalar("SELECT max(version::int) FROM flyway_schema_history WHERE success"));assertEquals(before,scalar("SELECT e.id||'|'||e.source_seq||'|'||e.message_id||'|'||u.used_units FROM evidence e JOIN usage_day u ON u.owner=e.owner"));assertEquals("1",scalar("SELECT count(*) FROM information_schema.columns WHERE table_name='memory_job' AND column_name='fixture_rehearsal'"));
+  String next=scalar("SELECT (max(version::int)+1)::text FROM flyway_schema_history WHERE success");
+  java.nio.file.Files.writeString(correctiveDirectory.resolve("V"+next+"__fixture_additive_repair.sql"),"ALTER TABLE memory_job ADD COLUMN fixture_rehearsal smallint NOT NULL DEFAULT 0 CHECK(fixture_rehearsal>=0);\n");
+  Flyway.configure().dataSource(url,user,password).locations("classpath:db/migration","filesystem:"+correctiveDirectory.toAbsolutePath()).load().migrate();assertEquals(next,scalar("SELECT max(version::int) FROM flyway_schema_history WHERE success"));assertEquals(before,scalar("SELECT e.id||'|'||e.source_seq||'|'||e.message_id||'|'||u.used_units FROM evidence e JOIN usage_day u ON u.owner=e.owner"));assertEquals("1",scalar("SELECT count(*) FROM information_schema.columns WHERE table_name='memory_job' AND column_name='fixture_rehearsal'"));
  }
  @Test @Order(35) void rechecksAbsoluteDeadlineAfterSqlBeforeHandoff()throws Exception{
   var clock=new MutableClock();var reads=new java.util.concurrent.atomic.AtomicInteger();var ds=bodyTrackingDataSource(reads,"RESERVED",()->clock.advance(30));var j=org.springframework.jdbc.core.simple.JdbcClient.create(ds);var calls=new java.util.concurrent.atomic.AtomicInteger();var mock=new com.jellyai.gateway.OfflineMemory("success");
@@ -384,7 +385,11 @@ class S103PostgresTest {
   var policy=new com.jellyai.account.OwnerPolicies(j){@Override public java.util.Optional<Policy> lock(java.util.UUID owner){
    if(appended.compareAndSet(false,true))try{
     var appendDs=new org.springframework.jdbc.datasource.DriverManagerDataSource(url,user,password);var appendJdbc=org.springframework.jdbc.core.simple.JdbcClient.create(appendDs);var appendPolicies=new com.jellyai.account.OwnerPolicies(appendJdbc);var evidence=new com.jellyai.evidence.UserEvidence(appendJdbc,appendPolicies);
-    var store=new com.jellyai.conversation.ConversationStore(appendJdbc,new org.springframework.jdbc.datasource.DataSourceTransactionManager(appendDs),appendPolicies,evidence,new com.jellyai.context.SyntheticContext(clock),clock);var receipt=store.accept(owner,java.util.UUID.randomUUID(),"I prefer diagrams before code.").receipt();var id=evidence.chatSource(owner,receipt.userMessageId()).orElseThrow().id();newSource.set(id);java.nio.file.Files.writeString(registration,owner+":"+id+":preference");
+    var store=new com.jellyai.conversation.ConversationStore(appendJdbc,new org.springframework.jdbc.datasource.DataSourceTransactionManager(appendDs),appendPolicies,evidence,new com.jellyai.context.SyntheticContext(clock),clock);
+    // Model the independent sender on a separate thread so it has no ambient worker transaction.
+    var sending=new java.util.concurrent.FutureTask<>(()->store.accept(owner,java.util.UUID.randomUUID(),"I prefer diagrams before code.").receipt());
+    Thread.startVirtualThread(sending);
+    var receipt=sending.get(10,java.util.concurrent.TimeUnit.SECONDS);var id=evidence.chatSource(owner,receipt.userMessageId()).orElseThrow().id();newSource.set(id);java.nio.file.Files.writeString(registration,owner+":"+id+":preference");
    }catch(Exception failure){throw new RuntimeException(failure);}return super.lock(owner);
   }};
   var mock=new com.jellyai.gateway.OfflineMemory("success");var worker=new com.jellyai.memory.MemoryEngine(j,new org.springframework.jdbc.datasource.DataSourceTransactionManager(ds),policy,new com.jellyai.account.OwnerFence(),new com.jellyai.memory.SyntheticMemoryFixtures("@"+registration.toAbsolutePath()),(r,d,c)->{calls.incrementAndGet();return mock.synthesize(r,d,c);},clock);

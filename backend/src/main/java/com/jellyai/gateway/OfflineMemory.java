@@ -27,6 +27,14 @@ public final class OfflineMemory implements MemoryGateway {
      case "malformed-then-valid"->request.repairReason()==null?"{":MemoryPlan.VALID;
      default->MemoryPlan.VALID;
     };
+    if (MemoryPlan.VALID.equals(text)) {
+     var input=tools.jackson.databind.json.JsonMapper.builder().build().readTree(request.json()).path("text").asString("");
+     if(MemoryPlan.QUOTED_SWITCH.equals(input)){
+      text=MemoryPlan.NO_CHANGE;
+     }else if(MemoryPlan.TUTORIAL.equals(input)){
+      text=request.support()==null ? MemoryPlan.NO_CHANGE : MemoryPlan.grounded(MemoryPlan.TUTORIAL_CLAIM,true);
+     }else text=MemoryPlan.grounded(MemoryPlan.expectedClaim(input),request.support()!=null);
+    }
     yield new ModelGateway.Result(ModelGateway.Kind.COMPLETE,text,null,new ModelGateway.Usage(ModelGateway.UsageKind.KNOWN,request.inputBytes(),text.getBytes(StandardCharsets.UTF_8).length));
    }
   };

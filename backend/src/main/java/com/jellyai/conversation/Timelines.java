@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 public class Timelines {
     private final JdbcClient jdbc;
 
+    private com.jellyai.account.OwnerFence gate=new com.jellyai.account.OwnerFence();
+    @org.springframework.beans.factory.annotation.Autowired
+    public Timelines(JdbcClient jdbc,com.jellyai.account.OwnerFence fence) { this(jdbc); gate=fence; }
     public Timelines(JdbcClient jdbc) {
         this.jdbc = jdbc;
     }
@@ -27,6 +30,9 @@ public class Timelines {
     public record Page(java.util.List<Item> items, String nextCursor) {}
 
     public Page history(UUID owner, int limit, String before) {
+        return gate.withOwner(owner,()->readHistory(owner,limit,before));
+    }
+    private Page readHistory(UUID owner,int limit,String before) {
         var timeline = jdbc.sql("SELECT id FROM timeline WHERE owner=?").param(owner)
                 .query(UUID.class).optional().orElseThrow(() -> new ConversationFault(503,"OWNER_STATE_INVALID"));
         long upper = before == null ? Long.MAX_VALUE : decode(owner, timeline, before);
@@ -35,14 +41,14 @@ public class Timelines {
                 FROM message m
                 JOIN message root ON root.owner=m.owner AND root.timeline=m.timeline
                     AND root.turn_id=m.turn_id AND root.role='USER'
-                JOIN evidence e ON e.owner=root.owner AND e.message_id=root.id AND e.state<>'PURGED'
+                JOIN evidence e ON e.owner=root.owner AND e.message_id=root.id AND e.state<>'PURGED' AND e.metadata_visible
                 JOIN LATERAL (
                     SELECT id,status FROM attempt
                     WHERE owner=m.owner AND timeline=m.timeline AND turn_id=m.turn_id
                       AND (m.role='USER' OR (id=m.attempt_id AND status='COMPLETED'))
                     ORDER BY ordinal DESC LIMIT 1
                 ) a ON true
-                WHERE m.owner=? AND m.timeline=? AND m.seq<?
+                WHERE m.owner=? AND m.timeline=? AND m.seq<? AND NOT EXISTS (SELECT 1 FROM attempt x WHERE x.owner=m.owner AND x.id=m.attempt_id AND x.privacy_invalid)
                 ORDER BY m.seq DESC LIMIT ?
                 """).params(owner,timeline,upper,limit+1)
                 .query((rs,n) -> new Item(rs.getObject(1,UUID.class),rs.getObject(2,UUID.class),

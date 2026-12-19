@@ -85,12 +85,19 @@ class S102PostgresTest {
             assertThrows(IllegalArgumentException.class,()->sources.appendChat(new com.jellyai.evidence.UserEvidence.Append(owner,message,observed,2,true)));
             var other=java.util.concurrent.CompletableFuture.supplyAsync(()->sources.scanCommitted(owner,0,50));
             assertTrue(other.join().isEmpty(),"Other committed-reader connection must not see in-flight source");
+            // V12 adds a body only for explicit/edit evidence. Exercise the database invariant on a real chat row.
+            assertTrue(jdbc.sql("SELECT kind='CHAT_USER_MESSAGE' AND message_id=? AND text IS NULL FROM evidence WHERE id=?")
+                .params(message,first.id()).query(Boolean.class).single());
+            var rejected=assertThrows(org.springframework.dao.DataIntegrityViolationException.class,()->
+                jdbc.sql("UPDATE evidence SET text='synthetic duplicate' WHERE id=?").param(first.id()).update());
+            assertEquals("23514",((java.sql.SQLException)rejected.getMostSpecificCause()).getSQLState());
+            assertTrue(rejected.getMostSpecificCause().getMessage().contains("evidence_variant"));
             status.setRollbackOnly();
         });
         assertEquals("0",scalar("SELECT count(*) FROM evidence"));
         assertEquals("1|false",scalar("SELECT next_source_seq||'|'||auto_enabled FROM settings"));
         assertEquals("0",scalar("SELECT count(*) FROM message"));
-        assertEquals("0",scalar("SELECT count(*) FROM information_schema.columns WHERE table_name='evidence' AND column_name IN ('text','content')"));
+        assertEquals("0",scalar("SELECT count(*) FROM information_schema.columns WHERE table_name='evidence' AND column_name='content'"));
     }
 
 

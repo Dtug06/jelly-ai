@@ -7,6 +7,7 @@ public final class RecallGrants {
  private final JdbcClient jdbc;private final TransactionTemplate tx;private final OwnerPolicies policies;private final OwnerFence fence;private final Clock clock;
  public RecallGrants(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,OwnerFence fence,Clock clock){this.jdbc=jdbc;tx=new TransactionTemplate(manager);this.policies=policies;this.fence=fence;this.clock=clock;}
  public boolean certify(UUID owner,UUID source,String fixture,Set<Purpose> purposes){
+  if(fixture==null||RecallCatalog.sensitive(fixture))return false;
   var declared=RecallCatalog.fixture(fixture).orElse(null);
   if(owner==null||source==null||declared==null||purposes==null||purposes.isEmpty()||purposes.stream().anyMatch(Objects::isNull)||(purposes.contains(Purpose.DERIVED_RECALL)&&declared.derived()==null))return false;
   return Boolean.TRUE.equals(fence.withOwner(owner,()->tx.execute(status->{

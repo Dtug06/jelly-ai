@@ -86,3 +86,7 @@ Latest turn is determined by greatest committed USER-message sequence, not wall-
 ## Approved synthetic S1-03 scope
 
 The synthetic S1-03 worker has a distinct AUTO_SYNTHESIS authorization. It consumes only a registered same-owner committed USER Evidence fixture with both ingest and live auto permission and fresh UTC cutoff. No recall grant follows. Owner block metadata access is checked separately. Retained old roots and disabled auto or recall alone do not hide block IDs. Missing, foreign, suppressed, purged or unauthorized roots fail closed. More detail in the [approved packet, A/B/G](../../tasks/S1-03_DECISION_PACKET.md).
+
+## S2 synthetic scope
+
+[Purpose authority and exact USER lineage](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
