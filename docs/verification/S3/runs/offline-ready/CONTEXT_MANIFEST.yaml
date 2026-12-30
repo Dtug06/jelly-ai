@@ -1,0 +1,46 @@
+task: {id: S3, title: External Awareness offline, implementation: READY, owner_review: NOT_REQUESTED, release: NOT_RELEASED, spec_path: docs/specs/jelly_ai_design_v02/12_S3_OFFLINE.md}
+repository: {root_identity: Dtug06/jelly-ai, branch: detached, head: &rev '55c11cb1e0e5043f8a17454258f642632a4d49ab'}
+working_tree: {captured_utc: '2026-12-19T14:26:04.5432921Z', staged_ref: none, unstaged_ref: 'first ten delta entries', untracked_ref: 'remaining delta entries plus this manifest and adjacent FINAL_VERIFICATION.md', snapshot_ref: 'HEAD plus SHA256 entries below excluding self and verification receipt'}
+specification: {revision: v0.2-S3-offline, canonical_index: docs/specs/jelly_ai_design_v02/00_README.md}
+authoritative_sources:
+  - {path: docs/IMPLEMENTATION_STATUS.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'de57d1451a1237250537c01a3b22768dbd3653e4a3c4d848b89f71d1165e7b5f', locator: 'S3 or historical record'}
+  - {path: docs/adr/0002-model-gateway.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'fd7cf60ee6f7ad559f42b783b497223eaf279aa08cbf21ee5afe00fc4e5f81c0', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/00_README.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '5d746052457b57ac94d5cf9a65b62424451e6e7988cc2d587cc2c9ad2ca6b1d4', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/03_DOMAIN_MODEL.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '6a86cdd170a6b687c521294f1f57fce7f62b393c86ef27770c82cacba87a6a05', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/04_SYSTEM_ARCHITECTURE.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '75de1b917eaefdb83a81b34f5c7f8d74efd5b5b96bf952209f91b5a1e5ef34b4', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/06_CONTEXT_ENGINEERING.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '78042c11f0621f73b53f66fd301518cbc4b5f186d48d73b8877072e17a983941', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/07_DATA_ARCHITECTURE.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '9bbbe740bacf4ecb088c947ce856cdea15307a46348b62fbe9b110ab6546e8bf', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/08_API_TOOL_CONTRACTS.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'f1ffc1263a66abaf3a608f591c1e2ef17bb8ec962513b6f59826f32254b365d6', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/09_SECURITY_RELIABILITY.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '59e4e4696a8da3ba7811e6a595167e0d6f136592cd9713893b263e3b20a91b60', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/10_IMPLEMENTATION_PREPARATION.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '11446dbfa4b3f38a7ea222ccbe12102ecd78e6fea63a8ac5d9d2b522446d9144', locator: 'S3 or historical record'}
+  - {path: docs/specs/jelly_ai_design_v02/12_S3_OFFLINE.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '85bb8ecfb592f4427d6a0f55f0c195755cbb852540ae257e36432802b3b59427', locator: 'S3 or historical record'}
+  - {path: docs/tasks/S3_BD_DECISION_DELTA.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'ada6e22e0ce72db796fd564d5d419d10ea1599b8ac1ebc3f8527b3f95ffddbe4', locator: 'S3 or historical record'}
+  - {path: docs/tasks/S3_DECISION_REGISTER.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'bc9397f3dd490f2cb5db95a6f64f6872316009a2eeea2334a8fb134387783e00', locator: 'S3 or historical record'}
+  - {path: docs/tasks/S3_EXTERNAL_AWARENESS.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '17d0fa9eb3b30dc7bb78635083a2216846a0e19a69316b35739dce06a71ccab9', locator: 'S3 or historical record'}
+  - {path: docs/verification/S3/CHANGE_IMPACT.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '5c7ad99c9f0d8237b126d14e0317cf4a747f21490086fc0e64427be0114d7f9b', locator: 'S3 or historical record'}
+  - {path: docs/verification/S3/CONTEXT_MANIFEST.yaml, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'a7d001cc25a46d158b7a3774e2a486da15ef69df748b26fb70e3ce2a752c3bb8', locator: 'S3 or historical record'}
+  - {path: docs/verification/S3/FINAL_VERIFICATION.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'bc3119044e8fb473c64c46e39e9e6391fd0e785bf5bebee453042cc755293a19', locator: 'S3 or historical record'}
+  - {path: docs/verification/S3/HANDOFF.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: 'e3d9a37320b8834e5a2147a3ffe0dac34fcbef529a36201bc606fe805bd5bf4b', locator: 'S3 or historical record'}
+  - {path: docs/verification/S3/runs/offline-ready/CHANGE_IMPACT.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '9d0807585f6c83c64461227bcb000643bc94de4f5aba6c74faf75765378c8470', locator: 'S3 or historical record'}
+  - {path: docs/verification/S3/runs/offline-ready/HANDOFF.md, subject: 'Scoped delta by responsibility per section 12 and register', scope: offline, revision_or_sha256: '937f8638f8afa4cc86749655d83fc299e5e91390e84051d44d22b95e99eddce8', locator: 'S3 or historical record'}
+  - {path: AGENTS.md, subject: workflow, scope: all, revision_or_sha256: *rev, locator: whole}
+  - {path: docs/engineering/, subject: Ready and Done, scope: standards and verification, revision_or_sha256: *rev, locator: workflow and guides}
+  - {path: docs/specs/jelly_ai_design_v02/, subject: inherited product and privacy, scope: unchanged sections, revision_or_sha256: *rev, locator: '01/02/05/11'}
+  - {path: docs/verification/S2-06/FINAL_VERIFICATION.md, subject: prior evidence, scope: synthetic, revision_or_sha256: *rev, locator: whole}
+  - {path: backend/src/main/, subject: current boundaries, scope: runtime, revision_or_sha256: *rev, locator: 'ModelGateway and migrations V1–17'}
+approved_decisions:
+  - {id: S1, status: approved, evidence_ref: docs/tasks/S1_DECISION_REGISTER.md, effective_scope: default synthetic, effective_revision: *rev}
+  - {id: S2, status: approved, evidence_ref: docs/tasks/S2_DECISION_REGISTER.md, effective_scope: synthetic memory, effective_revision: *rev}
+  - {id: S3-A-D, status: approved, evidence_ref: docs/tasks/S3_DECISION_REGISTER.md, effective_scope: offline only, effective_revision: 'packet plus controlling B/D SHA256 pair above'}
+references: {PR: [PR-04, PR-08, PR-09, PR-10], BR: [BR-03, BR-04, BR-05, BR-06, BR-14, BR-15, BR-16, BR-17, BR-19, BR-20, BR-21, BR-22, BR-25], CT: [CT-01, CT-02, CT-03, CT-04, CT-05, CT-06, CT-07, CT-08, CT-09], AT: [AT-06, AT-07, AT-08, AT-09, AT-17, AT-18, AT-19, AT-20, AT-21, AT-22]}
+dependencies: [{dependency: S2, required_state: accepted, evidence_ref: docs/verification/S2-06/runs/owner-closure/OWNER_ACCEPTANCE.md, blocking_effect: synthetic only}]
+affected_modules:
+  - {module: Conversation, owner: Conversation and Account, data_transaction_responsibility: admission and settlement}
+  - {module: Context, owner: Context and Memory, data_transaction_responsibility: fresh lineage checks}
+  - {module: Tools, owner: Tools and Gateway, data_transaction_responsibility: typed results and restricted source registry}
+  - {module: Web, owner: ConversationApi and Web, data_transaction_responsibility: current projection only}
+existing_tests: [{path_selector: PolicyConsentTest, layer: PostgreSQL, command_ref: 'CHANGE_IMPACT.md gate 6'}]
+security_constraints: [{source_ref: '09 and 12 D', restrictions: 'synthetic doubles only, owner fencing and no secrets'}]
+out_of_scope: [live providers, budget spend, calendar, personal data, SSE, release]
+open_questions: [{question: 'N/A approved offline scope', affected_behavior: none, blocking: false, resolution_owner: owner}]
+freshness: {status: FRESH, checked_utc: '2026-12-19T14:26:04.5432921Z', source_fingerprint_or_delta: 'HEAD plus listed hashes', invalidation_reason: 'N/A now, revalidate before RED and final gates'}

@@ -38,7 +38,8 @@ public class ConversationStore {
    MessageView message=null;
    if(observed.status().equals("COMPLETED"))message=jdbc.sql("SELECT id,content,created_at FROM message WHERE owner=? AND attempt_id=? AND role='ASSISTANT'").params(owner,attempt)
     .query((rs,row)->new MessageView(rs.getObject(1,UUID.class),rs.getString(2),rs.getTimestamp(3).toInstant())).optional().orElseThrow(()->new IllegalStateException("Completed attempt requires committed message"));
-   return new Snapshot(attempt,observed.turnId(),observed.status(),message,observed.status().equals("FAILED")?attemptError(observed.errorCode()):null,java.util.List.of());
+   return new Snapshot(attempt,observed.turnId(),observed.status(),message,observed.status().equals("FAILED")?attemptError(observed.errorCode()):null,
+     message==null?java.util.List.of():PublishedSources.read(jdbc,owner,attempt));
   });
  }
  private static AttemptError attemptError(String code){
@@ -58,6 +59,8 @@ public class ConversationStore {
  private final UserEvidence evidence;
  private final SyntheticContext context;
  private final Clock clock;
+ @org.springframework.beans.factory.annotation.Value("${jelly.s3.offline:false}")
+ private boolean offline;
  @org.springframework.beans.factory.annotation.Autowired
  public ConversationStore(JdbcClient jdbc,PlatformTransactionManager manager,OwnerPolicies policies,UserEvidence evidence,SyntheticContext context,Clock clock,com.jellyai.account.OwnerFence fence){
   this(jdbc,manager,policies,evidence,context,clock);gate=fence;
@@ -95,7 +98,7 @@ public class ConversationStore {
    UUID attempt=UUID.randomUUID();var now=clock.instant();
    jdbc.sql("INSERT INTO attempt(id,owner,timeline,turn_id,ordinal,retry_id,status,epoch,identity_version,identity_hash,created_at,deadline_at) VALUES (?,?,?,?,?,?,'QUEUED',?,?,?,?,?)")
     .params(attempt,owner,timeline,turn,Math.addExact(latest.ordinal(),1),retryId,policy.epoch(),SyntheticContext.VERSION,SyntheticContext.HASH,Timestamp.from(now),Timestamp.from(now.plusSeconds(120))).update();
-   return new Accepted(receipt(turn,input.id(),attempt,"QUEUED"),true);
+   return admit(owner,turn,input.id(),attempt);
   });
  }
  public Accepted accept(UUID owner,UUID clientId,String text){
@@ -133,8 +136,27 @@ public class ConversationStore {
    evidence.appendChat(new UserEvidence.Append(owner,message,now,policy.epoch(),policy.autoEnabled()));
    jdbc.sql("INSERT INTO attempt(id,owner,timeline,turn_id,ordinal,status,epoch,identity_version,identity_hash,created_at,deadline_at) VALUES (?,?,?,?,1,'QUEUED',?,?,?,?,?)")
     .params(attempt,owner,timeline,turn,policy.epoch(),envelope.identityVersion(),envelope.identityHash(),Timestamp.from(now),Timestamp.from(now.plusSeconds(120))).update();
-   return new Accepted(receipt(turn,message,attempt,"QUEUED"),true);
+   return admit(owner,turn,message,attempt);
   });
+ }
+ private Accepted admit(UUID owner,UUID turn,UUID message,UUID attempt){
+  if(offline){
+   var day=jdbc.sql("SELECT (clock_timestamp() AT TIME ZONE 'UTC')::date").query(java.time.LocalDate.class).single();
+   int held=jdbc.sql("""
+    INSERT INTO usage_day(owner,day_utc,reserved_units) VALUES (?,?,56000)
+    ON CONFLICT(owner,day_utc) DO UPDATE
+    SET reserved_units=usage_day.reserved_units+56000,version=usage_day.version+1
+    WHERE usage_day.used_units+usage_day.reserved_units+56000<=140000
+    """).params(owner,day).update();
+   if(held==0){
+    jdbc.sql("UPDATE attempt SET status='FAILED',error_code='BUDGET_EXCEEDED',finished_at=clock_timestamp() WHERE owner=? AND id=?")
+     .params(owner,attempt).update();
+    return new Accepted(receipt(turn,message,attempt,"FAILED"),true);
+   }
+   jdbc.sql("INSERT INTO offline_chat_hold(owner,attempt_id,reservation_id,day_utc) VALUES (?,?,?,?)")
+    .params(owner,attempt,UUID.randomUUID(),day).update();
+  }
+  return new Accepted(receipt(turn,message,attempt,"QUEUED"),true);
  }
  private static Receipt receipt(UUID turn,UUID message,UUID attempt,String status){return new Receipt(turn,message,attempt,status,"/api/v1/chat/attempts/"+attempt);}
 }

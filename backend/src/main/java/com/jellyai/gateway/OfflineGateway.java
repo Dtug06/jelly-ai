@@ -14,6 +14,7 @@ public class OfflineGateway implements ModelGateway {
  private final Clock clock;
  private final String scenario;
  private final long delayMillis;
+ @Value("${jelly.s3.offline:false}") private boolean offline;
  public OfflineGateway(Clock clock,@Value("${jelly.mock.scenario:success}") String scenario,
                        @Value("${jelly.mock.delay-ms:1000}") long delayMillis){
   if(!Set.of("success","recall-proof","finished-empty","error","partial-eof","timeout","cancel","unexpected-tool").contains(scenario)||delayMillis<0)throw new IllegalArgumentException("Invalid offline gateway configuration");
@@ -32,7 +33,7 @@ public class OfflineGateway implements ModelGateway {
   }
   return switch(scenario){
    case "recall-proof" -> recallProof(request);
-   case "success" -> complete("Phản hồi mock.",request.units());
+   case "success" -> offline?script(request):complete("Phản hồi mock.",request.units());
    case "finished-empty" -> complete("",request.units());
    case "error" -> failure("PROVIDER_UNAVAILABLE",Usage.unknown());
    case "partial-eof" -> failure("INCOMPLETE_OUTPUT",new Usage(UsageKind.KNOWN,request.units(),4));
@@ -41,6 +42,23 @@ public class OfflineGateway implements ModelGateway {
    case "unexpected-tool" -> failure("UNEXPECTED_TOOL_PROPOSAL",Usage.unknown());
    default -> throw new IllegalStateException("Invalid offline gateway configuration");
   };
+ }
+ private static Result script(Envelope request){
+  var json=new tools.jackson.databind.json.JsonMapper();
+  var root=json.readTree(request.serialized());
+  if(!"Synthetic bulletin".equals(root.path("input").path("text").asString("")))
+   return failure("UNEXPECTED_TOOL_PROPOSAL",Usage.unknown());
+  if(!root.has("toolResults")){
+   var calls=java.util.List.of(new ToolCall("r","web_fetch",java.util.Map.of("url","https://news.example.test/")));
+   return new Result(Kind.TOOL_BATCH,null,null,new Usage(UsageKind.KNOWN,request.units(),
+     json.writeValueAsBytes(calls).length),calls);
+  }
+  var item=root.path("toolResults").path(0);
+  if("SUCCESS".equals(item.path("status").asString(""))&&"web_fetch".equals(item.path("tool").asString(""))
+     &&"S1".equals(item.path("data").path("sourceId").asString(""))
+     &&"The exhibit opens at 09:00.".equals(item.path("data").path("text").asString("")))
+   return complete("The exhibit opens at 09:00. [S1]",request.units());
+  return failure("INCOMPLETE_OUTPUT",Usage.unknown());
  }
  private static Result recallProof(Envelope request){
   try{

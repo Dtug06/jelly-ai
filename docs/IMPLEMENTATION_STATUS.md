@@ -42,3 +42,22 @@ The owner-selected ModelAPI.vn `gpt-6.2-sol` was probed with synthetic requests.
 ## S2 Memory Integrity
 
 [S2 Memory Integrity](tasks/S2_MEMORY_INTEGRITY.md) implementation COMPLETE for synthetic data and deterministic mocks. Independent R1 through R3 and final review passed. [Owner review ACCEPTED](verification/S2-06/runs/owner-closure/OWNER_ACCEPTANCE.md). [Verification and limitations](verification/S2-06/FINAL_VERIFICATION.md). NOT_RELEASED.
+
+## S3 External Awareness • DRAFT
+Readiness only on PR6 main. [Architect packet](tasks/S3_EXTERNAL_AWARENESS.md) A–D await owner decision. [Checkpoint](verification/S3/CHANGE_IMPACT.md) and [handoff](verification/S3/HANDOFF.md). No Goal, implementation, live evidence or release.
+
+## S3 offline decision • 2026-12-19
+
+READY for offline implementation only. [Owner decisions](tasks/S3_DECISION_REGISTER.md) supersede the draft above. [Contract](specs/jelly_ai_design_v02/12_S3_OFFLINE.md), [checkpoint](verification/S3/runs/offline-ready/CHANGE_IMPACT.md), [handoff](verification/S3/runs/offline-ready/HANDOFF.md). No implementation or acceptance yet. Live NOT_AUTHORIZED, full S3 incomplete, NOT_RELEASED.
+
+## S3 offline implementation • 2026-12-20
+
+IN_PROGRESS. Gate 1 candidate passed nine local synthetic PostgreSQL tests on V23. Independent review pending. [Implementation handoff](verification/S3/runs/offline-implementation/HANDOFF.md). Gates 2–6 remain open. Live NOT_AUTHORIZED, owner acceptance pending, NOT_RELEASED.
+
+## S3 offline final candidate · 2026-12-20 UTC
+
+Supersedes the interim entry above. A–D with B/D amendment implemented for synthetic offline use. Independent gates 1–6 PASS on [FINAL-02](verification/S3/runs/offline-implementation/FINAL-02.md) including 253 guarded PostgreSQL tests, local mock HTTP and Edge. [Verification and limitations](verification/S3/runs/offline-implementation/FINAL_VERIFICATION.md) include sandbox browser timeout, successful reruns, conditional Maven skips and lint warnings. [Owner handoff](verification/S3/runs/offline-implementation/HANDOFF.md). Owner review pending. Live NOT_AUTHORIZED and unverified. Full S3 incomplete, NOT_RELEASED.
+
+## S3 offline F1 correction · 2026-12-28 UTC
+
+Architect requested changes on FINAL-02. [FINAL-03 handoff](verification/S3/runs/offline-implementation/F1-HANDOFF.md) supersedes the prior candidate for review. CT-05 pre-dispatch intent corrected. Independent technical review and full offline regression passed. Architect decision pending. Live NOT_AUTHORIZED, NOT_RELEASED.

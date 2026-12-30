@@ -1,0 +1,25 @@
+task: {id: S3, title: External Awareness, implementation: DRAFT, owner_review: NOT_REQUESTED, release: NOT_RELEASED, spec_path: docs/tasks/S3_EXTERNAL_AWARENESS.md}
+repository: {root_identity: Dtug06/jelly-ai, branch: detached, head: &rev "55c11cb1e0e5043f8a17454258f642632a4d49ab"}
+working_tree: {captured_utc: "2026-12-19T14:09:19Z", staged_ref: clean, unstaged_ref: clean, untracked_ref: clean, snapshot_ref: "HEAD plus readiness delta in HANDOFF.md"}
+specification: {revision: v0.2, canonical_index: docs/specs/jelly_ai_design_v02/00_README.md}
+authoritative_sources:
+  - {path: AGENTS.md, subject: "workflow", scope: readiness, revision_or_sha256: *rev, locator: "workflow"}
+  - {path: docs/engineering/, subject: "context and gates", scope: readiness, revision_or_sha256: *rev, locator: "context and gates"}
+  - {path: docs/IMPLEMENTATION_STATUS.md, subject: "inherited state", scope: readiness, revision_or_sha256: *rev, locator: "inherited state"}
+  - {path: docs/specs/jelly_ai_design_v02/, subject: "00–11 by responsibility per CHANGE_IMPACT.md", scope: readiness, revision_or_sha256: *rev, locator: "00–11 by responsibility per CHANGE_IMPACT.md"}
+  - {path: docs/adr/0002-model-gateway.md, subject: "gateway scope", scope: readiness, revision_or_sha256: *rev, locator: "gateway scope"}
+  - {path: docs/tasks/S1_DECISION_REGISTER.md, subject: "D08–20", scope: readiness, revision_or_sha256: *rev, locator: "D08–20"}
+  - {path: docs/tasks/S2_DECISION_REGISTER.md, subject: "S2 synthetic", scope: readiness, revision_or_sha256: *rev, locator: "S2 synthetic"}
+  - {path: docs/verification/S2-06/FINAL_VERIFICATION.md, subject: "dependency evidence", scope: readiness, revision_or_sha256: *rev, locator: "dependency evidence"}
+  - {path: backend/src/main/resources/db/migration/V4__authorized_recall.sql, subject: "attempt_context_binding", scope: readiness, revision_or_sha256: *rev, locator: "attempt_context_binding"}
+approved_decisions:
+  - {id: S1, status: scoped, evidence_ref: docs/tasks/S1_DECISION_REGISTER.md, effective_scope: synthetic only, effective_revision: *rev}
+  - {id: S2, status: scoped, evidence_ref: docs/tasks/S2_DECISION_REGISTER.md, effective_scope: synthetic only, effective_revision: *rev}
+references: {PR: [PR-04, PR-08, PR-09, PR-10], BR: [BR-06, BR-14, BR-15, BR-16, BR-17, BR-20, BR-21, BR-22, BR-25], CT: [CT-01, CT-02, CT-03, CT-04, CT-05, CT-06, CT-07, CT-08, CT-09], AT: [AT-17, AT-18, AT-19, AT-20, AT-21]}
+dependencies: [{dependency: S2, required_state: accepted, evidence_ref: docs/verification/S2-06/runs/owner-closure/OWNER_ACCEPTANCE.md, blocking_effect: synthetic only}]
+affected_modules: [{module: Conversation, owner: Conversation, data_transaction_responsibility: "CHANGE_IMPACT.md steps 1–5"}]
+existing_tests: [{path_selector: PolicyConsentTest, layer: PostgreSQL, command_ref: backend/src/test/run-s1-04-postgres.ps1 -Tests PolicyConsentTest}]
+security_constraints: [{source_ref: Security09, restrictions: synthetic offline only}]
+out_of_scope: [live calls, implementation, calendar, release]
+open_questions: [{question: A–D, affected_behavior: S3, blocking: true, resolution_owner: owner}]
+freshness: {status: FRESH, checked_utc: "2026-12-19T14:09:19Z", source_fingerprint_or_delta: *rev, invalidation_reason: "N/A at baseline, refresh before implementation"}
