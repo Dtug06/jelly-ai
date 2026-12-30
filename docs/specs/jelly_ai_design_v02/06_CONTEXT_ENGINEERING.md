@@ -60,3 +60,7 @@ S1-04 Context uses the approved finite topic/correction catalog, applies relevan
 ## S2 synthetic scope
 
 [Frozen input, cutoff and eligibility](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
+
+## S3 offline decision • 2026-12-19
+
+[§12](12_S3_OFFLINE.md) applies only to the approved synthetic profile. A and B govern round provenance, fresh context and byte caps.

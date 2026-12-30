@@ -126,3 +126,7 @@ Scoped S1-04: CT-03 supplies internal purpose-authorized recent USER and derived
 ## S2 synthetic scope
 
 [Read-only entry and gated mutations](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
+
+## S3 offline decision • 2026-12-19
+
+[§12](12_S3_OFFLINE.md) applies only to the approved synthetic profile. A–D govern CT-01/02/05/06/07/09. Preserve §6 precedence and use amendment D for mandatory sources.

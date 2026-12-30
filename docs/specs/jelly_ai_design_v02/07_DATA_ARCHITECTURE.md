@@ -113,3 +113,7 @@ S1-04 adds V4 only: purpose-bound durable fixture grant and preverified exact-co
 ## S2 synthetic scope
 
 [Revision CAS, receipts and recovery](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
+
+## S3 offline decision • 2026-12-19
+
+[§12](12_S3_OFFLINE.md) applies only to the approved synthetic profile. A, B and D govern child admissions, atomic quota settlement and source lifecycle.

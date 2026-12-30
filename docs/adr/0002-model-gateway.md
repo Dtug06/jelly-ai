@@ -27,3 +27,7 @@ Earlier provider observations above are historical/inherited capability evidence
 ## Approved synthetic S1-03 Memory operation
 
 The scoped Memory operation has a deterministic typed offline adapter and its own guarded accounting. It returns a plan or typed outcome and performs no domain writes. See [approved specification](../tasks/S1-03_DECISION_PACKET.md).
+
+## S3 offline decision • 2026-12-19
+
+[§12 A–C](../specs/jelly_ai_design_v02/12_S3_OFFLINE.md) extends CT-06 only for opted-in synthetic Conversation with scripted complete tool batches. Default one-call and Memory paths remain unchanged. Real adapters remain proposed.

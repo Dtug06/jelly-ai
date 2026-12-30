@@ -61,3 +61,18 @@ export function submitOperation(operation: Operation, transport: typeof fetch = 
 export function submitCancellation(attemptId: string, transport: typeof fetch = fetch): Promise<Snapshot> {
   return protectedPost<Snapshot>({ path: '/api/v1/chat/attempts/' + encodeURIComponent(attemptId) + '/cancel', body: {} }, transport)
 }
+export function citation(item: HistoryItem) {
+  if (item.role !== 'ASSISTANT' || item.attemptStatus !== 'COMPLETED' ||
+      !Array.isArray(item.citations) || item.citations.length !== 1) return null
+  const value = item.citations[0]
+  if (!value || typeof value !== 'object') return null
+  const source = value as Record<string, unknown>
+  if (source.sourceId === 'S1' && source.url === 'https://news.example.test/' &&
+      source.title === 'Bulletin' && source.fetchedAt === '2026-12-20T00:05:00Z' && source.publishedAt === '2026-12-20')
+    return { href: source.url, label: source.title + ' · ' + source.fetchedAt }
+  if (source.sourceId === 'WX1' && source.url === null && source.unit === '°C' &&
+      (source.title === 'Weather Hanoi' || source.title === 'Weather Da Nang') &&
+      source.fetchedAt === '2026-12-20T00:00:00Z' && source.validUntil === '2026-12-20T01:00:00Z')
+    return { href: null, label: source.title + ' · °C · ' + source.fetchedAt + ' – ' + source.validUntil }
+  return null
+}

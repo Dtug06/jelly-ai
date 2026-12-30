@@ -26,7 +26,7 @@ public class Timelines {
 
     public record Item(UUID id, UUID turnId, long seq, String role, String text,
                        java.time.Instant createdAt, UUID attemptId, String attemptStatus,
-                       java.util.List<String> citations) {}
+                       java.util.List<Object> citations) {}
     public record Page(java.util.List<Item> items, String nextCursor) {}
 
     public Page history(UUID owner, int limit, String before) {
@@ -53,7 +53,8 @@ public class Timelines {
                 """).params(owner,timeline,upper,limit+1)
                 .query((rs,n) -> new Item(rs.getObject(1,UUID.class),rs.getObject(2,UUID.class),
                         rs.getLong(3),rs.getString(4),rs.getString(5),rs.getTimestamp(6).toInstant(),
-                        rs.getObject(7,UUID.class),rs.getString(8),java.util.List.of())).list();
+                        rs.getObject(7,UUID.class),rs.getString(8),"ASSISTANT".equals(rs.getString(4))
+                            ?PublishedSources.read(jdbc,owner,rs.getObject(7,UUID.class)):java.util.List.of())).list();
         var items = new java.util.ArrayList<>(rows.subList(0,Math.min(limit,rows.size())));
         java.util.Collections.reverse(items);
         return new Page(items,rows.size()>limit ? encode(owner,timeline,items.get(0).seq()) : null);

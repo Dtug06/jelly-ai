@@ -105,3 +105,7 @@ S1-04 synthetic paired restart acceptance requires real UI/HTTP, same disposable
 ## S2 synthetic scope
 
 [Six slices and mandatory witnesses](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
+
+## S3 offline decision • 2026-12-19
+
+[Offline S3](12_S3_OFFLINE.md) is separately executable under the [ordered checkpoint](../../verification/S3/runs/offline-ready/CHANGE_IMPACT.md). AT-17–21 offline evidence cannot close real weather/search, model or reader requirements. Live work NOT_AUTHORIZED. Full S3 and release remain open.

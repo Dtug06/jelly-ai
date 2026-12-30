@@ -67,3 +67,7 @@ S1-04 rechecks the complete frozen set, purpose-specific durable grant, revision
 ## S2 synthetic scope
 
 [Durable intent before restriction and restore](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
+
+## S3 offline decision • 2026-12-19
+
+[§12](12_S3_OFFLINE.md) applies only to the approved synthetic profile. C and D require offline projection, fail-closed transport policy and untrusted content handling.

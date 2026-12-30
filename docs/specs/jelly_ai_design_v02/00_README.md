@@ -81,3 +81,7 @@ This review does not claim semantic consistency is mathematically proven. The sc
 ## S2 synthetic scope
 
 [Stage scope and trace](11_S2_MEMORY_INTEGRITY.md) applies within owner approval of 2026-12-18. Its specific clauses override earlier proposals only in this scope. See the slice table for contract IDs and activation gates.
+
+## S3 offline decision • 2026-12-19
+
+[§12](12_S3_OFFLINE.md) and the [decision register](../../tasks/S3_DECISION_REGISTER.md) govern the approved server-selected synthetic Conversation extension. Read historical packets through the register.
