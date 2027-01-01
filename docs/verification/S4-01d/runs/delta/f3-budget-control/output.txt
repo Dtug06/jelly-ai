@@ -1,0 +1,18 @@
+TAP version 13
+# Dark chat 120 callback gaps ms {"width":1440,"height":844,"dpr":1,"threads":20,"median":17.399999999906868,"p95":23.799999999813735,"max":26.899999999906868,"stalls":0}
+# Paused scene control 120 callback gaps ms {"width":1440,"height":844,"dpr":1,"threads":20,"median":16.699999999720603,"p95":17.699999999720603,"max":18.700000000186265,"stalls":0}
+# Subtest: atlas_scene_resume
+ok 1 - atlas_scene_resume
+  ---
+  duration_ms: 14861.1215
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15142.8057

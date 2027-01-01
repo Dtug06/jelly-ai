@@ -1,0 +1,175 @@
+Isolated fixture PrivacyRestoreTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"8a41e41b6dbc6a801fe77c115f72a598ac29f4c0ba63d188a9f536bd17804aa3","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"61094"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"2f97fd51-01ad-4321-b8b6-6d8aefba82e5","state":{"database":"jelly_fixture_03604b7ed3694361a01d37c5b776190f","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+16:34:23.660 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:61094/jelly_fixture_03604b7ed3694361a01d37c5b776190f (PostgreSQL 17.7)
+16:34:23.760 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+16:34:23.765 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.041s)
+16:34:23.779 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+16:34:23.833 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+16:34:23.844 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+16:34:23.882 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+16:34:23.926 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+16:34:23.962 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.064s)
+16:34:24.008 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:61094/jelly_fixture_03604b7ed3694361a01d37c5b776190f (PostgreSQL 17.7)
+16:34:24.038 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.017s)
+16:34:24.055 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 3
+16:34:24.062 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+16:34:24.089 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - durable policy"
+16:34:24.110 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - direct support"
+16:34:24.135 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - structural plans"
+16:34:24.153 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - attempt support"
+16:34:24.169 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "9 - origin idempotency"
+16:34:24.184 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "10 - synthesis support"
+16:34:24.197 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "11 - dated observations"
+16:34:24.211 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "12 - manual evidence"
+16:34:24.226 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "13 - explicit work"
+16:34:24.243 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "14 - separate explicit jobs"
+16:34:24.258 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "15 - privacy receipts"
+16:34:24.270 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "16 - privacy outputs"
+16:34:24.282 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "17 - block recall"
+16:34:24.298 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "18 - offline chat hold"
+16:34:24.311 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "19 - close queued chat hold"
+16:34:24.322 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "20 - close before first intent"
+16:34:24.332 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "21 - offline call intent"
+16:34:24.343 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "22 - offline handoff"
+16:34:24.353 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "23 - observed output"
+16:34:24.366 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "24 - retain oversized observation"
+16:34:24.377 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "25 - offline tool results"
+16:34:24.390 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "26 - offline round"
+16:34:24.404 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "27 - offline source registration"
+16:34:24.415 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "28 - published source"
+16:34:24.428 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "29 - offline tool intent"
+16:34:24.439 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 26 migrations to schema "public", now at version v29 (execution time 00:00.162s)
+S104_MOCK count=1 kinds=DERIVED_RECALL handles=R1 digest=d4133ecbee88c751882de044a1ed59d04735acf4570b0099cc4d28125252c950
+S104_MOCK count=1 kinds=DERIVED_RECALL handles=R1 digest=d4133ecbee88c751882de044a1ed59d04735acf4570b0099cc4d28125252c950
+Isolated fixture S4RestoreTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"4950f5807380856736dd9ce04c0c61aba3c2774b6b6f51c38015ea5a042c7d20","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"57252"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"06b468fe-2e10-4f30-a4d7-be66aa2694f8","state":{"database":"jelly_fixture_2e43f01e5a2a4a87aea5004464831b4e","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+16:35:08.481 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:57252/jelly_fixture_2e43f01e5a2a4a87aea5004464831b4e (PostgreSQL 17.7)
+16:35:08.570 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+16:35:08.575 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.034s)
+16:35:08.588 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+16:35:08.639 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+16:35:08.650 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+16:35:08.682 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+16:35:08.723 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+16:35:08.757 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.061s)
+16:35:08.805 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:57252/jelly_fixture_2e43f01e5a2a4a87aea5004464831b4e (PostgreSQL 17.7)
+16:35:08.838 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.019s)
+16:35:08.854 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 3
+16:35:08.860 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+16:35:08.889 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - durable policy"
+16:35:08.909 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - direct support"
+16:35:08.934 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - structural plans"
+16:35:08.951 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - attempt support"
+16:35:08.971 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "9 - origin idempotency"
+16:35:08.989 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "10 - synthesis support"
+16:35:09.002 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "11 - dated observations"
+16:35:09.016 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "12 - manual evidence"
+16:35:09.032 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "13 - explicit work"
+16:35:09.047 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "14 - separate explicit jobs"
+16:35:09.061 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "15 - privacy receipts"
+16:35:09.075 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "16 - privacy outputs"
+16:35:09.086 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "17 - block recall"
+16:35:09.103 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "18 - offline chat hold"
+16:35:09.114 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "19 - close queued chat hold"
+16:35:09.126 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "20 - close before first intent"
+16:35:09.137 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "21 - offline call intent"
+16:35:09.149 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "22 - offline handoff"
+16:35:09.160 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "23 - observed output"
+16:35:09.171 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "24 - retain oversized observation"
+16:35:09.182 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "25 - offline tool results"
+16:35:09.194 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "26 - offline round"
+16:35:09.208 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "27 - offline source registration"
+16:35:09.218 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "28 - published source"
+16:35:09.233 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "29 - offline tool intent"
+16:35:09.243 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 26 migrations to schema "public", now at version v29 (execution time 00:00.160s)
+PASS archive=127855 bytes, synthetic data RPO=416 ms, contained recovery=731 ms, full dispatch closed
+Isolated fixture S4SettingsTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"6992bd461278d11ce53cb1076defc8e0c7ab74b75c91e87a455dd6d96574f426","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"63669"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"fa5ec248-037e-44e9-8e11-f248f060256b","state":{"database":"jelly_fixture_63fabc50226342c79ff4734d35945e56","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+16:35:17.921 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:63669/jelly_fixture_63fabc50226342c79ff4734d35945e56 (PostgreSQL 17.7)
+16:35:18.019 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+16:35:18.025 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.043s)
+16:35:18.039 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+16:35:18.090 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+16:35:18.102 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+16:35:18.138 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+16:35:18.180 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+16:35:18.216 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.063s)
+16:35:18.261 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:63669/jelly_fixture_63fabc50226342c79ff4734d35945e56 (PostgreSQL 17.7)
+16:35:18.293 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.018s)
+16:35:18.309 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 3
+16:35:18.316 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+16:35:18.343 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - durable policy"
+16:35:18.365 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - direct support"
+16:35:18.389 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - structural plans"
+16:35:18.405 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - attempt support"
+16:35:18.420 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "9 - origin idempotency"
+16:35:18.435 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "10 - synthesis support"
+16:35:18.447 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "11 - dated observations"
+16:35:18.461 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "12 - manual evidence"
+16:35:18.477 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "13 - explicit work"
+16:35:18.493 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "14 - separate explicit jobs"
+16:35:18.509 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "15 - privacy receipts"
+16:35:18.521 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "16 - privacy outputs"
+16:35:18.532 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "17 - block recall"
+16:35:18.550 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "18 - offline chat hold"
+16:35:18.560 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "19 - close queued chat hold"
+16:35:18.571 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "20 - close before first intent"
+16:35:18.581 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "21 - offline call intent"
+16:35:18.591 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "22 - offline handoff"
+16:35:18.602 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "23 - observed output"
+16:35:18.613 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "24 - retain oversized observation"
+16:35:18.623 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "25 - offline tool results"
+16:35:18.635 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "26 - offline round"
+16:35:18.648 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "27 - offline source registration"
+16:35:18.659 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "28 - published source"
+16:35:18.672 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "29 - offline tool intent"
+16:35:18.682 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 26 migrations to schema "public", now at version v29 (execution time 00:00.149s)
+Isolated fixture S3LoopPrivacyTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"5d0bed6b7b9ddfa5a44424533b88071b13a3a539a02fc09c31df7c905a5028a6","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"58943"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"c0af9d71-ab18-46d7-aa87-9d95391ea863","state":{"database":"jelly_fixture_1885fb5110d4459f97af0406cd71ea2a","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+16:35:27.609 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:58943/jelly_fixture_1885fb5110d4459f97af0406cd71ea2a (PostgreSQL 17.7)
+16:35:27.695 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Schema history table "public"."flyway_schema_history" does not exist yet
+16:35:27.706 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.038s)
+16:35:27.720 [main] INFO org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory -- Creating Schema History table "public"."flyway_schema_history" ...
+16:35:27.769 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": << Empty Schema >>
+16:35:27.781 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "1 - owner timeline"
+16:35:27.814 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "2 - synthetic conversation"
+16:35:27.855 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "3 - grounded memory"
+16:35:27.888 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.058s)
+16:35:27.935 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:58943/jelly_fixture_1885fb5110d4459f97af0406cd71ea2a (PostgreSQL 17.7)
+16:35:27.968 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.020s)
+16:35:27.989 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 3
+16:35:27.995 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "4 - authorized recall"
+16:35:28.028 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "5 - durable policy"
+16:35:28.050 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "6 - direct support"
+16:35:28.079 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "7 - structural plans"
+16:35:28.098 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "8 - attempt support"
+16:35:28.112 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "9 - origin idempotency"
+16:35:28.127 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "10 - synthesis support"
+16:35:28.139 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "11 - dated observations"
+16:35:28.152 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "12 - manual evidence"
+16:35:28.168 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "13 - explicit work"
+16:35:28.184 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "14 - separate explicit jobs"
+16:35:28.198 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "15 - privacy receipts"
+16:35:28.211 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "16 - privacy outputs"
+16:35:28.223 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "17 - block recall"
+16:35:28.238 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 14 migrations to schema "public", now at version v17 (execution time 00:00.115s)
+16:35:28.260 [main] INFO org.flywaydb.core.FlywayExecutor -- Database: jdbc:postgresql://127.0.0.1:58943/jelly_fixture_1885fb5110d4459f97af0406cd71ea2a (PostgreSQL 17.7)
+16:35:28.288 [main] INFO org.flywaydb.core.internal.command.DbValidate -- Successfully validated 29 migrations (execution time 00:00.017s)
+16:35:28.304 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Current version of schema "public": 17
+16:35:28.308 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "18 - offline chat hold"
+16:35:28.322 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "19 - close queued chat hold"
+16:35:28.335 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "20 - close before first intent"
+16:35:28.346 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "21 - offline call intent"
+16:35:28.357 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "22 - offline handoff"
+16:35:28.368 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "23 - observed output"
+16:35:28.378 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "24 - retain oversized observation"
+16:35:28.388 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "25 - offline tool results"
+16:35:28.400 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "26 - offline round"
+16:35:28.413 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "27 - offline source registration"
+16:35:28.424 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "28 - published source"
+16:35:28.436 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Migrating schema "public" to version "29 - offline tool intent"
+16:35:28.445 [main] INFO org.flywaydb.core.internal.command.DbMigrate -- Successfully applied 12 migrations to schema "public", now at version v29 (execution time 00:00.049s)

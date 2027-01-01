@@ -21,6 +21,13 @@ public final class PrivacyStartup implements SmartInitializingSingleton {
     }
 
     @Override public void afterSingletonsInstantiated(){
+        // A restored database has no independent, complete post-snapshot dispatch ledger.
+        // Refuse the whole runtime before scheduler startup, including unenrolled fallback.
+        if(JdbcClient.create(source).sql("SELECT to_regclass('public.s4_restore_quarantine') IS NOT NULL")
+                .query(Boolean.class).single()){
+            fence.startup();
+            throw new IllegalStateException("RESTORE_QUARANTINED");
+        }
         var log=config.getProperty("jelly.privacy.journal");
         var witness=config.getProperty("jelly.privacy.watermark");
         if(log==null && witness==null && JdbcClient.create(source)

@@ -1,0 +1,25 @@
+TAP version 13
+dark
+{"first":563,"rect":[0,418,1221,426,0,418,1221,426],"width":1221,"height":844}
+{"first":714,"rect":[0,619,375,225,0,619,375,225],"width":375,"height":844}
+{"first":563,"rect":[0,418,1009,426,0,418,1009,426],"width":1009,"height":844}
+light
+{"first":563,"rect":[0,418,1221,426,0,418,1221,426],"width":1221,"height":844}
+{"first":699,"rect":[0,619,375,225,0,619,375,225],"width":375,"height":844}
+{"first":563,"rect":[0,418,1009,426,0,418,1009,426],"width":1009,"height":844}
+{"reads":0,"paints":61}
+# Subtest: combined Atlas workload
+ok 1 - combined Atlas workload
+  ---
+  duration_ms: 13678.3081
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13788.6257

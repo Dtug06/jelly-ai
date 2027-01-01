@@ -68,7 +68,7 @@ class OwnerApi {
             return ApiErrors.response(401, "UNAUTHENTICATED", "Invalid credentials", false);
         }
         request.getSession().setMaxInactiveInterval(inactivitySeconds);
-        request.changeSessionId();
+        synchronized (request.getSession()) { request.changeSessionId(); }
         csrfTokens.saveToken(null, request, response);
         var context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(UsernamePasswordAuthenticationToken.authenticated(outcome.owner(), null, List.of()));
@@ -80,7 +80,7 @@ class OwnerApi {
     @PostMapping("/auth/logout")
     ResponseEntity<Void> logout(HttpServletRequest request) {
         var session = request.getSession(false);
-        if (session != null) session.invalidate();
+        if (session != null) synchronized (session) { session.invalidate(); }
         SecurityContextHolder.clearContext();
         var cookie = ResponseCookie.from("JSESSIONID", "").path("/").httpOnly(true)
                 .sameSite("Lax").secure(secureCookie).maxAge(0).build();

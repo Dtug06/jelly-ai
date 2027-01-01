@@ -1,0 +1,3 @@
+./backend/src/test/run-s4-existing.ps1 -Settings exit 0
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"1cdf818adf94a65f58454afb1e198dfbcbac298ba2d64549f60fb411223b6d57","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"60723"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"ba9ef650-6fd2-4fd8-918d-9892a52bd393","state":{"database":"jelly_fixture_77f42e4765704516aae77936d4819f7a","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}

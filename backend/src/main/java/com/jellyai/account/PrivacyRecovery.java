@@ -9,6 +9,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import com.jellyai.context.RecallCatalog;
+import com.jellyai.conversation.ConversationFault;
 import tools.jackson.databind.json.JsonMapper;
 
 /** Owner-scoped privacy coordinator. Public commands must resolve their targets before preview. */
@@ -85,10 +86,71 @@ public final class PrivacyRecovery {
         return policy.recordReceipt(request,digest,"SETTINGS",changed,epoch,Map.of("settings",changed?version+1:version));
     }
 
+    synchronized AccountSettings.Result profile(UUID owner,AccountSettings.Patch patch,java.time.Clock clock){
+        if(unfinished)throw new IllegalStateException("MANIFEST_PENDING");
+        fence.verifyOutside();
+        var policy=new PolicyActions(db,tx.getTransactionManager(),fence,clock,owner);
+        var request=patch.id();
+        var digest=patch.digest();
+        var result=new java.util.concurrent.atomic.AtomicReference<PolicyActions.Receipt>();
+        Intent intent=locked(owner,()->{
+            fence.requireOpen(owner);
+            long epoch=epoch(owner);
+            var prior=policy.lookup(request,digest);
+            if(prior.isPresent()){result.set(prior.get());return null;}
+            if(entries.stream().anyMatch(i->i.owner.equals(owner)&&i.request.equals(request)) ||
+                db.sql("SELECT count(*) FROM block_allow_receipt WHERE owner=? AND request_id=?")
+                    .params(owner,request).query(Integer.class).single()!=0)
+                throw new ConversationFault(409,"IDEMPOTENCY_CONFLICT");
+            var old=AccountSettings.read(db,owner);
+            if(old.version()!=patch.expected())throw new ConversationFault(409,"VERSION_CONFLICT");
+            var next=patch.apply(old);
+            boolean autoOff=old.autoMemoryEnabled()&&!next.autoMemoryEnabled();
+            boolean recallOff=old.recallEnabled()&&!next.recallEnabled();
+            boolean revokeArea=old.defaultArea()!=null && !old.defaultArea().equals(next.defaultArea());
+            if(!autoOff&&!recallOff&&!revokeArea){
+                result.set(next.save(db,policy,owner,request,digest,epoch,!old.equals(next),"PROFILE"));
+                return null;
+            }
+            boolean swap=revokeArea && next.defaultArea()!=null;
+            if(!old.timezone().equals(next.timezone()) || !old.locale().equals(next.locale())
+                || (!old.autoMemoryEnabled()&&next.autoMemoryEnabled()) || (!old.recallEnabled()&&next.recallEnabled())
+                || (old.defaultArea()==null && next.defaultArea()!=null) || (swap && patch.values().size()!=1))
+                throw new ConversationFault(422,"MIXED_RESTRICTIVE_PATCH");
+            // Only negative authority bits cross the independent durability boundary.
+            var scope=new Preview(UUID.randomUUID(),owner,Action.SETTINGS,owner,old.version(),epoch,0,
+                List.of(),List.of(),List.of(),revokeArea?"CLEAR_AREA":"KEEP_AREA");
+            var change=new PolicyChange(swap?"PROFILE_REPLACE":"PROFILE_RESTRICT",digest,
+                autoOff,recallOff,List.of(),List.of());
+            fence.arm(owner);
+            return new Intent(entries.size()+1L,owner,request,scope,change);
+        });
+        if(intent!=null){
+            persist(intent);
+            reconcile(intent,(String)patch.values().get("defaultArea"),clock);
+            result.set(fence.withOwner(owner,()->policy.lookup(request,digest).orElseThrow()));
+        }
+        return AccountSettings.result(request,result.get());
+    }
+
     private void enforcePolicy(Intent i,String replacement,java.time.Clock clock){
         var change=i.change;
         var p=i.scope;
         var policy=new PolicyActions(db,tx.getTransactionManager(),fence,clock,i.owner);
+        if(change.operation.equals("PROFILE_REPLACE")||change.operation.equals("PROFILE_RESTRICT")){
+            var old=AccountSettings.read(db,i.owner);
+            check(old.version()==p.version && p.action==Action.SETTINGS && p.target.equals(i.owner));
+            boolean swap=change.operation.equals("PROFILE_REPLACE");
+            boolean clear=p.binding.equals("CLEAR_AREA");
+            check((clear||p.binding.equals("KEEP_AREA")) && (!swap||clear));
+            boolean partial=swap&&clock==null;
+            String area=clear?(partial?null:replacement):old.defaultArea();
+            var next=new AccountSettings(old.version(),old.timezone(),old.locale(),area,
+                old.autoMemoryEnabled()&&!change.auto,old.recallEnabled()&&!change.recall);
+            next.save(db,policy,i.owner,i.request,change.digest,p.epoch,!old.equals(next),
+                partial?"RECOVERED_RESTRICTIVE_ONLY":"PROFILE");
+            return;
+        }
         if(change.operation.equals("SETTINGS")){
             var flags=new OwnerPolicies(db).flags(i.owner).orElseThrow();
             check(p.binding.equals(flags.autoEnabled()+"/"+flags.recallEnabled()));
@@ -289,6 +351,18 @@ public final class PrivacyRecovery {
         return receipt(owner,request);
     }
 
+    // Minimal authenticated status only. A pending owner barrier must still block every projection.
+    public synchronized Receipt statusOnly(UUID owner,UUID request){
+        try { fence.requireVerified();fence.verifyOutside(); }
+        catch(IllegalStateException unavailable){throw new ConversationFault(503,"OWNER_STATE_INVALID");}
+        if(store==null || db.sql("SELECT count(*) FROM account WHERE id=? AND status='ACTIVE'")
+                .param(owner).query(Integer.class).single()!=1)throw new ConversationFault(503,"OWNER_STATE_INVALID");
+        if(entries.stream().noneMatch(i->i.owner.equals(owner)&&i.request.equals(request))
+                &&db.sql("SELECT count(*) FROM block_allow_receipt WHERE owner=? AND request_id=?")
+                .params(owner,request).query(Integer.class).single()==0)throw new ConversationFault(404,"NOT_FOUND");
+        return receipt(owner,request);
+    }
+
     public Receipt receipt(UUID owner,UUID request){
         if(db.sql("""
             SELECT count(*) FROM block_allow_receipt r JOIN account a ON a.id=r.owner AND a.status='ACTIVE'
@@ -358,12 +432,40 @@ public final class PrivacyRecovery {
             .params(p.owner,attempt).update();
     }
 
+    // Durable PENDING is replayed by recover() before serving. Keep only retry timing in memory.
+    private record Retry(long first,long due,long seconds){}
+    private final Map<Long,Retry> retries=new HashMap<>();
+    private static final org.slf4j.Logger LOG=org.slf4j.LoggerFactory.getLogger(PrivacyRecovery.class);
+
+    synchronized void retryDue(){
+        if(retries.isEmpty())return;
+        long now=System.nanoTime();
+        for(var item:Map.copyOf(retries).entrySet()){
+            if(now-item.getValue().due()<0)continue;
+            var intent=entries.get(Math.toIntExact(item.getKey()-1));
+            try { purge(intent.owner,intent.request); }
+            catch(RuntimeException failed){ /* purge schedules the next attempt without logging payloads. */ }
+        }
+    }
+
     public synchronized void purge(UUID owner,UUID request){
         Intent i=entries.stream().filter(x->x.owner.equals(owner)&&x.request.equals(request)).findFirst().orElseThrow();
         check(i.scope.action==Action.DELETE_HISTORY);
-        fence.requireOpen(owner);
-        fence.verifyOutside();
-        purgeInternal(i);
+        try {
+            fence.requireOpen(owner);
+            fence.verifyOutside();
+            purgeInternal(i);
+            retries.remove(i.sequence);
+        }catch(RuntimeException failure){
+            long now=System.nanoTime();
+            var old=retries.get(i.sequence);
+            long seconds=old==null?1:Math.min(3600,old.seconds()*2);
+            long first=old==null?now:old.first();
+            retries.put(i.sequence,new Retry(first,now+seconds*1_000_000_000L,seconds));
+            if(old==null || now-first>=java.time.Duration.ofHours(23).toNanos())
+                LOG.error("PRIVACY_PURGE_PENDING");
+            throw failure;
+        }
     }
 
     private void purgeInternal(Intent i){
@@ -454,6 +556,7 @@ public final class PrivacyRecovery {
         fence.startup();
         store=db.sql("SELECT store_id FROM privacy_store").query(UUID.class).single();
         entries.clear();
+        retries.clear();
         completed.clear();
         for(String line:journal.verify(store)){
             if(line.startsWith("ACK/")){

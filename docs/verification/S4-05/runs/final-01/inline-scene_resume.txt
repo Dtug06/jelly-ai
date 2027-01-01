@@ -1,0 +1,20 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_scene_resume exit 0
+TAP version 13
+# Dark chat 120 callback gaps ms {"width":1440,"height":844,"dpr":1,"threads":20,"median":16.700000000186265,"p95":18.299999999813735,"max":20.799999999813735,"stalls":0}
+# Paused scene control 120 callback gaps ms {"width":1440,"height":844,"dpr":1,"threads":20,"median":16.549999999813735,"p95":18,"max":18.100000000093132,"stalls":0}
+# Subtest: atlas_scene_resume
+ok 1 - atlas_scene_resume
+  ---
+  duration_ms: 15033.9618
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15423.2795
+

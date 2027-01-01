@@ -1,0 +1,8 @@
+exit=1
+Transcribed stdout
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+image sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4 version 170007 relations 0 tmpfs 256m mounts [] autoRemove true
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+084a58e2-182c-4ed7-8a29-7952cb2c1c30 127.0.0.1:56616 b7cdf68d7a09750155defb13d2ca992994a4ca41b50099c4e782475b0276d291
+S4 HTTP failed at single attempt and settled usage after replay and reload

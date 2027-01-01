@@ -1,0 +1,21 @@
+2026-12-30T13:42:46.9931315Z
+4c233eace1c00fa44c243be546c9befdf9cf8602
+ M docs/IMPLEMENTATION_STATUS.md
+?? backend/src/test/run-s4-component.ps1
+?? backend/src/test/s4-u3-browser.test.mjs
+?? docs/tasks/S4_DECISION_REGISTER.md
+?? docs/tasks/S4_R0.md
+?? docs/verification/S4-01a/runs/midnight-01/snapshot.txt
+?? docs/verification/S4-01a/runs/midnight-02/snapshot.txt
+?? docs/verification/S4-01a/runs/preflight-01/CONTEXT_MANIFEST.yaml
+?? docs/verification/S4-01a/runs/preflight-01/HANDOFF.md
+?? docs/verification/S4-R0/CONTEXT_MANIFEST.yaml
+?? docs/verification/S4-R0/OWNER.txt
+59C022D69FDCB8F7B9AFAC14C0394D2A1F2200EE82A3FCF1B5B5B7BD844D13D8 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s4-component.ps1
+FF16C24E55A6E39F9A6618C0F09FF471C3D7A79492500FA5C35BDE26F6F2EFC1 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-u3-browser.test.mjs
+958F6D5131AB41C9064449A4656FDE8D087DDF5BAC81EF3799E49144A89D0E92 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\conversation.ts
+46FBEB35855054D58EB4CBFD19C303DD3A0FF1CCF3A947C1526E46A91B6475C0 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\ConversationPanel.tsx
+33FC153A4D05E1882F3D38A2C4DF7142ED557ED1412ABAA874DA5EB029CEE262 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\main.tsx
+5B9011408D0586DBF2A612E6B9EAF7C2E2887E8BBF229A76D42635E940622185 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\memory.css
+CD7F6BFF1F3C4FEF9D3F9421E83887D497038FDC2B32C443F973D9280D7387FF C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\MemoryPanel.tsx
+./backend/src/test/run-s4-component.ps1

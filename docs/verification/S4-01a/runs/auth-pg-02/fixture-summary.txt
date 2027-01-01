@@ -1,0 +1,5 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Container 67adeb0cf10ee31c7ee325d318d11eb3c4fab6b7384352dc1a9415b8124f01f3
+Image sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4
+127.0.0.1:57058, version 170007, 0 initial relations, 256m tmpfs, no persistent mounts, autoRemove true
+Flyway validated 29 migrations and reached V29. Mockito dynamic agent warning. Exit 0.

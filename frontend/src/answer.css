@@ -1,0 +1,13 @@
+.answer-view {
+  background:var(--atlas-panel);color:var(--atlas-ink);border-radius:12px;
+  padding:.35rem .75rem;overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%;box-sizing:border-box
+}
+.atlas-reading .answer-view :is(ol,ul){list-style:revert;padding-inline-start:1.5em;margin-block:.45em}
+.atlas-reading .answer-view li{margin-bottom:.2em;width:auto;max-width:none}
+.atlas-reading .answer-view p{padding:0;background:transparent}
+.answer-view :is(pre,[role=region]){overflow-x:auto;max-width:100%;white-space:pre}
+.answer-view :is(th,td){padding:.4em .8em;border:1px solid #54817f;text-align:left}
+.answer-view table{border-collapse:collapse}
+.answer-view blockquote{margin-inline:0;border-left:3px solid #54817f;padding-left:1em}
+.answer-view button{min-height:44px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:12px}
+.answer-view code{background:#54817f18}

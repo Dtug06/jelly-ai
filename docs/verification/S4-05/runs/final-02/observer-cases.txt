@@ -1,0 +1,9 @@
+rejectsLateUnsupportedClaimsAndLostAuthority 0.016s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[1] 1.117s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[2] 0.005s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[3] 0.005s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[4] 0.005s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[5] 0.275s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[6] 0.267s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[7] 0.274s
+slowReaderCannotHoldOwnerOrReceiveLateBytes(String)[8] 0.261s

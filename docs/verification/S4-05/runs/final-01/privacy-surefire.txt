@@ -1,0 +1,5 @@
+Tests run: 40, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 77.65 s -- in com.jellyai.PrivacyRestoreTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.965 s -- in com.jellyai.S3LoopPrivacyTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.768 s -- in com.jellyai.S4ReceiptTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.043 s -- in com.jellyai.S4RestoreTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.736 s -- in com.jellyai.S4SettingsTest

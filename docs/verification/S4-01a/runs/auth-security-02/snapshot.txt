@@ -1,0 +1,6 @@
+2026-12-30T17:09:23.8978373Z
+4c233eace1c00fa44c243be546c9befdf9cf8602
+71350F20D32FBDE12D7BBC54F6B2A1FC1F140AE8C4304DF3E57FF67FB8EF9306 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\run-s4-auth.ps1
+4D10F792EA6430453D70E74A09D4292B892FB7BD2C3D66B25303302810247B0D C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\s4-auth-http.mjs
+AA46310137B251B395C300C8302B25087DAE7E87C58B556C257D93A46B736663 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\run-s1-04-postgres.ps1
+./backend/src/test/run-s4-auth.ps1 -Security

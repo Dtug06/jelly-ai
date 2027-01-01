@@ -1,0 +1,3 @@
+fresh JVM +25h=RPO_BREACH +168h ciphertext=false
+Exception in thread "main" java.lang.AssertionError: live manager trusted missing index
+	at SnapshotRotationTest.main(SnapshotRotationTest.java:73)

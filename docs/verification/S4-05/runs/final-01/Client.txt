@@ -1,0 +1,48 @@
+./backend/src/test/run-s4-component.ps1 -Client exit 0
+TAP version 13
+# Subtest: deliberate send/retry operations preserve exact text and supplied stable IDs
+ok 1 - deliberate send/retry operations preserve exact text and supplied stable IDs
+  ---
+  duration_ms: 4.8786
+  type: 'test'
+  ...
+# Subtest: uncertain submit can repeat same operation, renewing CSRF but never creating new IDs
+ok 2 - uncertain submit can repeat same operation, renewing CSRF but never creating new IDs
+  ---
+  duration_ms: 81.1659
+  type: 'test'
+  ...
+# Subtest: expired session is surfaced and non-success cannot become a successful receipt
+ok 3 - expired session is surfaced and non-success cannot become a successful receipt
+  ---
+  duration_ms: 6.3667
+  type: 'test'
+  ...
+# Subtest: active observation cadence is 1s, transient read backoff caps at5s and terminal stops
+ok 4 - active observation cadence is 1s, transient read backoff caps at5s and terminal stops
+  ---
+  duration_ms: 0.4379
+  type: 'test'
+  ...
+# Subtest: manual retry targets only latest unsuccessful USER turn and is disabled while any attempt active
+ok 5 - manual retry targets only latest unsuccessful USER turn and is disabled while any attempt active
+  ---
+  duration_ms: 1.0435
+  type: 'test'
+  ...
+# Subtest: canonical validation denial is distinct from uncertain delivery
+ok 6 - canonical validation denial is distinct from uncertain delivery
+  ---
+  duration_ms: 4.8367
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 638.5178
+

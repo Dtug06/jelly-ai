@@ -1,0 +1,37 @@
+./backend/src/test/run-s4-perf.ps1 exit 1
+TAP version 13
+# {"width":1440,"theme":"dark","colors":[17.11,12.2],"clears":441,"gaps":[441,16.7,20.6,26.8,0],"draw":[441,1.9,3.3,4.5,0],"book":[227,16.7,19.7,31.6,0],"latency":{"type":739,"send":271,"book":98,"reopen":88},"resources":[1,1030524,333,5247393,2739],"rebuilt":0,"warm":[85,16.6,19.4,26.6,0]}
+# {"width":1440,"theme":"light","colors":[10.87,9.77],"clears":453,"gaps":[453,16.6,22.4,27.9,0],"draw":[453,1.1,1.8,2.3,0],"book":[219,16.4,22.1,122.6,1],"latency":{"switch":181,"type":841,"send":154,"book":185,"reopen":196},"resources":[1,1030524,338,4768682,2739],"rebuilt":2,"warm":[76,17.4,25.4,129.7,2]}
+# {"width":390,"theme":"dark","colors":[17.11,12.2],"clears":438,"gaps":[438,16.7,17.9,20,0],"draw":[438,2.2,3.5,4.6,0],"book":[215,16.7,17.7,18.6,0],"latency":{"switch":99,"type":740,"send":144,"book":32,"reopen":68},"resources":[1,316500,346,4758062,0],"rebuilt":0,"warm":[84,16.7,17.6,18.5,0]}
+# {"width":390,"theme":"light","colors":[10.87,9.77],"clears":439,"gaps":[439,16.7,17.9,22.9,0],"draw":[439,1.2,2,2.9,0],"book":[216,16.6,18.2,61.4,1],"latency":{"switch":23,"type":743,"send":138,"book":79,"reopen":91},"resources":[1,316500,351,4574420,0],"rebuilt":2,"warm":[81,16.7,18.5,62.5,2]}
+# PASS hidden stop, visible resume, four deliberate sends
+# Subtest: combined Atlas workload
+not ok 1 - combined Atlas workload
+  ---
+  duration_ms: 61844.8219
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-perf.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: 'Warm light book round trip reuses both static reefs'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-perf.test.mjs:138:10
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:92:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-perf.test.mjs:57:6)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62119.6526
+

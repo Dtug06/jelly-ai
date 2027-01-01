@@ -1,0 +1,5 @@
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+prior: 2c7e3f253b8cc2290cef638bf4bebaafc1959678c5f4ab2e342766d0adc1ee3a
+authority: S4_DECISION_REGISTER, S4_R0 and Sentinel_95bac61002dc819180b528a9670e5d50 parent and corrected delta in settings-01
+scope: U5b CT04/05/06/07/08/09, Security09 B3, Memory11, Offline12, PrivacyStartup and PrivacyRecovery. No complete independent accounting source, block all restored runtime.
+ready: process-01 green. Synthetic custody only, offline guarded disposable PG17.7, empty isolated target. Paired rollback and absent proof must never grant startup.

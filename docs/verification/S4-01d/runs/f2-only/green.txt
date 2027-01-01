@@ -1,0 +1,95 @@
+./backend/src/test/run-s4-component.ps1 -BuildOnly exit 0
+
+> jelly-ai-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+vite v8.4.3 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.35 kB │ gzip:   0.26 kB
+dist/assets/atlas-dark-COFHQdTW.webp    29.86 kB
+dist/assets/atlas-light-7D_PqS5h.webp   45.60 kB
+dist/assets/index-BHDK4kVm.css          18.03 kB │ gzip:   5.16 kB
+dist/assets/index-D-MG7TpP.js          294.30 kB │ gzip: 111.71 kB
+
+✓ built in 382ms
+
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_payload_revocation exit 0
+TAP version 13
+# PASS unrelated deletion with uncorrelated send, late CSRF, session reset, one POST total
+# Subtest: atlas_payload_revocation
+ok 1 - atlas_payload_revocation
+  ---
+  duration_ms: 2666.6035
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2970.7752
+
+./backend/src/test/run-s4-auth.ps1 -Http exit 0
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"694ba785318598c80cd9b0dd7eb615f045e6bef77dc52dde8b88a94c2f58f93e","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"52987"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"56061402-04b7-4dc5-a219-2976a15167a4","state":{"database":"jelly_fixture_92a0499a68924fbd8618abc69328728e","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS settings changes keep explicit confirmation without auto-send or draft projection
+PASS backend restart, expired session, sign-in, persisted reply, stale source withheld after policy epoch change
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+PASS pending to saved, no implicit detail reads, local search silent at proxy, saved preference with recall off
+PASS authenticated reading return
+PASS verbatim recall-off excerpt, fresh trace and focus return
+PASS explicit allow, effective receipt, fresh block authorization with global recall still off
+PASS explicit withdraw, effective receipt, fresh block authorization with global recall still off
+PASS confirmed remove clears selected result and fresh listing, keeps source history
+PASS Forget effective with source retained and no purge claim
+Post-purge requests containing deleted sentinel: 0
+PASS count query returned turn|attempt|user evidence|settled|hold|balanced day|known|conservative|released 2|2|2|2|2|1|1|1|0
+PASS lost second 201 across privacy actions, zero deleted payload retransmissions, one turn, attempt, USER evidence and balanced terminal accounting outcome per send
+PASS Delete History verified by receipt, purged evidence, empty source content and reload retaining the sibling turn
+PASS Edge login, empty desktop account, persisted turn, authenticated return, verified profile navigation and compact logout
+PASS separate owner identity, empty history, foreign and unknown attempt 404 with matching no-store errors and distinct request IDs
+
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_attempt_replay exit 0
+TAP version 13
+# Subtest: atlas_attempt_replay
+ok 1 - atlas_attempt_replay
+  ---
+  duration_ms: 7268.2306
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7409.23
+
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_session_restore exit 0
+TAP version 13
+# Subtest: atlas_session_restore
+ok 1 - atlas_session_restore
+  ---
+  duration_ms: 2186.2299
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2400.4514
+

@@ -1,0 +1,3 @@
+./backend/src/test/run-s4-custody.ps1 exit 0
+PASS synthetic custody 12h UTC due, missed and RPO alarms, 168h expiry, old key retained on failure, verified rotation preserves expiry
+

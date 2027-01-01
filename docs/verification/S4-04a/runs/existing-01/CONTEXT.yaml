@@ -1,0 +1,6 @@
+authority: Owner relay Sentinel_1e217d143ea08191827fbc7cc426b46f 2026-12-31 14:04:45 ICT
+root: codex/s4-u3-atlas at 4c233eace1c00fa44c243be546c9befdf9cf8602
+candidate: 7a90ef0d433b768a2523f3649c99de82575f30ede47f93eb9f706573294e8684
+prior_zip: f42a8a9bea37c40278ab8cfca115c36ea60e6f1b4e1c5ba5b4c40d1372ec369a
+scope: Independent U3 renderer lifecycle and S3-only 04a verification, no U5a/U4/U5b authority
+references: R0 manifest, S4 decision register, API08, S3 Offline12 and prior cold packet

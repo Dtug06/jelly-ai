@@ -1,0 +1,5 @@
+./backend/src/test/run-s4-auth.ps1 -Http exit 1
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"b627e4fd7bed7de83e4622885d35cf4e006268f34a1077a64bd38746c6fad3b1","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"53130"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"50704a58-61d9-4e63-b0ef-32782d6303c8","state":{"database":"jelly_fixture_74e3b25a20b34202aed6a26c7da06721","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+S4 HTTP failed at settings expected 200 actual 403

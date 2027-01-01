@@ -1,0 +1,3 @@
+java.exe 21.0.10.0
+node.exe 22.18.0
+msedge.exe 159.0.4402.78

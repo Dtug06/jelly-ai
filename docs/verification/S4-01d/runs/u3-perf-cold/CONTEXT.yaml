@@ -1,0 +1,6 @@
+authority: Owner performance follow-up only, same blocked Goal
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+overlay: a56b83877bbf8061423ca37dfc83a644e561962a439a88007640df175d1d7225
+candidate: ccb9e7d4eed7821ab289e00c7ad4a85819a309aaab0f1319725e4011590d01f2
+checks: active worktree count 1, codex/s4-u3-atlas, no lock or staged files, 34 candidate and 25 archive hashes verified
+scope: renderer performance only. R0 manifest and effective decisions inherited from first packet. No downstream changes.

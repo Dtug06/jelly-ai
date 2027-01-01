@@ -1,0 +1,8 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"7346eef1853e9ad34cd43abc9f77c2135512bd52ef2156054a7b71981814337a","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"64758"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"c3139902-50c8-488e-b9ba-9db1647cefbe","state":{"database":"jelly_fixture_83c9841dc359479f8ff29c666e39d958","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS settings changes keep explicit confirmation without auto-send or draft projection
+PASS backend restart, expired session, sign-in, persisted reply, stale source withheld after policy epoch change
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+S4 HTTP failed at recall off before saving

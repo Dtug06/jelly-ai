@@ -1,0 +1,11 @@
+exit=0
+Transcribed fixture 2279524a-81cc-45cb-abb6-c92609061c05 container de94ec4db86081916b3ac2d52868ef149789b55a54e4d521ba072daf9d210b39 127.0.0.1:61946 PG170007 tmpfs 256m no mounts autoRemove 0 relations
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS backend restart, expired session, sign-in, persisted reply and committed source without navigation
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+PASS pending to saved, no implicit detail reads, local search silent at proxy, saved preference with recall off
+PASS explicit allow, effective receipt, fresh block authorization with global recall still off
+PASS explicit withdraw, effective receipt, fresh block authorization with global recall still off
+PASS Edge login, empty desktop account, persisted turn, authenticated return, verified profile navigation and compact logout
+PASS separate owner identity, empty history, foreign and unknown attempt 404 with matching no-store errors and distinct request IDs

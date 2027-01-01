@@ -1,0 +1,8 @@
+./backend/src/test/run-s4-auth.ps1 -Http
+6D3A6CBD9D5D6AE531BB69706358BC287A0C8FDBC53D89540F4CF96C9F249B87 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\ConversationPanel.tsx
+93C0D1332056F265947A711C1046F164CE86A2B1CA821D7893B8701146C72783 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\MemoryPanel.tsx
+CDDBBF912E9BCA7E76B3F6C2743337C7DB5DFAFA18B9909D558A0C2644A2AC51 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\conversation.ts
+38FFD7D4B6F00945BC92CAF2984C30306C5BA8EDF384693C127082D461D14838 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-auth-http.mjs
+17D97D31869A14519849C937239AC3793A4CB40981395D6D8E074B678B076C36 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-u3-browser.test.mjs
+844901C668A8D2B94DD07D71D037B8A3A7EC8C0AD592F59612BE06C23EAD905E C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\index-BHDK4kVm.css
+61B49197E52199D423CE8C4D26AB93C834022FBFD7F4D08692988123D9AD8675 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\index-htl9E4jL.js

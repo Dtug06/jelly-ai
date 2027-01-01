@@ -1,0 +1,46 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_settings_conflict exit 1
+TAP version 13
+# Subtest: atlas_settings_conflict
+not ok 1 - atlas_settings_conflict
+  ---
+  duration_ms: 1581.3043
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-profile.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Use server timezone over browser and frozen preview across DST
+    + actual - expected
+    
+      [
+    +   '13:59',
+    +   '14:00'
+    -   '01:59',
+    -   '03:00'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: '01:59'
+    1: '03:00'
+  actual:
+    0: '13:59'
+    1: '14:00'
+  operator: 'deepStrictEqual'
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-profile.test.mjs:65:11
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:92:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-profile.test.mjs:61:6)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2370.9973
+

@@ -1,0 +1,4 @@
+exit=1
+Transcribed fixture 59f5238c-d107-461f-aa8b-1a2df116618d container b650f22b9bd9179e0c36186c988ca7fc6b4dfc1a8d4dfddc4ae082110a8d4d37 127.0.0.1:52141 PG170007 tmpfs 256m no mounts autoRemove 0 relations
+PASS profile, session and CSRF, restart, dropped 201 and deliberate 200 with single settlement
+S4 HTTP failed at explicit remember pending then saved

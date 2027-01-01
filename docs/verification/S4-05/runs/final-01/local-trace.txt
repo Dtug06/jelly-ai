@@ -1,0 +1,58 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_local_search exit 1
+TAP version 13
+# Local fixture resource non-asset 1
+# Local fixture resource /assets/index-U8K1-egp.js 2
+# Local fixture resource /assets/index-CvDGLn2e.css 3
+# Local fixture resource non-asset 4
+# Local fixture resource non-asset 5
+# Local theme background /assets/atlas-dark-COFHQdTW.webp
+# Local fixture resource /assets/atlas-dark-COFHQdTW.webp 5
+# Local fixture resource non-asset 6
+# Local fixture resource /assets/reef.worker-DObR400x.js 7
+# Local fixture resource non-asset 8
+# Local fixture resource non-asset 9
+# Local fixture resource non-asset 10
+# Local fixture resource non-asset 11
+# Local fixture resource non-asset 12
+# Local fixture resource non-asset 13
+# Local fixture resource non-asset 14
+# Local fixture resource non-asset 15
+# Local fixture resource non-asset 16
+# Local fixture resource /assets/reef.worker-DObR400x.js 17
+# Local theme background /assets/atlas-light-7D_PqS5h.webp
+# Local fixture resource /assets/atlas-light-7D_PqS5h.webp 17
+# PASS recorded touch turn frames 17 paper peak 0.18623429536819458
+# Subtest: atlas_local_search
+not ok 1 - atlas_local_search
+  ---
+  duration_ms: 7138.9809
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs:589:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Page turns within loaded search results do not fetch
+    
+    17 !== 16
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 16
+  actual: 17
+  operator: 'strictEqual'
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:827:14
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:92:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:697:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7501.8141
+

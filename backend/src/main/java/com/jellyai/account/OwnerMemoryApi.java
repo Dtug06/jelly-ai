@@ -134,6 +134,25 @@ final class OwnerMemoryApi {
         }));
     }
 
+    @GetMapping("/settings")
+    ResponseEntity<?> profile(Authentication auth){
+        var owner=owner(auth);
+        return reply(200,()->fence.withOwner(owner,()->AccountSettings.read(db,owner)));
+    }
+
+    @PatchMapping(value="/settings",consumes="application/json")
+    ResponseEntity<?> updateProfile(Authentication auth,@RequestBody byte[] body){
+        var owner=owner(auth);
+        var patch=AccountSettings.parse(body);
+        try {
+            return ResponseEntity.ok().header("Cache-Control","no-store")
+                .body(fence.recovery().profile(owner,patch,clock));
+        } catch(IllegalStateException ex) {
+            if("IDEMPOTENCY_CONFLICT".equals(ex.getMessage()))throw new ConversationFault(409,ex.getMessage());
+            throw new ConversationFault(503,"OWNER_STATE_INVALID");
+        }
+    }
+
     @PatchMapping("/settings/memory")
     ResponseEntity<?> settings(Authentication auth,@RequestBody Map<String,Object> body){
         UUID owner=owner(auth);
@@ -348,9 +367,15 @@ final class OwnerMemoryApi {
         });
     }
 
+    @org.springframework.scheduling.annotation.Scheduled(fixedDelay=1000)
+    void retryPendingPurge(){
+        var recovery=fence.recovery();
+        if(recovery!=null)recovery.retryDue();
+    }
+
     @GetMapping("/privacy/operations/{request}")
     ResponseEntity<?> receipt(Authentication auth,@PathVariable String request){
         UUID owner=owner(auth);
-        return reply(200,()->operation(fence.recovery().receipt(owner,id(request))));
+        return reply(200,()->operation(fence.recovery().statusOnly(owner,id(request))));
     }
 }

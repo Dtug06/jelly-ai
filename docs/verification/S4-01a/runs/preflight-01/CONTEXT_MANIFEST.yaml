@@ -1,0 +1,135 @@
+{
+  "prerequisites": "Credential-free process environment, loopback mock-only browser fixture; profile settings verification for integrated runs",
+  "preexisting_delta": [
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/tasks/S4_DECISION_REGISTER.md",
+    "docs/tasks/S4_R0.md",
+    "docs/verification/S4-R0/OWNER.txt",
+    "docs/verification/S4-R0/CONTEXT_MANIFEST.yaml"
+  ],
+  "scope": "F1 loaded timeline day navigation; existing auth and API contracts; synthetic browser fixture only",
+  "head": "4c233eace1c00fa44c243be546c9befdf9cf8602",
+  "references": [
+    "PR02",
+    "PR08",
+    "BR01",
+    "BR14",
+    "CT01",
+    "CT02",
+    "CT05",
+    "CT07",
+    "CT09",
+    "AT05",
+    "AT17",
+    "AT31"
+  ],
+  "authority": "Owner execution authorization in session; F1 profile approved per OWNER.txt; U4/U5 contracts excluded",
+  "branch": "codex/s4-u3-atlas",
+  "root": "C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai",
+  "source_identities": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e4d04ce9ee4e1b48383a45de2e5b0a6cfce5195fc893c429db4e3478759da72f"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "sha256": "d198efd67483158a06730d22f846514e1b639f74af93edf2a16bbfc0d484030b"
+    },
+    {
+      "path": "docs/tasks/S4_R0.md",
+      "sha256": "43476857ed319ae2d19ed6224c0eadc2b44a323f21a684ebda94032259146eb9"
+    },
+    {
+      "path": "docs/tasks/S4_DECISION_REGISTER.md",
+      "sha256": "cb98c399dcc439abef4da42bdf3b1b42fdcc01760e3da0dfd1edb56b3aa881ee"
+    },
+    {
+      "path": "docs/verification/S4-R0/OWNER.txt",
+      "sha256": "1a14a250df200ff610e9326c9554838daec37f57b6a26a7a5ed290364dd6ebce"
+    },
+    {
+      "path": "docs/verification/S4-R0/CONTEXT_MANIFEST.yaml",
+      "sha256": "2064d6f3259421cb7c83c013dc3c96b13c32af31d5f24a3fea40b9e03ecb2f63"
+    },
+    {
+      "path": "docs/engineering/CONTEXT_GUIDE.md",
+      "sha256": "e750fae6ebd335b729b4ca04075eb875d15bef28bc65079da37fad4b2223e598"
+    },
+    {
+      "path": "docs/engineering/DEVELOPMENT_WORKFLOW.md",
+      "sha256": "5b335ad915d0fd3ca74a70e8d05c60db82a692928c93e7fad0766ae6a3b79c65"
+    },
+    {
+      "path": "docs/engineering/TDD_WORKFLOW.md",
+      "sha256": "6cbf4d58bfbceaccd482df56dd19dbde9f4694ea4d5a5b05970bc6c21c686f60"
+    },
+    {
+      "path": "docs/engineering/TEST_STRATEGY.md",
+      "sha256": "2b483ae2f8cc9c016c7caa49cd566c4b51a4c34c5e482ba516b9a2d69747ec3f"
+    },
+    {
+      "path": "docs/engineering/SPECIFICATION_ENGINEERING.md",
+      "sha256": "22be7a39007c7c856fdde16cfc728f8a7e7c60973abc8fcfa68fce6fae60caed"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/00_README.md",
+      "sha256": "5d746052457b57ac94d5cf9a65b62424451e6e7988cc2d587cc2c9ad2ca6b1d4"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/08_API_TOOL_CONTRACTS.md",
+      "sha256": "f1ffc1263a66abaf3a608f591c1e2ef17bb8ec962513b6f59826f32254b365d6"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/09_SECURITY_RELIABILITY.md",
+      "sha256": "59e4e4696a8da3ba7811e6a595167e0d6f136592cd9713893b263e3b20a91b60"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__synthetic_conversation.sql",
+      "sha256": "51b0fb91ced0f863a3fcb9d1893c837a729eefc3920717804f6f0dbc953983fd"
+    },
+    {
+      "path": "backend/src/test/s1-02-client-browser.test.mjs",
+      "sha256": "f59e8daf1f7f6f4caf3b10eab121c0fc76ad5aed402dccb69a6c94e92fa4e463"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "sha256": "33fc153a4d05e1882f3d38a2c4df7142ed557ed1412abaa874da5eb029cee262"
+    },
+    {
+      "path": "frontend/src/ConversationPanel.tsx",
+      "sha256": "46fbeb35855054d58eb4cbfd19c303dd3a0ff1ccf3a947c1526e46a91b6475c0"
+    },
+    {
+      "path": "frontend/src/conversation.ts",
+      "sha256": "958f6d5131ab41c9064449a4656fde8d087ddf5bac81ef3799e49144a89d0e92"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "sha256": "f52cb79132da19cc8f90d97f34b24cb18397532a0f85840bf56f766f3f1a8bad"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "342dd508a942c52399376ade14febf8a698384310c6a7988d6e6b6c6700c2e13"
+    },
+    {
+      "path": "C:/Users/Admin/Documents/Codex/2026-12-30/jelly-s4-three-ui-directions/outputs/S4-Readiness-Decision-Packet.md",
+      "sha256": "ada22ce670b39feb47abc6a2c559b791ccdf956ea015ac25fbe328dac90b122d"
+    },
+    {
+      "path": "C:/Users/Admin/Documents/Codex/2026-12-30/jelly-s4-three-ui-directions/outputs/S4-Readiness-Decision-Delta.md",
+      "sha256": "26182e3f3796937c5cfba6c0d22e87a8401c8cec01ed39605e008514f1b921f5"
+    }
+  ],
+  "test": "node --test --test-name-pattern=atlas_account_midnight backend/src/test/s4-u3-browser.test.mjs",
+  "exclusions": [
+    "live services",
+    "personal data",
+    "credentials",
+    "publication"
+  ],
+  "freshness": "FRESH before test authoring; refresh after source change",
+  "task": "S4-01a atlas_account_midnight pre-edit",
+  "r0_manifest_sources": "120 verified, 0 discrepancies",
+  "captured_utc": "2026-12-30T13:34:57.3909725Z",
+  "index": "empty"
+}

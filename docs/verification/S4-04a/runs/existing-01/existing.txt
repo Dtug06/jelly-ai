@@ -1,0 +1,9 @@
+./backend/src/test/run-s4-existing.ps1 exit 1
+Isolated fixture S4RestartOnceTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"bc7e74242536edf4566afd8c96d30a658a8d93772283b3a575ef0657b17c3ddb","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"64896"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"e349a994-d10c-43cc-bb1b-307ef38aa305","state":{"database":"jelly_fixture_0d6fc7152508452595b6c460d32eaec9","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.720 s <<< FAILURE! -- in com.jellyai.S4RestartOnceTest
+org.opentest4j.AssertionFailedError: expected: <4> but was: <5>
+	at com.jellyai.S4RestartOnceTest.atlas_restart_once(S4RestartOnceTest.java:61)
+[ERROR]   S4RestartOnceTest.atlas_restart_once:61 expected: <4> but was: <5>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0

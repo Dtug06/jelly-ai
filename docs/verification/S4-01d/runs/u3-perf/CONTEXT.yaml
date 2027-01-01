@@ -1,0 +1,4 @@
+scope: Sentinel_b34d37eb7ff481918931927e2dd893b1 performance and contract readiness only
+base: 4c233eace1c00fa44c243be546c9befdf9cf8602
+candidate: b2f595ec1e0604720c77aca5c1fe272a122dc9e79826b5808aa42e24b10116c0
+dependencies: AtlasOcean calls calmRenderer and observes book, motion and theme. Separate fixture uses frozen Edge guard. No changes to chat, privacy, settings, F2 tests or evidence.

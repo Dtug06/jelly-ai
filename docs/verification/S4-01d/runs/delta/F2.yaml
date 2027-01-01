@@ -1,0 +1,228 @@
+{
+  "prior": "review-01 SHA256SUMS FEB71FD9CD3F41C1E325131677053713F5F62C1FA9A943D84430ACFEBE0438E1, verified 25/25",
+  "changed": [
+    "backend/src/test/run-s1-04-postgres.ps1",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "frontend/src/ConversationPanel.tsx",
+    "frontend/src/MemoryPanel.tsx",
+    "frontend/src/conversation.ts",
+    "frontend/src/main.tsx"
+  ],
+  "authority": "Owner dtug 12:18 ICT via Engineering Supervisor. Correct F1–F4 only, no architecture or downstream authorization.",
+  "r0Count": 120,
+  "branch": "codex/s4-u3-atlas",
+  "scope": "Packet section 3 plus Delta corrected by OWNER.txt and R0 01d. CT01/03/04/07-09 AT05/06/31 frozen Calm b666ee4efe282a9bf67fcc4f98afaf4a6bc2348058ef7fd66a5a958f1dfa85ee. One writer. Synthetic loopback, disposable PG17.7, mock only. No provider, secrets, live traffic or publication.",
+  "task": "U3 corrections F2 only",
+  "captured_utc": "2026-12-31T05:24:32.9344844Z",
+  "freshness": "prior correction outputs in delta runs. snapshot refreshed.",
+  "head": "4c233eace1c00fa44c243be546c9befdf9cf8602",
+  "index": "empty",
+  "sources": [
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\verification\\S4-R0\\CONTEXT_MANIFEST.yaml",
+      "Hash": "2064D6F3259421CB7C83C013DC3C96B13C32AF31D5F24A3FEA40B9E03ECB2F63"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\verification\\S4-01a\\runs\\preflight-01\\HANDOFF.md",
+      "Hash": "CE5E56CC9DB812FEC6F1CFFD4AF61982B055BEA4BE9E826BA42394238F1F3428"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\verification\\S4-01b\\runs\\preflight-01\\HANDOFF.md",
+      "Hash": "79A7FB061BC17C93C1D4F78F7ACF37065BE32CDC3B4E7373AC5B2260F646517D"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\verification\\S4-01c\\runs\\preflight-01\\HANDOFF.md",
+      "Hash": "6A10739990499B1232CDE1D536B441053AFAF285088A82FCEB40667981C7882C"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\IMPLEMENTATION_STATUS.md",
+      "Hash": "24EDE85339882DFBF53E5297D28F5B5CB25D46A77A042D94C13064D4952F43CE"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s1-04-postgres.ps1",
+      "Hash": "AA46310137B251B395C300C8302B25087DAE7E87C58B556C257D93A46B736663"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s4-auth.ps1",
+      "Hash": "1D11447F8844F4D2C3BB9D46E33220740A1923F95AA241C7F81FBE8D42CE9FA3"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s4-component.ps1",
+      "Hash": "80353AB2F87E42915C57FB72A3C9E75AD5603FF9188DAD11EFEE27806983D159"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-auth-http.mjs",
+      "Hash": "A95C1AE2EF46D423ADB83508C63050F3A4996FE3A5F322C0538B3DE23E6B6032"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-edge.mjs",
+      "Hash": "3A47F2D2A6FA05F8CAEB669840B7B4CD8EEF477400D9F19790B31D786D5D4E52"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs",
+      "Hash": "1621120131121B7511A174E9D29315D9193E4E36FB7017195C1D87246530D4FB"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlas-days.css",
+      "Hash": "7E77C6C8C4C0B74E2057EA6DD8C1E0819F7DF4B63F945FD4AE9FB18DE05B64FD"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\AtlasDays.tsx",
+      "Hash": "9AA478D21B952F7A14442BFF9EC6E8AD9B46E6A5264598FA7DB5905A326920B8"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlasProfile.ts",
+      "Hash": "79A5FBCA232D5200A9FA9DC09B8BA8C5A1B492B4CB26C43FB226A5CA7E0A425A"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\conversation.ts",
+      "Hash": "CDDBBF912E9BCA7E76B3F6C2743337C7DB5DFAFA18B9909D558A0C2644A2AC51"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\ConversationPanel.tsx",
+      "Hash": "8DCE2BBC04B4A3C758EB3164B0B7323C7EEC02489021D1335C72E7FA60201067"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\main.tsx",
+      "Hash": "AE5409FF95D836EC38C3228275B667A20AE118BE3AE6E84CEDB7B04AA2668DAD"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\memory.css",
+      "Hash": "5B9011408D0586DBF2A612E6B9EAF7C2E2887E8BBF229A76D42635E940622185"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\MemoryPanel.tsx",
+      "Hash": "C3099FB9CC2C23996E396E4EC04AA085DD88D2360DBC78884F95BCABB3F4C56C"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\memorySearch.tsx",
+      "Hash": "B038B45E195380C3871257EC5005046F20D3D3A54465A7C085A3A57973FA864D"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\account\\OwnerMemoryApi.java",
+      "Hash": "59A1C1B26CB7571D71EE8EE728619652BA54CA2A4079FB2284F9C868B657EE5F"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\DerivedSupport.java",
+      "Hash": "71596DA38576076329662EBBDAA712C5246727A51E292F1977B55DB0D0CB91F0"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\MemoryEngine.java",
+      "Hash": "4D1A39089EE406640F9E43C8B0F3A63F45714DAB29B5112A4CA37F8D0BCB7C89"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\MemoryJobs.java",
+      "Hash": "86D7B22E35452E1E81AB861BA9DBA7A839D3A00069C7689F0B3705AE8637BED0"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\MemoryPlan.java",
+      "Hash": "51FB780F952E6E45A2FC9535FC0370C88493E192263375B4A44A2CB599E296B9"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\MemoryRecall.java",
+      "Hash": "673715377721B3930D27C9E338F7253F593B90D5670327409E2C31769E1484E5"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\StructuralPlan.java",
+      "Hash": "D9F29ECECB7B92533C391BFA30851C301CE05B843072BBF7AC60229F918BB4A2"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\memory\\SyntheticMemoryFixtures.java",
+      "Hash": "9E64357B572D46590C9BABB578BDA382BF7E48F2318F707CB622A9FBB48760DA"
+    }
+  ],
+  "current": [
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlas-dark.webp",
+      "Hash": "039E4F13DE2C79B9DBE9456B5F99ED163E8E85248047A4147593DDE003957794"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlas-days.css",
+      "Hash": "7E77C6C8C4C0B74E2057EA6DD8C1E0819F7DF4B63F945FD4AE9FB18DE05B64FD"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlas-light.webp",
+      "Hash": "BBE1A66BF8D559F4A73A21C0CF8D21390E8F3580203BE12D5EADB90F1770B746"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\AtlasDays.tsx",
+      "Hash": "9AA478D21B952F7A14442BFF9EC6E8AD9B46E6A5264598FA7DB5905A326920B8"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\AtlasJelly.tsx",
+      "Hash": "8CE3D25ED8D83297FB1356A228788979C71C68AD678365883043C07F7D749C2E"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\AtlasOcean.tsx",
+      "Hash": "CB9E52B51AF48F3D4FFABF94DA9A26960202F9425F61F06640700246ECD13B73"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlasProfile.ts",
+      "Hash": "79A5FBCA232D5200A9FA9DC09B8BA8C5A1B492B4CB26C43FB226A5CA7E0A425A"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\calmRenderer.d.ts",
+      "Hash": "5177905C17056245AE903AE85979C67BD362342D2FB89C6C82B0D059C4F339D6"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\calmRenderer.js",
+      "Hash": "DEE360C5F1F31C3A4C2E8D66D6C8A8365D674A42B3643A9DDE2FDC8FDB13EC68"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\conversation.ts",
+      "Hash": "CDDBBF912E9BCA7E76B3F6C2743337C7DB5DFAFA18B9909D558A0C2644A2AC51"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\ConversationPanel.tsx",
+      "Hash": "8DCE2BBC04B4A3C758EB3164B0B7323C7EEC02489021D1335C72E7FA60201067"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\main.tsx",
+      "Hash": "AE5409FF95D836EC38C3228275B667A20AE118BE3AE6E84CEDB7B04AA2668DAD"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\memory.css",
+      "Hash": "5B9011408D0586DBF2A612E6B9EAF7C2E2887E8BBF229A76D42635E940622185"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\MemoryPanel.tsx",
+      "Hash": "C3099FB9CC2C23996E396E4EC04AA085DD88D2360DBC78884F95BCABB3F4C56C"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\memorySearch.tsx",
+      "Hash": "B038B45E195380C3871257EC5005046F20D3D3A54465A7C085A3A57973FA864D"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\paper.b64",
+      "Hash": "A91D28BC3AC512E6EBEAB07AE1CF981E8373A3772C9AE648F0B06B5AD8FBD7FD"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\PaperSound.tsx",
+      "Hash": "D1DFAB1FDF1E5AE477F8F15638EF4B4CACFB3D2FA1D3CA9CC3FF84777EAE6611"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\receiptContext.ts",
+      "Hash": "505C46DC3C0F90E7DB1341562ACC13CA763387DA73AAB4216FBBDA7BD683DF66"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s4-auth.ps1",
+      "Hash": "1D11447F8844F4D2C3BB9D46E33220740A1923F95AA241C7F81FBE8D42CE9FA3"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s4-component.ps1",
+      "Hash": "80353AB2F87E42915C57FB72A3C9E75AD5603FF9188DAD11EFEE27806983D159"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-auth-http.mjs",
+      "Hash": "A95C1AE2EF46D423ADB83508C63050F3A4996FE3A5F322C0538B3DE23E6B6032"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-edge.mjs",
+      "Hash": "3A47F2D2A6FA05F8CAEB669840B7B4CD8EEF477400D9F19790B31D786D5D4E52"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs",
+      "Hash": "1621120131121B7511A174E9D29315D9193E4E36FB7017195C1D87246530D4FB"
+    }
+  ]
+}

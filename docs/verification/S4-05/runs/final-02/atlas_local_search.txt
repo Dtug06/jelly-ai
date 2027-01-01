@@ -1,0 +1,110 @@
+TAP version 13
+# Local fixture resource non-asset 1
+# Local fixture resource /assets/index-CYehrL0r.css 2
+# Local fixture resource /assets/index-CbCw6bxI.js 3
+# Local fixture resource non-asset 4
+# Local fixture resource non-asset 5
+# Local theme background /assets/atlas-dark-COFHQdTW.webp
+# Local fixture resource /assets/atlas-dark-COFHQdTW.webp 5
+# Local fixture resource non-asset 6
+# Local fixture resource non-asset 7
+# Local fixture resource non-asset 8
+# Local fixture resource non-asset 9
+# Local fixture resource non-asset 10
+# Local fixture resource non-asset 11
+# Local fixture resource non-asset 12
+# Local fixture resource non-asset 13
+# Local fixture resource non-asset 14
+# Local fixture resource non-asset 15
+# Local theme background /assets/atlas-light-7D_PqS5h.webp
+# Local fixture resource /assets/atlas-light-7D_PqS5h.webp 15
+# PASS recorded touch turn frames 17 paper peak 0.18623429536819458
+# Local fixture resource non-asset 16
+# Local fixture resource non-asset 17
+# Local fixture resource non-asset 18
+# Local fixture resource non-asset 19
+# Local fixture resource non-asset 20
+# Local fixture resource non-asset 21
+# Local fixture resource non-asset 22
+# Local fixture resource non-asset 23
+# Local fixture resource non-asset 24
+# Local fixture resource non-asset 25
+# Local fixture resource non-asset 26
+# Local fixture resource non-asset 27
+# Local fixture resource non-asset 28
+# Local fixture resource non-asset 29
+# Local fixture resource non-asset 30
+# Local fixture resource non-asset 31
+# Local fixture resource non-asset 32
+# Local fixture resource non-asset 33
+# Local fixture resource non-asset 34
+# Local fixture resource non-asset 35
+# Local fixture resource non-asset 36
+# Local fixture resource non-asset 37
+# Local fixture resource non-asset 38
+# Local fixture resource non-asset 39
+# Local fixture resource non-asset 40
+# Local fixture resource non-asset 41
+# Local fixture resource non-asset 42
+# Local fixture resource non-asset 43
+# Local fixture resource non-asset 44
+# Local fixture resource non-asset 45
+# Local fixture resource non-asset 46
+# Local fixture resource non-asset 47
+# Local fixture resource non-asset 48
+# Local fixture resource non-asset 49
+# Local fixture resource non-asset 50
+# Local fixture resource non-asset 51
+# Local fixture resource non-asset 52
+# Local fixture resource non-asset 53
+# Local fixture resource non-asset 54
+# Local fixture resource non-asset 55
+# Local fixture resource non-asset 56
+# Local fixture resource non-asset 57
+# Local fixture resource non-asset 58
+# Local fixture resource non-asset 59
+# Local fixture resource non-asset 60
+# Local fixture resource non-asset 61
+# Local fixture resource non-asset 62
+# Local fixture resource non-asset 63
+# Local fixture resource non-asset 64
+# Local fixture resource non-asset 65
+# Local fixture resource non-asset 66
+# Local fixture resource non-asset 67
+# Local fixture resource non-asset 68
+# Local fixture resource non-asset 69
+# Local fixture resource non-asset 70
+# Local fixture resource non-asset 71
+# Local fixture resource non-asset 72
+# Local fixture resource non-asset 73
+# Local fixture resource non-asset 74
+# Local fixture resource non-asset 75
+# Local fixture resource non-asset 76
+# Local fixture resource non-asset 77
+# Local fixture resource non-asset 78
+# Local fixture resource non-asset 79
+# Local fixture resource non-asset 80
+# Local fixture resource non-asset 81
+# Local fixture resource non-asset 82
+# Local fixture resource non-asset 83
+# Local fixture resource non-asset 84
+# Local fixture resource non-asset 85
+# Local fixture resource non-asset 86
+# Local fixture resource non-asset 87
+# Local fixture resource non-asset 88
+# Local fixture resource non-asset 89
+# Subtest: atlas_local_search
+ok 1 - atlas_local_search
+  ---
+  duration_ms: 11265.638
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11465.6824

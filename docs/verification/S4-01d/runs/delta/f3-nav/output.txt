@@ -1,0 +1,284 @@
+TAP version 13
+# Subtest: atlas_account_midnight
+not ok 1 - atlas_account_midnight
+  ---
+  duration_ms: 2158.2331
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs:35:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'Synthetic before midnight',
+    +   'Synthetic after midnight',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm',
+    +   'Dòng văn bản thử nghiệm'
+    -   'Synthetic after midnight\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm\n' +
+    -     'Dòng văn bản thử nghiệm'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'Synthetic before midnight'
+    1: |-
+      Synthetic after midnight
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+      Dòng văn bản thử nghiệm
+  actual:
+    0: 'Synthetic before midnight'
+    1: 'Synthetic after midnight'
+    2: 'Dòng văn bản thử nghiệm'
+    3: 'Dòng văn bản thử nghiệm'
+    4: 'Dòng văn bản thử nghiệm'
+    5: 'Dòng văn bản thử nghiệm'
+    6: 'Dòng văn bản thử nghiệm'
+    7: 'Dòng văn bản thử nghiệm'
+    8: 'Dòng văn bản thử nghiệm'
+    9: 'Dòng văn bản thử nghiệm'
+    10: 'Dòng văn bản thử nghiệm'
+    11: 'Dòng văn bản thử nghiệm'
+    12: 'Dòng văn bản thử nghiệm'
+    13: 'Dòng văn bản thử nghiệm'
+    14: 'Dòng văn bản thử nghiệm'
+    15: 'Dòng văn bản thử nghiệm'
+    16: 'Dòng văn bản thử nghiệm'
+    17: 'Dòng văn bản thử nghiệm'
+    18: 'Dòng văn bản thử nghiệm'
+    19: 'Dòng văn bản thử nghiệm'
+    20: 'Dòng văn bản thử nghiệm'
+    21: 'Dòng văn bản thử nghiệm'
+    22: 'Dòng văn bản thử nghiệm'
+    23: 'Dòng văn bản thử nghiệm'
+    24: 'Dòng văn bản thử nghiệm'
+    25: 'Dòng văn bản thử nghiệm'
+    26: 'Dòng văn bản thử nghiệm'
+    27: 'Dòng văn bản thử nghiệm'
+    28: 'Dòng văn bản thử nghiệm'
+    29: 'Dòng văn bản thử nghiệm'
+    30: 'Dòng văn bản thử nghiệm'
+    31: 'Dòng văn bản thử nghiệm'
+    32: 'Dòng văn bản thử nghiệm'
+    33: 'Dòng văn bản thử nghiệm'
+    34: 'Dòng văn bản thử nghiệm'
+    35: 'Dòng văn bản thử nghiệm'
+    36: 'Dòng văn bản thử nghiệm'
+    37: 'Dòng văn bản thử nghiệm'
+    38: 'Dòng văn bản thử nghiệm'
+    39: 'Dòng văn bản thử nghiệm'
+    40: 'Dòng văn bản thử nghiệm'
+    41: 'Dòng văn bản thử nghiệm'
+    42: 'Dòng văn bản thử nghiệm'
+    43: 'Dòng văn bản thử nghiệm'
+    44: 'Dòng văn bản thử nghiệm'
+    45: 'Dòng văn bản thử nghiệm'
+    46: 'Dòng văn bản thử nghiệm'
+    47: 'Dòng văn bản thử nghiệm'
+    48: 'Dòng văn bản thử nghiệm'
+    49: 'Dòng văn bản thử nghiệm'
+    50: 'Dòng văn bản thử nghiệm'
+    51: 'Dòng văn bản thử nghiệm'
+    52: 'Dòng văn bản thử nghiệm'
+    53: 'Dòng văn bản thử nghiệm'
+    54: 'Dòng văn bản thử nghiệm'
+    55: 'Dòng văn bản thử nghiệm'
+    56: 'Dòng văn bản thử nghiệm'
+    57: 'Dòng văn bản thử nghiệm'
+    58: 'Dòng văn bản thử nghiệm'
+    59: 'Dòng văn bản thử nghiệm'
+    60: 'Dòng văn bản thử nghiệm'
+    61: 'Dòng văn bản thử nghiệm'
+  operator: 'deepStrictEqual'
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:194:12
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:86:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:104:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2475.2085

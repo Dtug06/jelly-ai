@@ -36,8 +36,8 @@ class SecurityConfiguration {
                         return;
                     }
                     var authentication = SecurityContextHolder.getContext().getAuthentication();
-                    if ("POST".equals(httpRequest.getMethod())
-                            && isProtectedMutation(httpRequest.getRequestURI())
+                    if ((("POST".equals(httpRequest.getMethod()) && isProtectedMutation(httpRequest.getRequestURI()))
+                            || ("PATCH".equals(httpRequest.getMethod()) && httpRequest.getRequestURI().equals("/api/v1/settings")))
                             && (authentication == null || authentication instanceof AnonymousAuthenticationToken
                                 || !authentication.isAuthenticated())) {
                         ApiErrors.write(httpResponse, 401, "UNAUTHENTICATED", "Authentication required");
@@ -49,8 +49,8 @@ class SecurityConfiguration {
                         .authenticationEntryPoint((request, response, exception) -> {
                             String path = request.getRequestURI();
                             if (path.equals("/api/v1/memory-jobs") || path.matches("/api/v1/memory-jobs/[^/]+") || path.equals("/api/v1/me") || path.equals("/api/v1/chat/messages")
-                                    || path.equals("/api/v1/settings/memory")
-                                    || path.matches("/api/v1/chat/attempts/[^/]+")) {
+                                    || path.equals("/api/v1/settings/memory") || path.equals("/api/v1/settings")
+                                    || path.matches("/api/v1/chat/attempts/[^/]+(?:/events)?")) {
                                 ApiErrors.write(response, 401, "UNAUTHENTICATED", "Authentication required");
                             } else {
                                 ApiErrors.write(response, 403, "FORBIDDEN", "Access denied");
@@ -67,9 +67,11 @@ class SecurityConfiguration {
                     if(environment.matchesProfiles("synthetic-memory") &&
                        environment.containsProperty("jelly.privacy.journal") &&
                        environment.containsProperty("jelly.privacy.watermark")){
-                        auth.requestMatchers(HttpMethod.GET,"/api/v1/chat/messages/*/memory-source",
+                        if(environment.getProperty("jelly.s3.offline",Boolean.class,false))
+                            auth.requestMatchers(HttpMethod.GET,"/api/v1/chat/attempts/*/events").authenticated();
+                        auth.requestMatchers(HttpMethod.GET,"/api/v1/settings","/api/v1/chat/messages/*/memory-source",
                                 "/api/v1/privacy/operations/*","/api/v1/memories","/api/v1/memories/*").authenticated()
-                            .requestMatchers(HttpMethod.PATCH,"/api/v1/settings/memory","/api/v1/memory-blocks/*","/api/v1/memories/*").authenticated()
+                            .requestMatchers(HttpMethod.PATCH,"/api/v1/settings","/api/v1/settings/memory","/api/v1/memory-blocks/*","/api/v1/memories/*").authenticated()
                             .requestMatchers(HttpMethod.POST,"/api/v1/privacy/consents","/api/v1/memories/remember",
                                 "/api/v1/privacy/preview","/api/v1/privacy/apply","/api/v1/memory-jobs/*/cancel").authenticated();
                     }
