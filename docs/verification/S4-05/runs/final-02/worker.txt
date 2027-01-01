@@ -1,0 +1,36 @@
+TAP version 13
+# {"live":2,"preparation":[881,16.7,19.9,191.5,2],"width":1440,"theme":"dark","colors":[17.11,12.2],"clears":219,"gaps":[437,16.6,19.6,23.7,0],"draw":[219,1.3,2.8,4.3,0],"book":[216,16.6,18.5,21.8,0],"latency":{"type":744,"send":165,"book":33,"reopen":35},"resources":[1,520200,334,9629476,2739],"rebuilt":0,"warm":[81,16.7,20.1,22.1,0],"cold":{"filters":[],"frames":[],"peakDraw":3},"pixels":{"1221x844":"025dea641f1d00e136e489cadd604c49a468fde46c6d93f4639a829eed7fa5b1"}}
+# {"live":1,"preparation":[885,16.7,19.7,103.2,1],"width":1440,"theme":"light","colors":[10.87,9.77],"clears":218,"gaps":[436,16.7,19.2,22.7,0],"draw":[218,0.9,1.7,3.5,0],"book":[218,16.7,22.3,27.2,0],"latency":{"switch":136,"type":742,"send":152,"book":59,"reopen":27},"resources":[1,520200,339,9856047,2739],"rebuilt":0,"warm":[81,16.6,19.7,24.4,0],"cold":{"filters":[],"frames":[],"peakDraw":3.7000000001862645},"pixels":{"1221x844":"858095b5e7c79e5d6e86657226bf23ab712f8d392d09aa23eb1cf495ef431f51","1440x844":"fab8b0a0c4e51b4336047b7b161a8e660c3a41336e4609b29a334e71a6d0a245"}}
+# {"live":1,"preparation":[864,16.6,18,102.7,1],"width":390,"theme":"dark","colors":[17.11,12.2],"clears":218,"gaps":[436,16.7,17.9,18.7,0],"draw":[218,1.4,2.5,3.3,0],"book":[217,16.6,18.1,20.4,0],"latency":{"switch":86,"type":741,"send":144,"book":66,"reopen":26},"resources":[1,316500,347,4186964,0],"rebuilt":0,"warm":[81,16.7,17.9,19.2,0],"cold":{"filters":[],"frames":[],"peakDraw":3.5},"pixels":{"375x844":"e660929cab3d1e90a5178a36fcda21e36a8bedd58ff241598d9426d188a11983"}}
+# {"live":1,"preparation":[864,16.7,18.4,21.8,0],"width":390,"theme":"light","colors":[10.87,9.77],"clears":218,"gaps":[437,16.7,18.4,21.4,0],"draw":[218,0.9,1.6,3.9,0],"book":[216,16.7,19,21.8,0],"latency":{"switch":35,"type":766,"send":151,"book":33,"reopen":34},"resources":[1,316500,352,3806674,0],"rebuilt":0,"warm":[82,16.6,18.4,21,0],"cold":{"filters":[],"frames":[],"peakDraw":3.599999999627471},"pixels":{"375x844":"c10488cc28ed3fae4b06e973bb553664bc4e82eb31570f052d51a2cebf62a758","390x844":"6ccea24e54e5c14ffc9e06c33a0dcf5c5f6832615cd6d50a0be26f1c2bf998b3"}}
+# {"countBefore":1,"lost":0,"restored":1,"hidden":0}
+# PASS hidden stop, visible resume, four deliberate sends
+# Subtest: combined Atlas workload
+not ok 1 - combined Atlas workload
+  ---
+  duration_ms: 61677.3475
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-cold.test.mjs:33:1'
+  failureType: 'testCodeFailure'
+  error: 'Combined callback budget'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-cold.test.mjs:267:10
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:92:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-cold.test.mjs:57:6)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61937.4032

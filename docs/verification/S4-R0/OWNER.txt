@@ -1,0 +1,177 @@
+Nietz, Owner formally approves the S4 Readiness Decision Delta following the independent Architect verdict:
+
+PASS — Scoped U3 Design.
+0 BLOCKING / 0 MAJOR.
+
+## OWNER DECISION
+
+The Owner approves:
+
+- F1: Verified fixed synthetic U3 profile using Asia/Ho_Chi_Minh and vi-VN. Never silently substitute browser timezone.
+- F2: Retain Architect-approved local memory search within authorized loaded content.
+- F3: Source-backed Memory Book overview, with up to three authorized excerpts for U3. This is not a permanent product limitation.
+- U4: Observer-only SSE answer streaming with polling fallback, bounded replay and strict authorization.
+- U5a: Server-authoritative account settings with one shared settings version.
+- U5b: Encrypted seven-day backup retention, 24-hour data RPO and eight-hour recovery target. Zero tolerated loss of effective privacy decisions.
+
+U4, U5a and U5b are approved architectural directions, not authorization to implement unreviewed contracts.
+
+Preserve accepted S2 B3 ordering: independently durable restrictive intent BEFORE restrictive database mutation.
+
+Preserve the Living Ocean Atlas Calm soft design freeze.
+
+Design ZIP SHA-256:
+b666ee4efe282a9bf67fcc4f98afaf4a6bc2348058ef7fd66a5a958f1dfa85ee
+
+Reviewed main baseline:
+4c233eace1c00fa44c243be546c9befdf9cf8602
+
+## NEXT MISSION — FINAL R0 READINESS
+
+Complete the remaining engineering readiness work autonomously.
+
+### 1. Record Owner decisions
+
+- Record the actual Owner approval and Architect disposition.
+- Update the applicable decision register and readiness status.
+- Preserve historical receipts and evidence limitations.
+- Distinguish approved decisions, proposed contracts and execution authority.
+- Do not rewrite previously accepted evidence.
+
+### 2. Establish the execution workspace
+
+- Verify current GitHub main against the reviewed baseline.
+- Establish a dedicated writable S4 worktree.
+- Keep the assessment worktree and accepted S3 candidate untouched.
+- Verify HEAD, branch, cwd, index, working tree and writer isolation.
+- Confirm that the intended native Codex Goal can target the correct workspace.
+- Escalate unexpected baseline divergence or competing writers.
+
+### 3. Freeze the engineering context
+
+Prepare and verify the context manifest covering:
+
+- AGENTS.md and engineering workflow.
+- Canonical specifications and applicable contracts.
+- Accepted S1–S3 decisions and dependencies.
+- S4 Decision Packet and correction delta.
+- Architect disposition and Owner decisions.
+- Atlas Calm prototype and verified assets.
+- S4 implementation order and acceptance matrix.
+
+Record exact hashes and effective authority.
+
+Reuse verified evidence instead of repeating completed investigations.
+
+### 4. Complete the U3 Definition of Ready
+
+Confirm executable readiness for:
+
+- Authenticated Atlas application shell.
+- Persisted conversation and authoritative timeline.
+- Send, polling, cancel and retry.
+- Authorized citations and source controls.
+- Memory Book and source-backed overview.
+- Local Vietnamese memory search.
+- Existing memory and privacy controls.
+- Living Ocean, mascot, both themes and audio.
+- Responsive layouts and accessibility.
+- Session invalidation and stale-response protection.
+- Rendering performance and reduced-motion behavior.
+
+Preserve existing backend contracts.
+
+Do not introduce unsupported functionality merely to reproduce prototype interactions.
+
+### 5. Prepare dependency-ordered TDD execution
+
+Retain the approved implementation sequence:
+
+S4-01a — Authentication, Atlas shell and timeline.
+S4-01b — Conversation lifecycle and citations.
+S4-01c — Memory Book and privacy controls.
+S4-01d — Living Ocean and mascot integration.
+
+Mandatory U3 independent review and Owner interactive preview.
+
+S4-02 — Account settings.
+S4-03 — SSE streaming.
+S4-04 — Reliability, recovery and backup.
+S4-05 — Final independent review and regression.
+
+For every slice, identify:
+
+- Prerequisites and contract authority.
+- Behavioral RED witness.
+- Executable test selectors.
+- GREEN and refactor boundaries.
+- Independent review checkpoints.
+- Acceptance criteria.
+- Evidence retention requirements.
+
+Prepare the exact first behavioral RED command, but do not execute it yet.
+
+U4/U5 contract reviews remain mandatory before their dependent implementation slices.
+
+### 6. Prepare the native Codex Goal
+
+Prepare ONE autonomous native Codex Goal covering the dependency-ordered S4 mission.
+
+The Goal must:
+
+- Use one implementation writer.
+- Follow specification-driven development and TDD.
+- Continue autonomously between approved checkpoints.
+- Stop at mandatory independent reviews, Owner gates or genuine blockers.
+- Never cross an unresolved contract gate.
+- Preserve S1–S3 security, memory integrity and accounting.
+- Use disposable PostgreSQL 17.7 and deterministic synthetic providers.
+- Preserve exact verification evidence.
+- Avoid unnecessary documentation, repeated reviews and token consumption.
+
+No swarm.
+
+Do not activate the Goal.
+
+### 7. Return the final readiness packet
+
+Return one concise consolidated packet containing:
+
+- Recorded Owner decisions.
+- Verified execution workspace and baseline.
+- Context manifest verification.
+- U3 Definition of Ready.
+- Remaining contract gates.
+- Dependency-ordered TDD plan.
+- Exact first RED command.
+- Complete native Codex Goal ready for Owner activation.
+- Any genuine blockers and evidence limitations.
+
+Report separately:
+
+U3 readiness: READY / NOT READY.
+Full S4 readiness: CONDITIONAL / NOT READY.
+Execution authority: NOT AUTHORIZED.
+
+## EXECUTION BOUNDARY
+
+Readiness preparation only.
+
+Documentation and isolated workspace preparation are permitted.
+
+No production implementation.
+No behavioral RED execution.
+No native Goal activation.
+No live providers.
+No personal data.
+No API credits.
+No Git staging, commit, push or merge.
+No deployment or release.
+No desktop takeover.
+
+Do not reopen accepted S1–S3 scope.
+Do not restart visual exploration.
+
+Return the final R0 packet and await explicit Owner execution authorization.
+
+Begin now.

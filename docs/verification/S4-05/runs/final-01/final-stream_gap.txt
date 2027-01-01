@@ -1,0 +1,19 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_stream_gap exit 0
+TAP version 13
+# PASS split UTF-8, visible provisional output, Last-Event-ID, duplicate and gap, committed reload without POST
+# Subtest: atlas_stream_gap
+ok 1 - atlas_stream_gap
+  ---
+  duration_ms: 3683.9017
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4064.4121
+

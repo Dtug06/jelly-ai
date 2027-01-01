@@ -1,0 +1,24 @@
+./backend/src/test/run-s4-cold.ps1 -ProfileLight exit 0
+TAP version 13
+{"mode":"normal","blank":563,"gaps":[229,16.7,22,23.8],"draw":[115,0.6,1,2.2]}
+{"mode":"layer","blank":563,"gaps":[229,16.5,21,22.7],"draw":[115,0.5,0.9,1.5]}
+{"mode":"crop","blank":563,"gaps":[228,16.8,18.1,21.3],"draw":[114,0.6,1.1,1.7]}
+{"mode":"crop","blank":563,"gaps":[228,16.7,17.8,18.6],"draw":[114,0.6,1,1.7]}
+{"mode":"layer","blank":563,"gaps":[229,16.7,19.9,23.1],"draw":[114,0.6,1.1,2.2]}
+{"mode":"normal","blank":563,"gaps":[229,16.7,21.5,25.5],"draw":[115,0.6,1.2,1.7]}
+# Subtest: combined Atlas workload
+ok 1 - combined Atlas workload
+  ---
+  duration_ms: 29669.0621
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29832.156
+

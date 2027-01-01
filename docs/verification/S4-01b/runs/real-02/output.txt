@@ -1,0 +1,10 @@
+exit=0
+Transcribed stdout
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+image sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4 version 170007 relations 0 tmpfs 256m mounts [] autoRemove true
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+49a64223-2666-46da-a67b-c965cda72461 127.0.0.1:55857 4a5b07627fb5fffad293ffd9fa1d7e9e737c3309f66c1320ef685e115a129d01
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+PASS Edge login, empty desktop account, persisted turn, authenticated return, verified profile navigation and compact logout
+PASS separate owner identity, empty history, foreign and unknown attempt 404 with matching no-store errors and distinct request IDs

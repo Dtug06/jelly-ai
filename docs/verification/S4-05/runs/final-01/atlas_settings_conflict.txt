@@ -1,0 +1,19 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_settings_conflict exit 0
+TAP version 13
+# PASS DST, stale flags preserved, fresh confirmation only, desktop and compact
+# Subtest: atlas_settings_conflict
+ok 1 - atlas_settings_conflict
+  ---
+  duration_ms: 2316.3425
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3153.6319
+

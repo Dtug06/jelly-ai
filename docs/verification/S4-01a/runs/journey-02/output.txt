@@ -1,0 +1,7 @@
+exit=0
+Transcribed from captured tool stdout (the PowerShell pipeline retained only exit=0):
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+127.0.0.1:64577 container ea5b1d907d24433d98eab7378a2340732eee0586442c95199fd3a658cb3422ea
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS Edge login, persisted turn, authenticated return, verified profile navigation and logout

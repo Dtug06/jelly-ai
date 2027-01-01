@@ -1,0 +1,148 @@
+{
+  "head": "4c233eace1c00fa44c243be546c9befdf9cf8602",
+  "scope": "Packet section 3 attempt invariants and R0 row 01b. CT02/03/05/06/07/09 AT03/07-09/17-23/28/29/31. One writer. No provider, secrets, live traffic or publication.",
+  "index": "empty",
+  "task": "S4-01b atlas_attempt_replay pre-edit",
+  "branch": "codex/s4-u3-atlas",
+  "changed": [
+    "backend/src/test/run-s1-04-postgres.ps1",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "frontend/src/ConversationPanel.tsx",
+    "frontend/src/main.tsx"
+  ],
+  "sources": [
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\verification\\S4-R0\\CONTEXT_MANIFEST.yaml",
+      "Hash": "2064D6F3259421CB7C83C013DC3C96B13C32AF31D5F24A3FEA40B9E03ECB2F63"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\verification\\S4-01a\\runs\\preflight-01\\HANDOFF.md",
+      "Hash": "CE5E56CC9DB812FEC6F1CFFD4AF61982B055BEA4BE9E826BA42394238F1F3428"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\docs\\IMPLEMENTATION_STATUS.md",
+      "Hash": "99BCC956EF748965AB7CFE0FE4BD023269B123B36D666DA195FA477DC4C93218"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s1-04-postgres.ps1",
+      "Hash": "AA46310137B251B395C300C8302B25087DAE7E87C58B556C257D93A46B736663"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s4-auth.ps1",
+      "Hash": "1D11447F8844F4D2C3BB9D46E33220740A1923F95AA241C7F81FBE8D42CE9FA3"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\run-s4-component.ps1",
+      "Hash": "9D222349B0E7BCB5FE6DFFEF1020C9E6710946D685512EAFABCC5FFA2A31E020"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-auth-http.mjs",
+      "Hash": "DA13B4BADBC0BFECDCEAB7E87825FF6305840326226E03C279872CAB7ADDBABB"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-edge.mjs",
+      "Hash": "65117D68F8C96020A4223CDAD376BB7E22D348181D3CE7D55AFD8C37295505E0"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs",
+      "Hash": "D4CD432B068AF1F28CF4AC16425CC5C9EDED435D1776681398A3CBD7373CF1B2"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlas-days.css",
+      "Hash": "765967C496564917F2C169A7DD51D64B13FBDE41C6A6956C4C0B6F4B6ABE7CCE"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\AtlasDays.tsx",
+      "Hash": "5F731A163202EB68C498FEA4B0E5AEE9D366E3C80CE33676B6047B4499C80F0C"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\atlasProfile.ts",
+      "Hash": "79A5FBCA232D5200A9FA9DC09B8BA8C5A1B492B4CB26C43FB226A5CA7E0A425A"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\conversation.ts",
+      "Hash": "958F6D5131AB41C9064449A4656FDE8D087DDF5BAC81EF3799E49144A89D0E92"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\ConversationPanel.tsx",
+      "Hash": "BA1E2D0B3A2A9903C446327B5C3720B1B6C7C020CB98F9FC1BEA0073369012BA"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\main.tsx",
+      "Hash": "9EB1393B98C131DBEAD86A23D9CDF603512F27CA84CAA5E7CD47EBE3DEF13AFD"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\memory.css",
+      "Hash": "5B9011408D0586DBF2A612E6B9EAF7C2E2887E8BBF229A76D42635E940622185"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\frontend\\src\\MemoryPanel.tsx",
+      "Hash": "CD7F6BFF1F3C4FEF9D3F9421E83887D497038FDC2B32C443F973D9280D7387FF"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\conversation-client.test.mjs",
+      "Hash": "4A87655A5D4217096FC48A72A21AAF1C7FB6BB967ADC92D3A014F669CA3808FC"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\java\\com\\jellyai\\S102PostgresTest.java",
+      "Hash": "B5140DF2563A2185636218125F3D9A944EBA52B1A1E1CC5FB136B7B4FC7AF28A"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\ConversationApi.java",
+      "Hash": "1E10E8AEDEA5EC1EBCFD45C406B3045B2C6C5FE1C757AC72436B2553DD514764"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\AttemptLifecycle.java",
+      "Hash": "EC2BE339E1C4E645B9256C1C7206301ECC828B8A7150AB3B78649BFC53291ED5"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\ConversationBodies.java",
+      "Hash": "8FA688B6452375E26E363B8EDD1F7B485092AB639DFB9D3E8DFF8ECBDC62A7CB"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\ConversationFault.java",
+      "Hash": "A3EE8CB1F8733075672FC0D3ACCFA25DA4C0B0234CC66281F6545907123487F9"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\ConversationStore.java",
+      "Hash": "53DBCBAE2A14892BB23B647F46A2D368387E773D2425420F5EF1F5EE7993F150"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\ConversationWorker.java",
+      "Hash": "700659A6E68A7D7D5CB7B34AE6871B6767352AA7FD1BD08B3F5FF7833462BFF7"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\FixtureReader.java",
+      "Hash": "35761685C5496FA1187C45CE485DAFCC1DBFD8390795BBCE319ADBA6C52D396A"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\OfflineLoop.java",
+      "Hash": "04DC9CA3EDDB6B49266E4D628E5B69D94EA7AD13F8AA9B44B6EEBA7600649A30"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\PublishedSources.java",
+      "Hash": "DD2861555978EC8E809A35E4A0E5F3B2E3847A8D439D802C11DB84DF6482F7A2"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\RecallBindings.java",
+      "Hash": "F8CEDFA368EA0C2CB4CDFD23426E283615CDCF8F3A8350C35076E2AA25CF6297"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\RoundBindings.java",
+      "Hash": "5D625ADAC3D967AE0CDAF822BA0E956D834EA4E2DC6A2292C1EB57B4946B8192"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\SyntheticTools.java",
+      "Hash": "DA6F36AFF7C591E53CDA3DED03D778AA0583FF42393BB21B0FC3FCDAD08E9F6D"
+    },
+    {
+      "Path": "C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\main\\java\\com\\jellyai\\conversation\\Timelines.java",
+      "Hash": "D7C1853132FCA84D7C4472F4A7B6702E51992564CC63321375D1D09C79AF3B4E"
+    }
+  ],
+  "prior": "01a clock-03 journey-06 auth-pg-02 auth-security-02. Independent review deferred to integrated U3 checkpoint.",
+  "authority": "Existing Owner-authorized offline U3 only per 01a preflight. No U4 or U5.",
+  "r0Count": 120,
+  "freshness": "R0 sources rehashed, changes listed are known 01a implementation and status. Journey-06 plus recorded EOL correction verified.",
+  "captured_utc": "2026-12-30T17:32:29.0283587Z"
+}

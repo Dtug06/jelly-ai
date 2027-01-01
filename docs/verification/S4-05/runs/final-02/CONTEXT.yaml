@@ -1,0 +1,7 @@
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+authority: Owner relay 2027-01-01 16:10 ICT via 6b2388c1-8a40-83ea-869c-c8b6d96a713a
+inherits: ../final-01/CONTEXT.yaml
+input: 665392ad30fee36933d7c09dab737f387f1356961b00bcb3d5b97bcde6940d9f
+archive: 620d5875b4932d74e1ee57cddf1c23c93c36e33ab530b6e0ffa615959e782da9
+ready: single writer, empty index, 64 candidate and 746 archive hashes checked. Offline synthetic only.
+scope: U5b retention restart, U4 observer publication, U3 compact obstruction. S4 CHANGES REQUIRED 0 blocking 2 major. No contract change.

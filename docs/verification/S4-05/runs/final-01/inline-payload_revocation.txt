@@ -1,0 +1,19 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_payload_revocation exit 0
+TAP version 13
+# PASS unrelated deletion with uncorrelated send, late CSRF, session reset, one POST total
+# Subtest: atlas_payload_revocation
+ok 1 - atlas_payload_revocation
+  ---
+  duration_ms: 3350.198
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3752.7586
+

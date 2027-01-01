@@ -1,0 +1,3 @@
+Transcribed from guarded custody stdout before implementation, exit 1
+fresh JVM +25h=CAPTURE_DUE +168h ciphertext=true
+java.lang.AssertionError: restart lost verified time or expiry

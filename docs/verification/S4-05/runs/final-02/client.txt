@@ -1,0 +1,388 @@
+TAP version 13
+# Subtest: deliberate send/retry operations preserve exact text and supplied stable IDs
+ok 1 - deliberate send/retry operations preserve exact text and supplied stable IDs
+  ---
+  duration_ms: 1.9706
+  type: 'test'
+  ...
+# Subtest: uncertain submit can repeat same operation, renewing CSRF but never creating new IDs
+ok 2 - uncertain submit can repeat same operation, renewing CSRF but never creating new IDs
+  ---
+  duration_ms: 27.4426
+  type: 'test'
+  ...
+# Subtest: expired session is surfaced and non-success cannot become a successful receipt
+ok 3 - expired session is surfaced and non-success cannot become a successful receipt
+  ---
+  duration_ms: 1.837
+  type: 'test'
+  ...
+# Subtest: active observation cadence is 1s, transient read backoff caps at5s and terminal stops
+ok 4 - active observation cadence is 1s, transient read backoff caps at5s and terminal stops
+  ---
+  duration_ms: 0.2448
+  type: 'test'
+  ...
+# Subtest: manual retry targets only latest unsuccessful USER turn and is disabled while any attempt active
+ok 5 - manual retry targets only latest unsuccessful USER turn and is disabled while any attempt active
+  ---
+  duration_ms: 0.3318
+  type: 'test'
+  ...
+# Subtest: canonical validation denial is distinct from uncertain delivery
+ok 6 - canonical validation denial is distinct from uncertain delivery
+  ---
+  duration_ms: 1.0223
+  type: 'test'
+  ...
+# Subtest: inherited datasource/profile/JVM overrides cannot redirect fixture application
+ok 7 - inherited datasource/profile/JVM overrides cannot redirect fixture application
+  ---
+  duration_ms: 3.0257
+  type: 'test'
+  ...
+# Subtest: accepts an inspected, pinned, empty tmpfs PostgreSQL fixture
+ok 8 - accepts an inspected, pinned, empty tmpfs PostgreSQL fixture
+  ---
+  duration_ms: 0.7345
+  type: 'test'
+  ...
+# Subtest: refuses wrong image tag
+ok 9 - refuses wrong image tag
+  ---
+  duration_ms: 0.9872
+  type: 'test'
+  ...
+# Subtest: refuses wrong image identity
+ok 10 - refuses wrong image identity
+  ---
+  duration_ms: 0.2156
+  type: 'test'
+  ...
+# Subtest: refuses wrong server version
+ok 11 - refuses wrong server version
+  ---
+  duration_ms: 0.2216
+  type: 'test'
+  ...
+# Subtest: refuses host port mismatch
+ok 12 - refuses host port mismatch
+  ---
+  duration_ms: 0.2175
+  type: 'test'
+  ...
+# Subtest: refuses public host binding
+ok 13 - refuses public host binding
+  ---
+  duration_ms: 0.2508
+  type: 'test'
+  ...
+# Subtest: refuses additional public binding
+ok 14 - refuses additional public binding
+  ---
+  duration_ms: 0.2176
+  type: 'test'
+  ...
+# Subtest: refuses persistent volume
+ok 15 - refuses persistent volume
+  ---
+  duration_ms: 0.4216
+  type: 'test'
+  ...
+# Subtest: refuses bind mount
+ok 16 - refuses bind mount
+  ---
+  duration_ms: 0.5112
+  type: 'test'
+  ...
+# Subtest: refuses missing tmpfs
+ok 17 - refuses missing tmpfs
+  ---
+  duration_ms: 0.2669
+  type: 'test'
+  ...
+# Subtest: refuses wrong data directory
+ok 18 - refuses wrong data directory
+  ---
+  duration_ms: 0.1659
+  type: 'test'
+  ...
+# Subtest: refuses wrong PGDATA
+ok 19 - refuses wrong PGDATA
+  ---
+  duration_ms: 1.044
+  type: 'test'
+  ...
+# Subtest: refuses non-ephemeral container
+ok 20 - refuses non-ephemeral container
+  ---
+  duration_ms: 0.1535
+  type: 'test'
+  ...
+# Subtest: refuses wrong database identity
+ok 21 - refuses wrong database identity
+  ---
+  duration_ms: 0.1365
+  type: 'test'
+  ...
+# Subtest: refuses wrong initialized database
+ok 22 - refuses wrong initialized database
+  ---
+  duration_ms: 0.1196
+  type: 'test'
+  ...
+# Subtest: refuses preexisting relations
+ok 23 - refuses preexisting relations
+  ---
+  duration_ms: 0.1282
+  type: 'test'
+  ...
+# Subtest: refuses wrong role
+ok 24 - refuses wrong role
+  ---
+  duration_ms: 0.13
+  type: 'test'
+  ...
+# Subtest: refuses stopped container
+ok 25 - refuses stopped container
+  ---
+  duration_ms: 0.1158
+  type: 'test'
+  ...
+# Subtest: refuses wrong fixture identity
+ok 26 - refuses wrong fixture identity
+  ---
+  duration_ms: 0.1183
+  type: 'test'
+  ...
+# Subtest: refuses missing identity
+ok 27 - refuses missing identity
+  ---
+  duration_ms: 0.1122
+  type: 'test'
+  ...
+# Subtest: refuses remote Docker daemon
+ok 28 - refuses remote Docker daemon
+  ---
+  duration_ms: 0.1121
+  type: 'test'
+  ...
+# Subtest: refuses missing Docker endpoint
+ok 29 - refuses missing Docker endpoint
+  ---
+  duration_ms: 0.1027
+  type: 'test'
+  ...
+# Subtest: refuses missing mount inventory
+ok 30 - refuses missing mount inventory
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: refuses invalid URL
+ok 31 - refuses invalid URL
+  ---
+  duration_ms: 0.1025
+  type: 'test'
+  ...
+# Subtest: accepts dedicated S1-02 inspected empty tmpfs fixture
+ok 32 - accepts dedicated S1-02 inspected empty tmpfs fixture
+  ---
+  duration_ms: 0.1409
+  type: 'test'
+  ...
+# Subtest: refuses persistent storage on dedicated S1-02 fixture
+ok 33 - refuses persistent storage on dedicated S1-02 fixture
+  ---
+  duration_ms: 0.152
+  type: 'test'
+  ...
+# Subtest: approved canon resource preserves its exact UTF8 LF fingerprint
+ok 34 - approved canon resource preserves its exact UTF8 LF fingerprint
+  ---
+  duration_ms: 2.3942
+  type: 'test'
+  ...
+# Subtest: canon checkout line endings stay LF with core.autocrlf enabled
+ok 35 - canon checkout line endings stay LF with core.autocrlf enabled
+  ---
+  duration_ms: 67.34
+  type: 'test'
+  ...
+# Subtest: inherited datasource/profile/JVM overrides cannot redirect fixture application
+ok 36 - inherited datasource/profile/JVM overrides cannot redirect fixture application
+  ---
+  duration_ms: 2.6116
+  type: 'test'
+  ...
+# Subtest: accepts an inspected, pinned, empty tmpfs PostgreSQL fixture
+ok 37 - accepts an inspected, pinned, empty tmpfs PostgreSQL fixture
+  ---
+  duration_ms: 1.0156
+  type: 'test'
+  ...
+# Subtest: refuses wrong image tag
+ok 38 - refuses wrong image tag
+  ---
+  duration_ms: 0.7707
+  type: 'test'
+  ...
+# Subtest: refuses wrong image identity
+ok 39 - refuses wrong image identity
+  ---
+  duration_ms: 0.2303
+  type: 'test'
+  ...
+# Subtest: refuses wrong server version
+ok 40 - refuses wrong server version
+  ---
+  duration_ms: 0.2239
+  type: 'test'
+  ...
+# Subtest: refuses host port mismatch
+ok 41 - refuses host port mismatch
+  ---
+  duration_ms: 0.2164
+  type: 'test'
+  ...
+# Subtest: refuses public host binding
+ok 42 - refuses public host binding
+  ---
+  duration_ms: 0.2972
+  type: 'test'
+  ...
+# Subtest: refuses additional public binding
+ok 43 - refuses additional public binding
+  ---
+  duration_ms: 0.2372
+  type: 'test'
+  ...
+# Subtest: refuses persistent volume
+ok 44 - refuses persistent volume
+  ---
+  duration_ms: 0.4452
+  type: 'test'
+  ...
+# Subtest: refuses bind mount
+ok 45 - refuses bind mount
+  ---
+  duration_ms: 0.5237
+  type: 'test'
+  ...
+# Subtest: refuses missing tmpfs
+ok 46 - refuses missing tmpfs
+  ---
+  duration_ms: 0.7239
+  type: 'test'
+  ...
+# Subtest: refuses wrong data directory
+ok 47 - refuses wrong data directory
+  ---
+  duration_ms: 0.2168
+  type: 'test'
+  ...
+# Subtest: refuses wrong PGDATA
+ok 48 - refuses wrong PGDATA
+  ---
+  duration_ms: 1.1005
+  type: 'test'
+  ...
+# Subtest: refuses non-ephemeral container
+ok 49 - refuses non-ephemeral container
+  ---
+  duration_ms: 0.2261
+  type: 'test'
+  ...
+# Subtest: refuses wrong database identity
+ok 50 - refuses wrong database identity
+  ---
+  duration_ms: 0.1696
+  type: 'test'
+  ...
+# Subtest: refuses wrong initialized database
+ok 51 - refuses wrong initialized database
+  ---
+  duration_ms: 0.1393
+  type: 'test'
+  ...
+# Subtest: refuses preexisting relations
+ok 52 - refuses preexisting relations
+  ---
+  duration_ms: 0.1529
+  type: 'test'
+  ...
+# Subtest: refuses wrong role
+ok 53 - refuses wrong role
+  ---
+  duration_ms: 0.1499
+  type: 'test'
+  ...
+# Subtest: refuses stopped container
+ok 54 - refuses stopped container
+  ---
+  duration_ms: 0.1399
+  type: 'test'
+  ...
+# Subtest: refuses wrong fixture identity
+ok 55 - refuses wrong fixture identity
+  ---
+  duration_ms: 0.1371
+  type: 'test'
+  ...
+# Subtest: refuses missing identity
+ok 56 - refuses missing identity
+  ---
+  duration_ms: 0.1285
+  type: 'test'
+  ...
+# Subtest: refuses remote Docker daemon
+ok 57 - refuses remote Docker daemon
+  ---
+  duration_ms: 0.1261
+  type: 'test'
+  ...
+# Subtest: refuses missing Docker endpoint
+ok 58 - refuses missing Docker endpoint
+  ---
+  duration_ms: 0.1184
+  type: 'test'
+  ...
+# Subtest: refuses missing mount inventory
+ok 59 - refuses missing mount inventory
+  ---
+  duration_ms: 0.1309
+  type: 'test'
+  ...
+# Subtest: refuses invalid URL
+ok 60 - refuses invalid URL
+  ---
+  duration_ms: 0.1109
+  type: 'test'
+  ...
+# Subtest: S1-03 refuses other fixture names
+ok 61 - S1-03 refuses other fixture names
+  ---
+  duration_ms: 2.1144
+  type: 'test'
+  ...
+# Subtest: only committed catalog citations render links
+ok 62 - only committed catalog citations render links
+  ---
+  duration_ms: 2.1378
+  type: 'test'
+  ...
+# Subtest: weather source is text only with unit and validity
+ok 63 - weather source is text only with unit and validity
+  ---
+  duration_ms: 0.1915
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 63
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 245.1514

@@ -130,3 +130,7 @@ Scoped S1-04: CT-03 supplies internal purpose-authorized recent USER and derived
 ## S3 offline decision • 2026-12-19
 
 [§12](12_S3_OFFLINE.md) applies only to the approved synthetic profile. A–D govern CT-01/02/05/06/07/09. Preserve §6 precedence and use amendment D for mandatory sources.
+
+## Effective offline S4 overlay
+
+Use the [combined contract approval](../../tasks/S4_DECISION_REGISTER.md#effective-s4-offline-contracts--2026-12-31-143448-ict) and its exact parent and delta for offline S4 only. CT-01/09 introduces shared-version settings with conservative B3 recovery. CT-06/09 permits observer transport of authorized final output with bounded replay and polling fallback. CT-04/05/06/07/08/09 requires independent privacy reconciliation and dispatch containment after rollback. These terms supersede conflicting future proposals only within S4. Existing S1–S3 routes and proofs retain their scope. Implementation and acceptance remain separate.

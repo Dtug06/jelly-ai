@@ -1,0 +1,2 @@
+./backend/src/test/run-s4-existing.ps1 -Units exit 1
+

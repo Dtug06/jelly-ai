@@ -1,0 +1,82 @@
+dialog[data-atlas=book]:has(.reading-pages) {
+  --paper:#faf5e8;
+  --print:#093440;
+  color:var(--print);
+  width:100vw; height:100dvh; max-width:none; max-height:none;
+  padding:0; border:none; border-radius:0; background:transparent;
+  display:flex; flex-direction:column; box-shadow:none;
+}
+dialog[data-atlas=book]:has(.reading-pages):not([open]) {display:none}
+[data-depth=dark] dialog[data-atlas=book]:has(.reading-pages) {
+  --paper:#142e3e; --print:#ecf6eb;
+}
+dialog[data-atlas=book]:has(.reading-pages)::backdrop {background:transparent}
+dialog[data-atlas=book]:has(.reading-pages) > header,
+.reading-pages form,.page-controls {
+  display:flex; gap:10px; justify-content:center; align-items:center;
+  padding:5px 3vw; background:var(--paper); color:var(--print);
+}
+dialog[data-atlas=book] .memory:has(.reading-pages) {
+  display:flex; flex:1; padding:0; min-height:0; color:var(--print);
+}
+.reading-pages {display:flex; flex-direction:column; width:100%; min-height:0}
+.reading-pages input {width:min(44vw,460px); min-width:0}
+.leaves {
+  position:relative; margin:clamp(12px,4vh,48px) auto;
+  width:min(92vw,1080px); flex:1; min-height:240px;
+  border:6px solid #1a5856; border-radius:12px;
+  background:var(--paper); display:grid; grid-template-columns:50% 50%;
+  perspective:1800px; box-shadow:0 6px #b8ac8d,0 12px #184c4e,0 22px 44px #001c2355;
+}
+.leaves section {
+  overflow:auto; white-space:pre-wrap; padding:clamp(22px,4vw,55px);
+  padding-bottom:65px; font:clamp(17px,1.44vw,22px)/1.65 Georgia,serif;
+  background:linear-gradient(270deg,#563a212e,transparent 6%);
+}
+.leaves section:focus {outline-offset:-4px}
+.leaves .facing {background:linear-gradient(90deg,#563a2133,transparent 6%)}
+.leaves section:first-child:before {
+  content:'';position:absolute;top:0;left:1.2%;background:#ad5032;width:15px;height:52px;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);
+}
+.leaves small {font:14px system-ui}
+dialog[data-atlas=book] .leaves h3 {font:normal clamp(26px,2.6vw,40px) Georgia,serif}
+.leaves p:first-letter {float:left;font:3.3em/1 Georgia,serif; margin-right:.16em}
+[data-leaf=drag] {
+  position:absolute;bottom:0;left:0;right:0;height:48px;display:grid;place-items:center;
+  touch-action:none;cursor:grab;user-select:none;background:var(--paper);
+  border-top:1px solid #97795166;font:14px system-ui;
+}
+[data-leaf=curve] {
+  position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left;
+  transform-style:preserve-3d;pointer-events:none;z-index:2
+}
+[data-leaf=curve] i {position:absolute;inset:0 auto 0 0;width:calc(100% / 24 + 1px);transform-origin:left}
+@media(max-width:760px){
+  .leaves {grid-template-columns:100%}
+  .leaves .facing {display:none}
+  .leaves section {padding:30px 32px 65px}
+  .reading-pages form {gap:0}
+  .reading-pages input {flex:1;width:0}
+  dialog[data-atlas=book]:has(.reading-pages) > header {gap:3px}
+  dialog[data-atlas=book]:has(.reading-pages) > header strong {font-size:16px}
+  dialog[data-atlas=book]:has(.reading-pages) > header label {font-size:13px}
+}
+.memory header[hidden], .memory fieldset[hidden] {display:none!important}
+.paper-volume {position:relative}
+.paper-volume summary {cursor:pointer;display:grid;place-items:center;list-style:none}
+.paper-volume label {position:absolute;right:-20px;top:100%;padding:14px;background:var(--paper,#effaf7);color:var(--print,#143440);z-index:4;box-shadow:0 10px 30px #03171844;border-radius:10px;width:175px}
+.leaves .bookmark {position:absolute;width:clamp(46px,6vw,88px);right:-2%;top:-5%;transform:rotate(14deg)}
+.leaves .etch {display:block;margin:2em auto; width:46%;color:#12746f}
+[data-depth=dark] .leaves .etch {color:#93dcd4}
+.leaves section:first-of-type:before {content:'';position:absolute;top:0;left:1.2%;background:#ad5032;width:15px;height:52px;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.leaves section {background-color:var(--paper);background-image:linear-gradient(270deg,#563a212e,transparent 6%),radial-gradient(#9c7a5212 .65px,transparent .8px);background-size:auto,4px 5px}
+.leaves .facing {background-image:linear-gradient(90deg,#563a2133,transparent 6%),radial-gradient(#9c7a5212 .65px,transparent .8px);background-size:auto,4px 5px}
+@media(max-width:760px){
+  .leaves {margin:7vh auto}
+  dialog[data-atlas=book]:has(.reading-pages) > header button {font-size:0;padding:0}
+  dialog[data-atlas=book]:has(.reading-pages) > header button:last-child:before {content:'×';font-size:24px}
+  dialog[data-atlas=book]:has(.reading-pages) > header button span {font-size:22px}
+  .leaves section:first-of-type:before {left:auto;right:10%;height:46px}
+  .leaves .bookmark {right:0;z-index:1}
+}

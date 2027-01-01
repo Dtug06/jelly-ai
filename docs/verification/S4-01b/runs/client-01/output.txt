@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: deliberate send/retry operations preserve exact text and supplied stable IDs
+ok 1 - deliberate send/retry operations preserve exact text and supplied stable IDs
+  ---
+  duration_ms: 1.5382
+  type: 'test'
+  ...
+# Subtest: uncertain submit can repeat same operation, renewing CSRF but never creating new IDs
+ok 2 - uncertain submit can repeat same operation, renewing CSRF but never creating new IDs
+  ---
+  duration_ms: 17.1461
+  type: 'test'
+  ...
+# Subtest: expired session is surfaced and non-success cannot become a successful receipt
+ok 3 - expired session is surfaced and non-success cannot become a successful receipt
+  ---
+  duration_ms: 0.9862
+  type: 'test'
+  ...
+# Subtest: active observation cadence is 1s, transient read backoff caps at5s and terminal stops
+ok 4 - active observation cadence is 1s, transient read backoff caps at5s and terminal stops
+  ---
+  duration_ms: 0.1257
+  type: 'test'
+  ...
+# Subtest: manual retry targets only latest unsuccessful USER turn and is disabled while any attempt active
+ok 5 - manual retry targets only latest unsuccessful USER turn and is disabled while any attempt active
+  ---
+  duration_ms: 0.1871
+  type: 'test'
+  ...
+# Subtest: canonical validation denial is distinct from uncertain delivery
+ok 6 - canonical validation denial is distinct from uncertain delivery
+  ---
+  duration_ms: 0.5213
+  type: 'test'
+  ...
+# Subtest: only committed catalog citations render links
+ok 7 - only committed catalog citations render links
+  ---
+  duration_ms: 1.5609
+  type: 'test'
+  ...
+# Subtest: weather source is text only with unit and validity
+ok 8 - weather source is text only with unit and validity
+  ---
+  duration_ms: 0.1298
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.3181
+

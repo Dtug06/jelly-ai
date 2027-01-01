@@ -23,6 +23,7 @@ public final class OwnerFence {
  }
  void startup(){recovering=true;}
  void verified(){pending.clear();recovering=false;}
+ void requireVerified(){if(recovering)throw new IllegalStateException("FRESHNESS_UNVERIFIED");}
  void arm(UUID owner){pending.add(owner);}
  void clear(UUID owner){pending.remove(owner);}
  public void requireOpen(UUID owner){

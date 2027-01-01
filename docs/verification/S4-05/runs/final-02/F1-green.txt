@@ -1,0 +1,3 @@
+fresh JVM +25h=RPO_BREACH +168h ciphertext=false
+PASS rotation resumed after first verified replacement, interrupted index, orphan, missing/corrupt inventory and damaged ciphertext quarantined
+PASS synthetic custody 12h UTC due, missed and RPO alarms, 168h expiry, old key retained on failure, verified rotation preserves expiry

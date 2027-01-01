@@ -1,0 +1,7 @@
+InvalidArgument: C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s4-existing.ps1:15
+Line |
+  15 |  $settings = @{
+     |  ~~~~~~~~~~~~~~
+     | Cannot create object of type "System.Management.Automation.SwitchParameter". The property 'HOME' was not found
+     | for the 'System.Management.Automation.SwitchParameter' object. There is no settable property available.
+

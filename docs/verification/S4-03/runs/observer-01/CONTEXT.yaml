@@ -1,0 +1,7 @@
+slice: S4-03
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+prior: b87a4bad5182bd4de07c172edfc7fdeb505dc378107e370b842447017b26b1b2
+approved: Sentinel_95bac61002dc819180b528a9670e5d50 parent 66d5b6c2056477c9730dbfcf097568237ba163c5d2c7b222b39b2e61eac3c85a delta d049a75fa60e0e0706ba1ca425a5f9a94aa39ed776a7042bb0b77ae8553333ad
+scope: CT06/09 with CT01/07/08. BUFFERED_VALIDATED committed synthetic output only. No mutation from GET, no changes to gateway, calls or accounting.
+affected: SecurityConfiguration, OwnerFence, ConversationStore, PublishedSources, Atlas browser observer and polling.
+ready: 02 focused green. Observer gap/reconnect before live route, owner/session/epoch denial, terminal semantics, no provider or partial evidence.

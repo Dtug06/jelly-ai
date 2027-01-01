@@ -61,3 +61,59 @@ Supersedes the interim entry above. A–D with B/D amendment implemented for syn
 ## S3 offline F1 correction · 2026-12-28 UTC
 
 Architect requested changes on FINAL-02. [FINAL-03 handoff](verification/S3/runs/offline-implementation/F1-HANDOFF.md) supersedes the prior candidate for review. CT-05 pre-dispatch intent corrected. Independent technical review and full offline regression passed. Architect decision pending. Live NOT_AUTHORIZED, NOT_RELEASED.
+
+## S4 readiness · 2026-12-30
+[U3 READY for scoped TDD](tasks/S4_R0.md) under [Owner decisions](tasks/S4_DECISION_REGISTER.md). Full S4 CONDITIONAL. Execution NOT AUTHORIZED. No Goal, implementation or release. See [manifest](verification/S4-R0/CONTEXT_MANIFEST.yaml). Preserve previous historical dispositions.
+
+## S4-01a execution preflight
+Owner execution authorization is recorded in the active Goal context. First synthetic browser witness prepared but NOT RUN; no behavioral RED or product implementation is claimed. Execution is blocked on verification of a credential-free, provider-egress-denied fixture boundary. See the [preflight handoff](verification/S4-01a/runs/preflight-01/HANDOFF.md). NOT_RELEASED.
+S4-01a follow-up — Offline build passed. Browser target discovery blocked the first assertion. See the superseding execution results in the preflight handoff.
+
+## S4-01a · IN_PROGRESS
+[Midnight component RED and GREEN](verification/S4-01a/runs/preflight-01/HANDOFF.md) supersede the setup blocker. Synthetic fixture only. Integrated profile, remaining 01a checks and review pending. NOT_RELEASED.
+
+S4-01a remains IN_PROGRESS. [HTTP and filter checks](verification/S4-01a/runs/preflight-01/HANDOFF.md) passed for the synthetic profile, session rotation, CSRF and logout. Integrated Atlas preview and independent review remain open. NOT_RELEASED.
+
+S4-01a integrated synthetic Edge journey passed on disposable PostgreSQL 17.7, including persisted conversation return and logout. See [journey evidence](verification/S4-01a/runs/journey-02/output.txt). Atlas visual integration and review remain open.
+
+S4-01a remains IN_PROGRESS. [Journey-02 and empty-history evidence](verification/S4-01a/runs/preflight-01/HANDOFF.md) cover synthetic browser login, persisted turn and logout, followed by component checks for desktop rail geometry and account access with no loaded days. Journey-03 verified empty desktop account access and compact logout against disposable PostgreSQL 17.7. Shell-02 subsequently verified removal of developer diagnostics in the preview component. Visual acceptance, independent review and Owner preview remain open. NOT_RELEASED.
+
+Journey-05 passed the updated integrated preview and second-owner HTTP read denial against synthetic PostgreSQL 17.7. See [01a evidence](verification/S4-01a/runs/preflight-01/HANDOFF.md). IN_PROGRESS, NOT_RELEASED.
+
+S4-01a clock-03 and journey-06 passed with verified account timestamps, speaker placement and the revised composer. [Evidence and limitations](verification/S4-01a/runs/preflight-01/HANDOFF.md). U3 review and Owner preview pending. NOT_RELEASED.
+
+## S4-01b · IN_PROGRESS
+
+[Lost acknowledgement and midnight regression](verification/S4-01b/runs/preflight-01/HANDOFF.md) passed in the synthetic component. Real-02 verified explicit replay after a dropped 201 against disposable PostgreSQL, one persisted attempt and exact settlement of the two offline bulletin calls. Remaining lifecycle and citation checks are open. Integrated U3 review pending. NOT_RELEASED.
+
+S4-01b [cancellation, retry and committed-source checks](verification/S4-01b/runs/preflight-01/HANDOFF.md) passed. Restart-01 verified session expiry and persisted history after restarting the synthetic backend following completion. IN_PROGRESS. NOT_RELEASED.
+
+01b retry-01 passed after guarding duplicate submit and mismatched snapshot IDs. Synthetic 429 coverage only. Proceeding to 01c local search with integrated U3 review still pending. NOT_RELEASED.
+
+## S4-01c · IN_PROGRESS
+
+[Local title search and explicit pagination](verification/S4-01c/runs/preflight-01/HANDOFF.md) passed synthetic browser checks. Opened blocks, visibility controls, overview and integrated privacy checks pending. Legacy GET still exists. NOT_RELEASED.
+
+01c stale-01 passed synthetic opened-block search, source revision mismatch, delayed page after logout, visibility masking, edit conflict and recall-off overview. [Evidence and limitations](verification/S4-01c/runs/preflight-01/HANDOFF.md). Integrated B3 verification pending. NOT_RELEASED.
+
+S4-01c [memory-04](verification/S4-01c/runs/preflight-01/HANDOFF.md) passed disposable PG17.7 save, proxy-observed local search, source-backed overview, Allow, Withdraw and Remove with source history preserved. Forget, history deletion and purge acceptance remain open. IN_PROGRESS, NOT_RELEASED.
+
+S4-01c [purge-02 and uncertain-02](verification/S4-01c/runs/preflight-01/HANDOFF.md) passed synthetic Forget, Delete History and PostgreSQL source purge verification plus simulated expired preview and pending/unknown receipt handling. Integrated U3 review and Owner preview pending. NOT_RELEASED.
+
+## S4-01d · IN_PROGRESS
+
+[Theme, resize and static mascot checks](verification/S4-01d/runs/preflight-01/HANDOFF.md) passed after 01c flags-02. Integrated Atlas parity and independent U3 review pending. NOT_RELEASED.
+
+S4-01a–01d offline [integrated review candidate](verification/S4-01d/runs/review-01/HANDOFF.md). All four targeted component selectors and the disposable PostgreSQL 17.7 journey passed. Visual and accessibility acceptance partial. Independent U3 review PENDING, Owner interactive preview and clearance PENDING. 02 and later gates remain closed. NOT_RELEASED.
+
+Independent Architect U3 implementation review CHANGES REQUIRED (0 BLOCKING, 4 MAJOR) on review-01. [F1–F4 correction evidence](verification/S4-01d/runs/delta/HANDOFF.md). Independent delta review and subsequent Owner interactive preview and clearance required. No S4-02+ work or release.
+
+Architect U3 delta review CHANGES REQUIRED (0 BLOCKING, 1 MAJOR). [F2 deleted-payload correction and receipts](verification/S4-01d/runs/f2-only/HANDOFF.md) ready for independent review. Scoped F3 visual finding closed. Physical and final performance remain partial. Owner preview and 02+ gated.
+
+Owner execution amendment Sentinel_1e217d143ea08191827fbc7cc426b46f consolidates implementation review and interactive acceptance at final. [Renderer lifecycle checkpoint](verification/S4-01d/runs/lifecycle-01/HANDOFF.md) has passing disposal and cold entry assertions, combined timing budget failures retained. [Existing S3 reliability checks](verification/S4-04a/runs/existing-01/HANDOFF.md) 5/5 passed. Await consolidated contract clearance and explicit Owner authority for U5a/U4/U5b. No final S4 acceptance or release.
+
+[Owner contract clearance](tasks/S4_DECISION_REGISTER.md#effective-s4-offline-contracts--2026-12-31-143448-ict) supersedes the preceding pending contract checkpoint for the offline scope only. [Account settings](verification/S4-02/runs/settings-01/HANDOFF.md), [buffered observer](verification/S4-03/runs/observer-01/HANDOFF.md), [worker process loss](verification/S4-04a/runs/process-01/HANDOFF.md), [contained recovery](verification/S4-04b/runs/restore-01/HANDOFF.md) and [Atlas measurements](verification/S4-05/runs/final-01/PERFORMANCE.md) have focused synthetic evidence. No provider-native streaming, operational restoration, live service or release claim. S4-05 verification ongoing. Independent consolidated Architect review and Owner interactive acceptance outstanding.
+
+S4-05 [consolidated offline candidate](verification/S4-05/runs/final-01/REVIEW.md) ready for independent Architect review, then [interactive Owner acceptance](verification/S4-05/runs/final-01/OWNER_PREVIEW.md). [Final Atlas measurements](verification/S4-05/runs/final-01/PERFORMANCE.md) passed the reference callback budgets on index-CsMDyAXb with earlier failures and isolated stalls retained. [Fresh PG17.7 and Edge journey](verification/S4-05/runs/final-01/reef-http-ready.txt) passed. Encrypted recovery remains contained, with dispatch and serving closed. Synthetic evidence only. No self-approval, production custody, operational recovery, release or S5.
+
+S4-05 FINAL-01 received independent CHANGES REQUIRED (0 BLOCKING, 2 MAJOR) via Owner on 2027-01-01 at 16:10 ICT. [FINAL-02 handoff](verification/S4-05/runs/final-02/HANDOFF.md) addresses restart-safe snapshot inventory and nonblocking observer publication, plus [compact controls and measured renderer work](verification/S4-05/runs/final-02/PERFORMANCE.md). Synthetic offline only. Independent delta clearance and [Owner acceptance](verification/S4-05/runs/final-02/OWNER_PREVIEW.md) pending. Recovery stays contained. No S5, live provider, deployment or release.

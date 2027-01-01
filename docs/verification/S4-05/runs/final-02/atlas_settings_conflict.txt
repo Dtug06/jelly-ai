@@ -1,0 +1,17 @@
+TAP version 13
+# PASS DST, stale flags preserved, fresh confirmation only, desktop and compact
+# Subtest: atlas_settings_conflict
+ok 1 - atlas_settings_conflict
+  ---
+  duration_ms: 1382.3979
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1589.6762

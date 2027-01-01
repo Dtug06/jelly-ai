@@ -1,0 +1,19 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_final_boundary exit 0
+TAP version 13
+# PASS expiry during active read, no provisional output, draft, history, owner controls or mutation
+# Subtest: atlas_final_boundary
+ok 1 - atlas_final_boundary
+  ---
+  duration_ms: 2370.9675
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2723.5485
+

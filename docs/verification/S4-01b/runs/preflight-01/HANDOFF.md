@@ -1,0 +1,36 @@
+# S4-01b · IN_PROGRESS
+
+The 01a behavioral prerequisite is covered by clock-03, journey-06, auth-pg-02 (including S102PostgresTest foreign cursor 404), auth-security-02 and supporting runs. Review remains pending at integrated U3. The pre-edit manifest inherits unchanged R0 identities and identifies the 01a changes. No Owner preview or release claimed.
+
+## Lost acknowledgement
+
+Synthetic component, verified localhost marker, one running attempt ending 011, turn 012, message 013. Simulate acceptance with an unreadable 201 JSON body. No real gateway or accounting in this witness. Commands and source/build hashes in sibling run snapshots. Tool output transcribed because the launcher pipeline captured only exit codes. One selected test per run, zero skipped throughout.
+- lost-01 atlas_attempt_replay failed 673.926 ms with posts length 0 expected 1. Setup race, confirmation existed while disabled. Wait for an enabled confirmation.
+- lost-02 behavioral RED 3530.1314 ms ERR_ASSERTION Lost acknowledgement reconciles committed history before deliberate replay. Expected two spaces, Bản tin thử nghiệm, two spaces. Actual undefined. The server had received the exact text once.
+- Minimum change uses refreshAfterPost on uncertain acknowledgement, preserving pending immutable operation for explicit replay. ./backend/src/test/run-s4-component.ps1 -BuildOnly passed tsc and Vite index-DEsz_a1S.css index-C8TNmq7o.js.
+- lost-03 GREEN 1910.8341 ms, pass 1 fail 0. Authorized history visible before replay, first GET snapshot observed, no implicit post, explicit confirmation kept exact body and UUID, reload showed one message with no third POST through the first loaded row.
+- midnight-01 atlas_account_midnight pass 1 fail 0 6129.3296 ms after sharing the component setup and asset server. No further refactor.
+
+Remaining work includes real producer/accounting evidence, concurrent operations, stale response handling, bounded observation after reload, cancellation and retry races, trusted citations and hostile content. Independent review and Owner preview pending. NOT_RELEASED.
+
+## Integrated replay and accounting
+
+One changed closing brace in ConversationPanel had its CRLF normalized after midnight-01. Integrated runs reused the same compiled bundle. The isolated browser discarded the first real POST response after transport returned 201. History reconciled without an implicit send. Deliberate confirmation received 200. Reload retained both messages.
+Real-01 exit 1 after reload was a test oracle error. The legacy attempt charge represents only the first call in AttemptLifecycle.settleOutcome. The deterministic Synthetic bulletin script has one tool proposal and a second model call with fixture results. The single hold covers both. No production accounting change. Real-02 verified exactly one attempt and turn, two messages, one hold, two distinct proofs for ordinals 1 and 2 without review flags, first-call fields equal to the legacy projection, hold and daily usage equal to the sum of both calls with zero outstanding reservation. Exit 0, all stages executed, compact logout and separate owner denial passed. See sibling snapshots and output. No real provider traffic or paid calls. This is a lost acknowledgement after acceptance, not server restart or a cancel race.
+
+## Cancellation, retry, source integrity and restart
+
+Component runs selected atlas_attempt_replay once per run with zero skips. Transcribed tool results below, see sibling snapshots for commands and build hashes.
+- cancel-01 failed 1 ERR_ASSERTION Pending cancellation is announced until the server settles it, expected true actual false 3042.5423 ms. Added attempt-specific cancelling status and guarded inactive or busy cancellation. ./backend/src/test/run-s4-component.ps1 -BuildOnly passed tsc and Vite index-DEsz_a1S.css index-BtpdBRKf.js.
+- cancel-02 pass 1 fail 0 4120.1514 ms. Held a RUNNING poll after reload. Settled cancellation before enabling retry, deliberate retry key distinct from original send, no duplicate USER row. Released the old poll after retry started. No extra history read or old poll by the first retry poll.
+- source-01 completed retry won the cancel race. Verified committed link with noreferrer and noopener and literal hostile user text. ERR_ASSERTION Inconsistent bulletin and weather metadata cannot inherit a catalog link, 1 !== 0, 4401.9817 ms. Tightened nullable fields against SyntheticTools bulletin and weather shapes. Same -BuildOnly command passed index-DEsz_a1S.css index-ue7bfySf.js. Changed-line EOL cleanup only. source-02 passed 1 failed 0 4350.2728 ms. No further refactor.
+- client-01, Node child with cleared environment and scratch home, 8 passed 0 failed 0 skipped, includes existing S3 publication and lifecycle tests. See raw TAP. Prior auth-pg-02 verified the unchanged S102PostgresTest suite including concurrentCancelAndFinishHaveOneTerminalWinnerWithoutQuotaDoubleCharge, concurrentRetryDeduplicatesKeyAndRejectsDifferentKeyAsBusinessBusy and recoveryPreservesEligibleQueueButNeverRedispatchesRunningWork. This is inherited server evidence.
+- restart-01 passed all stages exit 0. Terminated only the fixture-owned Spring child after completion, restarted with same temporary PG and journal, rebound Vite at same loopback origin, reloaded Edge, confirmed expired session, signed back in, verified persisted answer and exact committed source without opening it. Accounting query still observed one attempt and one settled hold. This covers completed restart, not an in-flight process crash. No live endpoints or external citation navigation.
+
+## Mismatched observation, rejection, duplicate send and retry
+
+Transcribed tool results. Each run selected atlas_attempt_replay once, no skips. Sibling snapshot.txt records source and bundle hashes and command. All builds ./backend/src/test/run-s4-component.ps1 -BuildOnly, tsc and Vite passed, CSS index-DEsz_a1S.css.
+- mismatch-01 failed 5182.2934 ms, mismatched terminal snapshot caused 7 reads expected 6. Reject a mismatched attempt ID before interpreting status, use existing backoff. Build index-C-5InQAG.js. mismatch-02 passed the read-count and >=1900ms backoff checks then failed GENERATION_BUSY guidance 6446.3515 ms.
+- reject-01 failed 6562.5399 ms. Aggregated missing guidance for GENERATION_BUSY, IDEMPOTENCY_CONFLICT and RATE_LIMIT. Added fixed messages. Build index-YzxeLZeF.js. reject-02 passed 6586.1769 ms, one post per action and unchanged draft. HTTP 429 is simulated client coverage only. S1-02 quota remains a persisted FAILED attempt.
+- double-01 failed 766.3125 ms, synchronous requestSubmit twice sent 2 requests expected 1. Added synchronous guard before async submission, released in finally. Build index-BWfnDVJ3.js. double-02 passed 6553.5686 ms. No separate refactor.
+- retry-01 passed 6819.5335 ms with existing behavior. 409 INVALID_STATE on first deliberate retry, new ID on next deliberate attempt, truncated 201, same retry body on confirmation, late old GET, mismatched terminal GET and completion winning cancel. Component only. Real-02, restart-01 and 01a auth-pg-02 cover unchanged server behavior. Integrated review remains mandatory. No live or restart-during-active-generation claim.

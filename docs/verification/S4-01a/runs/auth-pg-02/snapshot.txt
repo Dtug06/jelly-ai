@@ -1,0 +1,8 @@
+2026-12-30T14:13:54.5370394Z
+4c233eace1c00fa44c243be546c9befdf9cf8602
+backend/target/s4-pg-02 (168 byte-checked files)
+6707509F7F738FC495C76B389025E43768DA6949F566B9B97112B8D77BC1D5DE C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\run-s4-auth.ps1
+F5961542B736523E3240D71BF4B5B9F72350935555B3F2A412134543D4ED88F6 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\run-s1-04-postgres.ps1
+B5140DF2563A2185636218125F3D9A944EBA52B1A1E1CC5FB136B7B4FC7AF28A C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\java\com\jellyai\S102PostgresTest.java
+36FEA900372528A11A825D52E15DF130CAAD2C75839166DB13B1FE1A4EF586E2 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\s4-pg-02\backend\src\test\java\com\jellyai\SecurityConfigurationTest.java
+./backend/src/test/run-s4-auth.ps1

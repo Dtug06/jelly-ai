@@ -1,0 +1,7 @@
+slice: S4-02
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+prior: a84d64682aa04eda01302c3898b106acc738ff433498877a419a7d3e2f7e1084
+authorization: Sentinel_95bac61002dc819180b528a9670e5d50 subject to Sentinel_1e217d143ea08191827fbc7cc426b46f
+ready: CT01/09 with CT05 and S2 B3 reviewed, approved and verified. Existing V2 columns and receipt tables. No new table needed.
+impact: OwnerMemoryApi, OwnerFence, PrivacyRecovery, PolicyActions, settings, time and weather consumption, Atlas calendar. Shared version with legacy memory flags.
+verification: atlas_settings_conflict, authenticated disposable PG17.7 Edge, B3 crash hooks and fresh recovery, stale races and no-op. No live services.

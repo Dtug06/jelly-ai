@@ -1,0 +1,15 @@
+./backend/src/test/run-s4-auth.ps1 -Smoke S1 exit 0
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"2e5c7afe1ceb75a0687a0c14bec98bd369c2d248a74a1cd41cb09004083328b0","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"f27f9c47-74e3-414e-9a2e-8e48635846d5","state":{"database":"jelly_fixture_d6d1157bad194093888daec196e456d5","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"2e5c7afe1ceb75a0687a0c14bec98bd369c2d248a74a1cd41cb09004083328b0","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"f27f9c47-74e3-414e-9a2e-8e48635846d5","state":{"database":"jelly_fixture_d6d1157bad194093888daec196e456d5","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+S104 fixture bridge PASS action=certify; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+S104 fixture bridge PASS action=enable; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+S1-04 Edge/JVM restart PASS: ordinary A/B sends, real S1-03 block, authenticated follow-ups, actual typed mock units/digest, exact durable lineage and committed history
+S104 fixture bridge PASS action=revoke; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+S104 fixture bridge PASS action=revoke; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+S1-04 independent grant/restart PASS: each revoked lane stays denied after reload; the independently permitted lane survives; mock receives the actual remaining units
+S104 fixture bridge PASS action=disable; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+S104 fixture bridge PASS action=enable; identity, tmpfs, loopback and PostgreSQL17.7 rechecked; no public mutation API
+S1-04 recall-off/retry PASS: mandatory input only, owner history retained, no re-ingest or new Memory call, CURRENT_INPUT-only retry after restart
+S1-04 foreign-principal PASS: owner attempt 404, zero recalled lineage, actual mandatory-only mock response

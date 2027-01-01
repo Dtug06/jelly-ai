@@ -1,0 +1,30 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"643e4297162989eeecfae4becce877f7f16290a247e897e97bfb82cc04cc0ebf","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"50972"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"3d9ad5b7-cc06-48ce-af54-9deaa3743826","state":{"database":"jelly_fixture_2e24de88e18145cb9837e1b3f6f870e7","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS atlas_settings_conflict shared version prevents stale profile overwrite
+PASS profile validation, mixed rejection, no-op, replay, replacement and combined clear
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS Edge profile editor authorized GET/PATCH, SQL timezone roundtrip, anonymous and CSRF denial
+PASS settings changes keep explicit confirmation without auto-send or draft projection
+PASS backend restart, expired session, sign-in, persisted reply, stale source withheld after policy epoch change
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+PASS pending to saved, no implicit detail reads, local search silent at proxy, saved preference with recall off
+PASS authenticated reading return
+PASS verbatim recall-off excerpt, fresh trace and focus return
+PASS explicit allow, effective receipt, fresh block authorization with global recall still off
+PASS explicit withdraw, effective receipt, fresh block authorization with global recall still off
+PASS confirmed remove clears selected result and fresh listing, keeps source history
+PASS Forget effective with source retained and no purge claim
+Post-purge requests containing deleted sentinel: 0
+PASS count query returned turn|attempt|user evidence|settled|hold|balanced day|known|conservative|released 2|2|2|2|2|1|1|1|0
+PASS lost second 201 across privacy actions, zero deleted payload retransmissions, one turn, attempt, USER evidence and balanced terminal accounting outcome per send
+PASS Delete History verified by receipt, purged evidence, empty source content and reload retaining the sibling turn
+PASS Edge login, empty desktop account, persisted turn, authenticated return, verified profile navigation and compact logout
+PASS authenticated missing and foreign purge receipts denied uniformly
+S4 HTTP failed at observer frame count 0
+Exception: C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s1-04-postgres.ps1:75
+Line |
+  75 |          if ($LASTEXITCODE) { throw 'S4 HTTP verification failed' }
+     |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | S4 HTTP verification failed
+

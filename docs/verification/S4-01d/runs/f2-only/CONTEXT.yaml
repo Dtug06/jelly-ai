@@ -1,0 +1,6 @@
+scope: F2 deleted payload only
+authority: Owner relay Sentinel_bff84a546aa88191b36644a85d54db11 2026-12-31 13:25 ICT CHANGES REQUIRED 0 BLOCKING 1 MAJOR
+prior: 93cf6e5caf958c86b0f79e5e45516891e4af867a379211a207e7f64a99407b63
+candidate: e1201c392a185cafb80541de7bee54ab14236256269995ea51fd9a334685c84f
+freshness: 32/32 matched, single active thread at root, no index lock or staged changes
+context: inherit delta/F2.yaml and R0, same HEAD and branch, offline synthetic only

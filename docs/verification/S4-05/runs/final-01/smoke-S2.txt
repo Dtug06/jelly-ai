@@ -1,0 +1,9 @@
+./backend/src/test/run-s4-auth.ps1 -Smoke S2 exit 0
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"89af0677f75dc2f59481df5ec77c0c0bc6001e80e52caea02e80be6d4352699c","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"b13ce377-3e92-4338-a0f0-9a62861a65ca","state":{"database":"jelly_fixture_b537e8e085cd419fa81e68417479fc5d","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"89af0677f75dc2f59481df5ec77c0c0bc6001e80e52caea02e80be6d4352699c","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"b13ce377-3e92-4338-a0f0-9a62861a65ca","state":{"database":"jelly_fixture_b537e8e085cd419fa81e68417479fc5d","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+S206 terminal stale skipped with guidance, original unavailable PASS
+S206 desktop authenticated history / consent / pending / saved / Allow / Withdraw PASS
+S206 narrow revoke / regrant / JVM restart / unaffected sibling PASS
+S206 narrow Remove / Forget / Delete / verified purge / reload PASS

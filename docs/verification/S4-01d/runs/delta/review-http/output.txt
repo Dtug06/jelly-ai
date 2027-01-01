@@ -1,0 +1,21 @@
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"3cc69fb391d2166076cba2935ca6e8eb2f31cde9cf7767e779dabc08876f2c08","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"62495"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"05b4ed95-dfb2-4a69-a128-630524bd66c7","state":{"database":"jelly_fixture_9a65b7d59e7b49799953954c2857b623","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS settings changes keep explicit confirmation without auto-send or draft projection
+PASS recorded authenticated synthetic frames chat 18
+PASS backend restart, expired session, sign-in, persisted reply, stale source withheld after policy epoch change
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+PASS pending to saved, no implicit detail reads, local search silent at proxy, saved preference with recall off
+PASS recorded authenticated synthetic frames book 18
+PASS eight synthetic authenticated Atlas captures and reading return
+PASS verbatim recall-off excerpt, fresh trace and focus return
+PASS explicit allow, effective receipt, fresh block authorization with global recall still off
+PASS explicit withdraw, effective receipt, fresh block authorization with global recall still off
+PASS confirmed remove clears selected result and fresh listing, keeps source history
+PASS Forget effective with source retained and no purge claim
+PASS count query returned turn|attempt|user evidence|settled|hold|balanced day|known|conservative|released 2|2|2|2|2|1|1|1|0
+PASS lost second 201 across privacy actions, deliberate 404 on deleted operation, one turn, attempt, USER evidence and balanced terminal accounting outcome per send
+PASS Delete History verified by receipt, purged evidence, empty source content and reload retaining the sibling turn
+PASS Edge login, empty desktop account, persisted turn, authenticated return, verified profile navigation and compact logout
+PASS separate owner identity, empty history, foreign and unknown attempt 404 with matching no-store errors and distinct request IDs

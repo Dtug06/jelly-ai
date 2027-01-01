@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: atlas_rich_answer
+not ok 1 - atlas_rich_answer
+  ---
+  duration_ms: 1193.5048
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs:1344:1'
+  failureType: 'testCodeFailure'
+  error: 'Compact jump target must stay in dock clear of reading area at 390'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:1382:16
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:92:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:1363:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1521.8466

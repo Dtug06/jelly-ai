@@ -20,11 +20,13 @@ export function sendOperation(text: string, id: string): Operation {
 export function retryOperation(turnId: string, id: string): Operation {
   return Object.freeze({ path: '/api/v1/chat/turns/' + encodeURIComponent(turnId) + '/retry', body: Object.freeze({ retryRequestId: id }) })
 }
-async function protectedPost<T>(operation: Operation, transport: typeof fetch): Promise<T> {
+async function protectedPost<T>(operation: Operation, transport: typeof fetch, authorized?: () => boolean): Promise<T> {
   const csrfResponse = await transport('/api/v1/csrf', { cache: 'no-store' })
   if (csrfResponse.status === 401) throw new SessionExpired('Phiên đã hết hạn.')
   if (!csrfResponse.ok) throw new Error('Không thể xác minh phiên.')
   const csrf = await csrfResponse.json() as { headerName: string; token: string }
+  // Privacy or session invalidation can occur during either CSRF await.
+  if (authorized && !authorized()) throw new Error('Operation revoked')
   const response = await transport(operation.path, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', [csrf.headerName]: csrf.token },
@@ -55,8 +57,8 @@ export function latestRetryable(items: HistoryItem[]): string | null {
   return latest && (latest.attemptStatus === 'FAILED' || latest.attemptStatus === 'CANCELLED') ? latest.turnId : null
 }
 
-export function submitOperation(operation: Operation, transport: typeof fetch = fetch): Promise<Receipt> {
-  return protectedPost<Receipt>(operation, transport)
+export function submitOperation(operation: Operation, transport: typeof fetch = fetch, authorized?: () => boolean): Promise<Receipt> {
+  return protectedPost<Receipt>(operation, transport, authorized)
 }
 export function submitCancellation(attemptId: string, transport: typeof fetch = fetch): Promise<Snapshot> {
   return protectedPost<Snapshot>({ path: '/api/v1/chat/attempts/' + encodeURIComponent(attemptId) + '/cancel', body: {} }, transport)
@@ -67,10 +69,12 @@ export function citation(item: HistoryItem) {
   const value = item.citations[0]
   if (!value || typeof value !== 'object') return null
   const source = value as Record<string, unknown>
-  if (source.sourceId === 'S1' && source.url === 'https://news.example.test/' &&
+  if (source.unit == null && source.validUntil == null &&
+      source.sourceId === 'S1' && source.url === 'https://news.example.test/' &&
       source.title === 'Bulletin' && source.fetchedAt === '2026-12-20T00:05:00Z' && source.publishedAt === '2026-12-20')
     return { href: source.url, label: source.title + ' · ' + source.fetchedAt }
-  if (source.sourceId === 'WX1' && source.url === null && source.unit === '°C' &&
+  if (source.publishedAt == null &&
+      source.sourceId === 'WX1' && source.url === null && source.unit === '°C' &&
       (source.title === 'Weather Hanoi' || source.title === 'Weather Da Nang') &&
       source.fetchedAt === '2026-12-20T00:00:00Z' && source.validUntil === '2026-12-20T01:00:00Z')
     return { href: null, label: source.title + ' · °C · ' + source.fetchedAt + ' – ' + source.validUntil }

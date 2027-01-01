@@ -1,0 +1,18 @@
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Legacy exit 0
+TAP version 13
+# Subtest: synthetic HTTP-backed browser renders send, committed polling, reload, cancel and manual retry
+ok 1 - synthetic HTTP-backed browser renders send, committed polling, reload, cancel and manual retry
+  ---
+  duration_ms: 15285.6055
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15683.6589
+

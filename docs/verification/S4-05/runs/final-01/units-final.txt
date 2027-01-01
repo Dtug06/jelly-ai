@@ -1,0 +1,6 @@
+./backend/src/test/run-s4-existing.ps1 -Units exit 0
+	at com.jellyai.ApiErrorsTest.unexpectedFailureIsSafeAndCorrelatedWithoutSecretDetails(ApiErrorsTest.java:53)
+	at com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)
+	at com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)
+	at com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)
+	at com.jellyai.ApiErrorsTest.schemaAndIntegrityFailuresAreNotRetryable(ApiErrorsTest.java:29)

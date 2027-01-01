@@ -1,0 +1,31 @@
+TAP version 13
+# Dark chat 120 callback gaps ms {"width":1440,"height":844,"dpr":1,"threads":20,"median":18.299999999813735,"p95":23.899999999906868,"max":25.700000000186265,"stalls":0}
+# Subtest: atlas_scene_resume
+not ok 1 - atlas_scene_resume
+  ---
+  duration_ms: 8727.9753
+  type: 'test'
+  location: 'C:\\Users\\Admin\\.codex\\worktrees\\s4-u3-atlas\\jelly-ai\\backend\\src\\test\\s4-u3-browser.test.mjs:997:1'
+  failureType: 'testCodeFailure'
+  error: 'Pressure throttles scenery before input, draws per 20 slow frames: 20'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:1173:14
+    async withEdge (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-edge.mjs:86:5)
+    async TestContext.<anonymous> (file:///C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai/backend/src/test/s4-u3-browser.test.mjs:1030:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9013.951

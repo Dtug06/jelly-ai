@@ -1,0 +1,19 @@
+2026-12-30T17:14:38.1589051Z
+4c233eace1c00fa44c243be546c9befdf9cf8602
+1D11447F8844F4D2C3BB9D46E33220740A1923F95AA241C7F81FBE8D42CE9FA3 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s4-auth.ps1
+9D222349B0E7BCB5FE6DFFEF1020C9E6710946D685512EAFABCC5FFA2A31E020 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s4-component.ps1
+E19735E109DA119AB9E0531DAA360E6479AAD333FB516CEEEC20F0EC23CEE5F9 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-auth-http.mjs
+22694A0A85BEB894781FFBBBAFA53DD25E78DAEBEBED1C022496DB45C33CE0DE C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-edge.mjs
+EF953E38B2FCB343DFC80EDCC59A8A76463ECCF517D74B8454951596B861EC04 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-u3-browser.test.mjs
+AA46310137B251B395C300C8302B25087DAE7E87C58B556C257D93A46B736663 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s1-04-postgres.ps1
+FB11F85AE34005187395FDCEE7E013911E693C447BD1E97D99B02C71D8B3566A C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\atlas-days.css
+71CC660A973E20E238D354401082B28B3B2E183454DAB760AFDABB590D28F74C C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\AtlasDays.tsx
+958F6D5131AB41C9064449A4656FDE8D087DDF5BAC81EF3799E49144A89D0E92 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\conversation.ts
+B4D7ACCDBF4ED65EBEC84297224E39A64EAE8B1EE6BD0EBF1C941183C516394F C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\ConversationPanel.tsx
+5D151F75CEA2BF4933DD102A5D9F309C48B139C867E9CFAD5ED01D0450C85F4E C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\main.tsx
+5B9011408D0586DBF2A612E6B9EAF7C2E2887E8BBF229A76D42635E940622185 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\memory.css
+CD7F6BFF1F3C4FEF9D3F9421E83887D497038FDC2B32C443F973D9280D7387FF C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\MemoryPanel.tsx
+44055EF6E7F88979D42CFE8393C2696DCA7E080683E7B982553FC4E619CA5603 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\index-0dHpoM6z.css
+51326A9D72E354598215C79AF7F7C08DFEFC6B9C87D57659B1B235BC03A2F032 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\index-BOSrb29P.js
+296C4017C8D61A660904F4D5165CE7093D683ED58150BC9FB2922655181F9B04 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\index.html
+./backend/src/test/run-s4-component.ps1 -ReuseBuild

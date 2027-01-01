@@ -1,0 +1,29 @@
+2026-12-30T18:28:07.2204385Z
+4c233eace1c00fa44c243be546c9befdf9cf8602
+1D11447F8844F4D2C3BB9D46E33220740A1923F95AA241C7F81FBE8D42CE9FA3 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s4-auth.ps1
+E813EDBA764744564C1133829FF8E9A2E757E066EFE5E2C4DAC870A5D3145EB4 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s4-component.ps1
+5B7A372EEFDF2F74729BE37DA48FAEAC3400AAA5239221CAA8293C405E2CC16D C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-auth-http.mjs
+65117D68F8C96020A4223CDAD376BB7E22D348181D3CE7D55AFD8C37295505E0 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-edge.mjs
+A66679D7474D348A71EB84092C19BC0F9C6C91109EF576E266C0424CF883F5DE C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\s4-u3-browser.test.mjs
+AA46310137B251B395C300C8302B25087DAE7E87C58B556C257D93A46B736663 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\src\test\run-s1-04-postgres.ps1
+039E4F13DE2C79B9DBE9456B5F99ED163E8E85248047A4147593DDE003957794 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\atlas-dark.webp
+440A05BF0656B56C75D8EF7FF048E4F1103F9758B54CF62AA8C5114E30565C76 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\atlas-days.css
+BBE1A66BF8D559F4A73A21C0CF8D21390E8F3580203BE12D5EADB90F1770B746 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\atlas-light.webp
+9AA478D21B952F7A14442BFF9EC6E8AD9B46E6A5264598FA7DB5905A326920B8 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\AtlasDays.tsx
+8CE3D25ED8D83297FB1356A228788979C71C68AD678365883043C07F7D749C2E C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\AtlasJelly.tsx
+35763A6E2F709B882033C38F35F107A84EF36B6634ED36C9E0F4500C2A0AAB90 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\AtlasOcean.tsx
+79A5FBCA232D5200A9FA9DC09B8BA8C5A1B492B4CB26C43FB226A5CA7E0A425A C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\atlasProfile.ts
+735FBD1E63FB42C16F4992E09F38B8D712B028EA5FF221CCCBF6E2C0234C7A7F C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\calmRenderer.d.ts
+FD7B1A5CEBE15DB4E723FA526D1B80B4CC1479C746E80EB617D7533C911295D9 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\calmRenderer.js
+CDDBBF912E9BCA7E76B3F6C2743337C7DB5DFAFA18B9909D558A0C2644A2AC51 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\conversation.ts
+5EF067D0E2B27D47BBF656E9C1750D6939970454673B89CB1C6F086C459CFCC0 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\ConversationPanel.tsx
+9EB1393B98C131DBEAD86A23D9CDF603512F27CA84CAA5E7CD47EBE3DEF13AFD C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\main.tsx
+5B9011408D0586DBF2A612E6B9EAF7C2E2887E8BBF229A76D42635E940622185 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\memory.css
+461886CE7C4E1C0CBC5EDA7529BB723723DD5BB11755CD4F91772F062CEFB652 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\MemoryPanel.tsx
+B038B45E195380C3871257EC5005046F20D3D3A54465A7C085A3A57973FA864D C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\src\memorySearch.tsx
+039E4F13DE2C79B9DBE9456B5F99ED163E8E85248047A4147593DDE003957794 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\atlas-dark-COFHQdTW.webp
+BBE1A66BF8D559F4A73A21C0CF8D21390E8F3580203BE12D5EADB90F1770B746 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\atlas-light-7D_PqS5h.webp
+FFB9DA0AC0ADC51450FDF41A42F6FD769EB3F76770D513C136230FA20CDAA6C9 C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\index-DQJfK6mY.js
+CADFBB881FAFC407A2FD77A5F0D0F42E6EDC96C6810960823E35B690F0164A4C C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\assets\index-DS2YCafZ.css
+6F5A337B78C86C77CA1876C4B55D9537240027C0461BB78F8AB98922C13B260D C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\frontend\dist\index.html
+./backend/src/test/run-s4-component.ps1 -ReuseBuild -Case atlas_account_midnight

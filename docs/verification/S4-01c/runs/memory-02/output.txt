@@ -1,0 +1,4 @@
+exit=1
+Transcribed fixture 06ade4ee-9343-4479-8808-d0ffa52e7850 container 2a22cdbec84bb0bb2e63b39ef490efafb8b1bd7814f4ebe9a8191966f8149be1 127.0.0.1:65148 PG170007 tmpfs 256m no mounts autoRemove 0 relations
+PASS profile, session and CSRF, restart, dropped 201 and deliberate 200 with single settlement
+S4 HTTP failed at no automatic document reads after save

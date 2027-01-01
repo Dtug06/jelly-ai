@@ -1,0 +1,5 @@
+S4RestartOnceTest atlas_restart_once tests=1 failures=0 errors=0 skipped=0 seconds=5.738
+S3RecoveryTest expiredLeaseIsNeverReplayed tests=1 failures=0 errors=0 skipped=0 seconds=6.373
+S3SettlementTest recoverTwoCrossings tests=1 failures=0 errors=0 skipped=0 seconds=4.651
+S3HoldTest cancelBeforeIntentReleasesOnce tests=1 failures=0 errors=0 skipped=0 seconds=5.292
+S3ProofTest lateProofMustMatchCommittedEnvelope tests=1 failures=0 errors=0 skipped=0 seconds=5.369

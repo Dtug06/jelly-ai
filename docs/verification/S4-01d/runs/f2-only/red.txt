@@ -1,0 +1,16 @@
+Fixture 2a3478da-d199-47f6-bb8a-281ef01a3267 PostgreSQL 17.7 tmpfs loopback exit 1
+PASS dedicated synthetic profile Asia/Ho_Chi_Minh vi-VN
+PASS session rotation, old session denial, CSRF rejection, owner, no-store history and logout
+PASS settings changes keep explicit confirmation without auto-send or draft projection
+PASS backend restart, expired session, sign-in, persisted reply, stale source withheld after policy epoch change
+PASS dropped 201, deliberate 200 replay, one persisted turn and attempt, two messages, one known usage settlement
+PASS pending to saved, no implicit detail reads, local search silent at proxy, saved preference with recall off
+PASS authenticated reading return
+PASS verbatim recall-off excerpt, fresh trace and focus return
+PASS explicit allow, effective receipt, fresh block authorization with global recall still off
+PASS explicit withdraw, effective receipt, fresh block authorization with global recall still off
+PASS confirmed remove clears selected result and fresh listing, keeps source history
+PASS Forget effective with source retained and no purge claim
+Post-purge requests containing deleted sentinel: 1
+S4 HTTP failed at purged operation cannot resurrect content
+

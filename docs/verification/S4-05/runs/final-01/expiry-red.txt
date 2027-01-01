@@ -1,0 +1,4 @@
+./backend/src/test/run-s4-custody.ps1 exit 1
+Exception in thread "main" java.lang.AssertionError: 168h must remove expired managed ciphertext while retaining the next recovery point
+	at SnapshotRotationTest.main(SnapshotRotationTest.java:23)
+

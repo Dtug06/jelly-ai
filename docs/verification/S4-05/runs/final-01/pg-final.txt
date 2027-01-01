@@ -1,0 +1,41 @@
+./backend/src/test/run-s4-existing.ps1 -Regression exit 1
+Isolated fixture AtomicLineageTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"0fd0f9437135b1c9a548cd8cbe639ccbb04ef96a8d3716de11c2a989e1a7ca08","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"63468"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"d4dd7014-9689-4200-9bc3-b5366fb29e8f","state":{"database":"jelly_fixture_c7877097df6d4a98a7ad30ea3db3465a","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Isolated fixture CancelledUpgradeTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"b2d12228e4ab0be06cd8eb341b9b548a697a3022dcc0886385a0f86d23928f02","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"64847"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"162a7447-7d01-4db7-a386-fbd7fcb95c60","state":{"database":"jelly_fixture_4733f512b890432b9a7cbf7236ad0d97","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Isolated fixture DerivedSupportTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"a8064b463c824ff17be0d6601ce0c17e058a2722b81bef3bc81cafc0cce83b75","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"60502"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"db761df5-ec37-45a5-8db3-4b3324d69fdc","state":{"database":"jelly_fixture_02a2063aa1c4449b9442beb45af6eb95","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Isolated fixture EnrolledStoreTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"38fb2996ecd655c4fad6e08ac410c210b1f6e51bb284e0ea9c8770d66a629f6b","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"53381"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"747209df-dad2-4e48-8bcc-d4521196b9e5","state":{"database":"jelly_fixture_4fbf644640b946c59381482219770eec","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Isolated fixture ExplicitMemoryTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"ec69cd35d59ef4f9e22e883207cc59f379f300388e9dc9933254e7760a6f6cb4","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"57580"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"d3946aa0-269d-4848-8a48-7dd46e4bc6a7","state":{"database":"jelly_fixture_e7907c8f47a94cf3b4b62b62e5c80627","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Isolated fixture OwnerReferenceChainTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"6c631650e7507b009155a3c72cb63fe09b652a72576425114419f344b1483318","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"62116"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"2874a04d-b9fd-4fb9-adf3-30b2cbe5ab51","state":{"database":"jelly_fixture_0b458bbc8baf4dbda9796105ff1803c5","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Isolated fixture PolicyConsentTest
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"cb0b31bde4e89d2462d6fcf6096488aa0bc3be06cbe58c14b8555244d6b1473f","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"56027"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"e5a96f1f-58ef-4837-a8ce-d6a83e51a670","state":{"database":"jelly_fixture_9635cf29d0e6451482073dc820870c29","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+	at com.jellyai.PolicyConsentTest$RestartRead.main(PolicyConsentTest.java:294)
+[ERROR] Tests run: 21, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 19.89 s <<< FAILURE! -- in com.jellyai.PolicyConsentTest
+[ERROR] com.jellyai.PolicyConsentTest.replayCannotRestoreRevokedUse -- Time elapsed: 1.096 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Clean JVM must see revoked scope and retained history ==> expected: <0> but was: <1>
+	at com.jellyai.PolicyConsentTest.replayCannotRestoreRevokedUse(PolicyConsentTest.java:274)
+[ERROR] Failures: 
+[ERROR]   PolicyConsentTest.replayCannotRestoreRevokedUse:274 Clean JVM must see revoked scope and retained history ==> expected: <0> but was: <1>
+[ERROR] Tests run: 21, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.6.1:test (default-test) on project jelly-ai-backend: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\Admin\.codex\worktrees\s4-u3-atlas\jelly-ai\backend\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

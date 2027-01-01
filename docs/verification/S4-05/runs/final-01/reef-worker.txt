@@ -1,0 +1,24 @@
+./backend/src/test/run-s4-cold.ps1 exit 0
+TAP version 13
+# {"live":2,"preparation":[879,16.7,18.6,225.5,2],"width":1440,"theme":"dark","colors":[17.11,12.2],"clears":219,"gaps":[439,16.6,18.4,20.6,0],"draw":[219,0.8,2.3,3.1,0],"book":[214,16.7,18.1,19.2,0],"latency":{"type":763,"send":130,"book":32,"reopen":42},"resources":[1,520200,333,10781011,2739],"rebuilt":0,"warm":[82,16.9,18.2,20,0],"cold":{"filters":[],"frames":[],"peakDraw":2.8999999999068677},"pixels":{"1221x844":"025dea641f1d00e136e489cadd604c49a468fde46c6d93f4639a829eed7fa5b1"}}
+# {"live":1,"preparation":[901,16.7,19.6,219.9,1],"width":1440,"theme":"light","colors":[10.87,9.77],"clears":221,"gaps":[441,16.7,19,22.3,0],"draw":[221,0.6,1.6,2.1,0],"book":[219,16.7,19.6,29.5,0],"latency":{"switch":260,"type":805,"send":170,"book":46,"reopen":35},"resources":[1,520200,338,4128670,2739],"rebuilt":0,"warm":[82,16.7,20.7,25.7,0],"cold":{"filters":[],"frames":[],"peakDraw":4.100000000093132},"pixels":{"1221x844":"858095b5e7c79e5d6e86657226bf23ab712f8d392d09aa23eb1cf495ef431f51","1440x844":"fab8b0a0c4e51b4336047b7b161a8e660c3a41336e4609b29a334e71a6d0a245"}}
+# {"live":1,"preparation":[859,16.7,17.9,124.1,2],"width":390,"theme":"dark","colors":[17.11,12.2],"clears":217,"gaps":[435,16.7,17.7,18.8,0],"draw":[217,1,2.3,2.8,0],"book":[216,16.7,18,18.8,0],"latency":{"switch":103,"type":725,"send":140,"book":49,"reopen":35},"resources":[1,316500,346,18406356,0],"rebuilt":0,"warm":[82,16.6,17.6,18.6,0],"cold":{"filters":[],"frames":[],"peakDraw":2.5},"pixels":{"375x844":"e660929cab3d1e90a5178a36fcda21e36a8bedd58ff241598d9426d188a11983"}}
+# {"live":1,"preparation":[862,16.7,18,22.5,0],"width":390,"theme":"light","colors":[10.87,9.77],"clears":217,"gaps":[434,16.7,17.9,18.7,0],"draw":[217,0.6,1.4,1.8,0],"book":[215,16.7,18,19.3,0],"latency":{"switch":40,"type":716,"send":138,"book":37,"reopen":56},"resources":[1,316500,351,20782061,0],"rebuilt":0,"warm":[84,16.5,18.3,22.5,0],"cold":{"filters":[],"frames":[],"peakDraw":2.4000000001396984},"pixels":{"375x844":"c10488cc28ed3fae4b06e973bb553664bc4e82eb31570f052d51a2cebf62a758","390x844":"6ccea24e54e5c14ffc9e06c33a0dcf5c5f6832615cd6d50a0be26f1c2bf998b3"}}
+# {"countBefore":1,"lost":0,"restored":1,"hidden":0}
+# PASS hidden stop, visible resume, four deliberate sends
+# Subtest: combined Atlas workload
+ok 1 - combined Atlas workload
+  ---
+  duration_ms: 62246.1928
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62670.8661
+

@@ -1,0 +1,4 @@
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+authority: S4_R0, S4_DECISION_REGISTER amendments Sentinel_1e217d143ea08191827fbc7cc426b46f and Sentinel_95bac61002dc819180b528a9670e5d50
+scope: CT06/07/08/09, S3 Offline12 durable handoff, observer only. Existing-01 restart and stream-json auth pass.
+ready: disposable PG17.7, isolated child only, no other service, real process exit between durable crossing and completion. Assert no replay, released hold and one conservative charge.

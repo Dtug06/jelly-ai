@@ -1,0 +1,4 @@
+baseline: 4c233eace1c00fa44c243be546c9befdf9cf8602
+prior: 87d66c5ae1436e62a1cd5192aadaf518a9f7c08bfcb83ad8cf08fb5737e95f7f
+scope: R0 05 P0, all prior S4 selectors, S1-S3 boundaries, contract deltas approved Sentinel_95bac61002dc819180b528a9670e5d50
+ready: contained drill only, no production custody or opening. Preserve per-class fixture guards. Final candidate review pending.

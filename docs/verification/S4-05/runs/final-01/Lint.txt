@@ -1,0 +1,6 @@
+./backend/src/test/run-s4-component.ps1 -Lint exit 0
+
+> jelly-ai-frontend@0.0.1 lint
+> eslint .
+
+

@@ -1,0 +1,7 @@
+./backend/src/test/run-s4-auth.ps1 -Smoke S3 exit 0
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"55ab3056af16ea51c3a547bfe81d64ae9648cbc1dae79c3574bdf08f639e36e5","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"d65a032c-1425-4914-bb17-7e634f72c509","state":{"database":"jelly_fixture_80dcdbba239a484da04bde159efa9af0","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+Fixture safety PASS: inspected PostgreSQL 17.7 image, loopback port, tmpfs, identity and empty database
+Fixture metadata: {"containerId":"55ab3056af16ea51c3a547bfe81d64ae9648cbc1dae79c3574bdf08f639e36e5","image":"postgres:17.7","imageId":"sha256:2006493727bd5277eece187319af1ef82b4cf82cf4fc1ed00da0775b646ac2a4","bindings":{"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55441"}]},"tmpfs":{"/var/lib/postgresql/data":"rw,size=256m"},"mounts":[],"autoRemove":true,"fixtureId":"d65a032c-1425-4914-bb17-7e634f72c509","state":{"database":"jelly_fixture_80dcdbba239a484da04bde159efa9af0","user":"postgres","version":"170007","dataDirectory":"/var/lib/postgresql/data","relations":0}}
+S3 delete, verified source purge and reload PASS
+S3 actual mock Edge history, polling, reload, cancel, CSRF and no-store PASS

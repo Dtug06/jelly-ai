@@ -1,0 +1,983 @@
+{
+  "task": {
+    "id": "S4-R0",
+    "title": "U3 readiness only",
+    "implementation": "READY",
+    "owner_review": "NOT_REQUESTED",
+    "release": "NOT_RELEASED",
+    "spec_path": "docs/tasks/S4_R0.md"
+  },
+  "repository": {
+    "root_identity": "C:/Users/Admin/.codex/worktrees/s4-u3-atlas/jelly-ai",
+    "branch": "codex/s4-u3-atlas",
+    "head": "4c233eace1c00fa44c243be546c9befdf9cf8602"
+  },
+  "working_tree": {
+    "captured_utc": "2026-12-30T13:00:27.303Z",
+    "staged_ref": "none",
+    "unstaged_ref": "docs/IMPLEMENTATION_STATUS.md",
+    "untracked_ref": [
+      "docs/tasks/S4_DECISION_REGISTER.md",
+      "docs/tasks/S4_R0.md",
+      "docs/verification/S4-R0/OWNER.txt",
+      "docs/verification/S4-R0/CONTEXT_MANIFEST.yaml"
+    ],
+    "snapshot_ref": "HEAD plus named documents. Self excluded from digest. External R0 packet seals manifest."
+  },
+  "specification": {
+    "revision": "v0.2 scoped",
+    "canonical_index": "docs/specs/jelly_ai_design_v02/00_README.md"
+  },
+  "authoritative_sources": [
+    {
+      "path": "AGENTS.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "e4d04ce9ee4e1b48383a45de2e5b0a6cfce5195fc893c429db4e3478759da72f",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/pom.xml",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "0e391f5ff0da1281e0afdbe0dacf4e0c7ef18bc798025c9aebd6a7693a53e4b0",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/ConversationApi.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "1e10e8aedea5ec1ebcfd45c406b3045b2c6c5fe1c757ac72436b2553dd514764",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/MemoryJobApi.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "182285f168bdde3024480215d4d338783a83a1ab16e5440d78020aa34ecf7345",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/MemorySettingsApi.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "7a3a3ffbbcc3437df6545c64cbfbe90adc96533e829a61c3053f6376c54ddc89",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/OwnerApi.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ef2a6fc4f5895334d98e58258590de8ef3afe2eb858c7edd29d9b5a87b538d07",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/SecurityConfiguration.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "c624372edd858ab22b3bd786a27489c5c49f0fc26559db3d752e15794057bcc0",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/Accounts.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "3028c0910e7b5960bf79cdd4412d6bf7f4e4c9f14cc959c33d75be1a64169b38",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/OwnerFence.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "da1eec0b1b9089150901b6d9a8875e22bdf6c533869f0a1356701fddf2648123",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/OwnerMemoryApi.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "59a1c1b26cb7571d71ee8ee728619652ba54ca2a4079fb2284f9c868b657ee5f",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/OwnerPolicies.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "1a22e843c6d8ea85d19d3314ba8ca3fa7bf325cb497798d00e0691bfb2f86363",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/PolicyActions.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "3518fa6f630c65f44f6b551df907efd8eef1b8c7b92197337d93f210930438f2",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/PrivacyJournal.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "04db545d3c41fb7bf61f2341ccf148013b1f5777666f342b556da047d9f336a9",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/PrivacyRecovery.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "9363f3e650f965f18a34f313d81fb3d29beddd9b4338c95c1ce674b9f6cd45a5",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/account/PrivacyStartup.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5bcc48173ce846b49aaf2ef105699fe8ae53d299d3ddb8f99e47ae6edc9f7fd6",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/AttemptLifecycle.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ec2be339e1c4e645b9256c1c7206301ecc828b8a7150ab3b78649bfc53291ed5",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationBodies.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "8fa688b6452375e26e363b8edd1f7b485092ab639dfb9d3e8dff8ecbdc62a7cb",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationFault.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "a3ee8cb1f8733075672fc0d3accfa25da4c0b0234cc66281f6545907123487f9",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationStore.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "53dbcbae2a14892bb23b647f46a2d368387e773d2425420f5ef1f5ee7993f150",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/ConversationWorker.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "700659a6e68a7d7d5cb7b34ae6871b6767352aa7fd1bd08b3f5ff7833462bff7",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/FixtureReader.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "35761685c5496fa1187c45ce485dafcc1dbfd8390795bbce319adba6c52d396a",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/OfflineLoop.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "04dc9ca3eddb6b49266e4d628e5b69d94ea7ad13f8aa9b44b6eeba7600649a30",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/PublishedSources.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "dd2861555978ec8e809a35e4a0e5f3b2e3847a8d439d802c11db84df6482f7a2",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/RecallBindings.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f8cedfa368ea0c2cb4cdfd23426e283615cdcf8f3a8350c35076e2aa25cf6297",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/RoundBindings.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5d625adac3d967ae0cdaf822ba0e956d834ea4e2dc6a2292c1eb57b4946b8192",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/SyntheticTools.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "da6f36aff7c591e53cda3ded03d778aa0583ff42393bb21b0fc3fcdad08e9f6d",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/conversation/Timelines.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "d7c1853132fca84d7c4472f4a7b6702e51992564cc63321375d1d09c79af3b4e",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/MemoryGateway.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "e38a3263a1c47d7cc4bdbc695a687f73737f1a3c04442ac53f1596442279b40a",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/ModelGateway.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "1775fcac45e68122143fc0653d39e3ba4bfdc4226cdd73c6010d144cb11794b0",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/OfflineGateway.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "57cf2b1a38d40bb25db9d08a518fe3bcb565c47c59093c2c17da66b859cb5dbe",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/java/com/jellyai/gateway/OfflineMemory.java",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "4c23738bd0c033b897ebb354683f98b5a53ee51b2178ec6507acfad77f5eee48",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V10__synthesis_support.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "6c7d65a622c2254627ab3a6bb295df8922a3e8a0adf47e8cea2f961119ae4f48",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V11__dated_observations.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "abb4400908ea034d23eb2160c9631d10e93e020142f41daab72a7d039ed7c202",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V12__manual_evidence.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "0a3c7b237852ceb5aaa1e28941af0cbc29a6be96abcaaa8c8e385240e5f26b35",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V13__explicit_work.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "8060a8b5097e941ab062e7f42e14f779a1c90cd675335b90775001edf35bbe8f",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V14__separate_explicit_jobs.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "3305d45cca94c3e4ee0a01b22d242641f167ea0c8f99c50d20353e0dc7460c7d",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V15__privacy_receipts.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ee1219ff3bfde63b1fbb7fc4eaa3555a413a59101166d01e67df047b6c78ee09",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V16__privacy_outputs.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "587f25f8440879f1733c7b3f3c0f4bbcd03c28d18d7a88984c9480ba92132863",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V17__block_recall.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ec79b33d06fb73419260c5081c6e3cabf268478950d480e91f1dbcf3cde4763f",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V18__offline_chat_hold.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5d796feeacb5e99626ddb9687f1eab6f0a0815bbeef32af335a60df952de6225",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V19__close_queued_chat_hold.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "2375b44af5d70a60fe09cd90fbbe23ce0ed74b47a64a5b82fff4de71cddbc904",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__owner_timeline.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "1006e47167a78f20e9fd1e2c9d0ca084a51fe5adbdf42ddcc281045f46210daf",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V20__close_before_first_intent.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "c1e64ef9cec335f71b34164d2e63dc0ac0d8ac8e432bfd377432e75511a6981c",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V21__offline_call_intent.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "e4727a0c16a01e8533cf2b3a89cd3bfdde24b8ba03dbaa8960321c79d51f40f0",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V22__offline_handoff.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "6a1fc772c289053173ed7261568364592686a9e171c9b1e73f293f7e69770961",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V23__observed_output.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "36a1e1671fda8420f8c091454f93583c5b5aa5591b61abd18b6edd11d938cd34",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V24__retain_oversized_observation.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f389f2aeff764ec6e419f4231ee08acb796c5980a763acb8ec46ddca091cf0b1",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V25__offline_tool_results.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "32c4c97279d9bf08ac87ba29d8fe824853e0598b0dd1fc907d8c9fa3eb6f915f",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V26__offline_round.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "189429e9c60a9069110991aff420036899b8a226dbb0598c00384d5cd6b56f3e",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V27__offline_source_registration.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "b0abca18cf1c39ce76c77bda169070bcd4f09ba6a664d31d4cd91c57714b1b11",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V28__published_source.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f74127075dd82d873abfe3dc89398f0b60983780ac437cb097e31cdb077fde60",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V29__offline_tool_intent.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "e8090fbd3ce8be4688c0369e99487370516c1f70ad452998f44233c8e421a4cd",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__synthetic_conversation.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "51b0fb91ced0f863a3fcb9d1893c837a729eefc3920717804f6f0dbc953983fd",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__grounded_memory.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "0d9f5bdb9727508e53cc2fefbaf5718da18b737bf9aa2e2a7901b6b405c68eef",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__authorized_recall.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "9ce5c569a4beb6d7dae432974a915c3b93d524894b92d5143ad8e9fd4c2e2f59",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__durable_policy.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5a2603eb0aab896698606154289e1e963625c7640ec090442a2d0f90134dc96e",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__direct_support.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "31b334c15ecdce63f2c1c3bf3f4b9b97d4004da99e79276d71296872ae085634",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__structural_plans.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "1ab4198ead11cc5252c7516507c7170685ec91808b66df859cb75f001be15a5e",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__attempt_support.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "afea4011d7263e53868640d3823271d93f6ee2945708034c224dbd9396e6ce68",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__origin_idempotency.sql",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f6c96d69986124cba7711a5b1b68f51a81578075ce4f0ef670181033f7cc5a87",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/test/conversation-client.test.mjs",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "4a87655a5d4217096fc48a72a21aaf1c7fb6bb967adc92d3a014f669ca3808fc",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/test/run-s1-04-postgres.ps1",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "8336c822053db71c6463fcb9ede5f6c7348fffb6b257ca686d224ab54fee5319",
+      "locator": "whole file"
+    },
+    {
+      "path": "backend/src/test/s1-02-client-browser.test.mjs",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f59e8daf1f7f6f4caf3b10eab121c0fc76ad5aed402dccb69a6c94e92fa4e463",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_STATUS.md",
+      "subject": "status only",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "d198efd67483158a06730d22f846514e1b639f74af93edf2a16bbfc0d484030b",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/AGENT_WALKTHROUGH.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "d2d048d93ab7486814f29c0f051196616b79d7924224b2ab9ccfa66302d8d96a",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/CONTEXT_GUIDE.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "e750fae6ebd335b729b4ca04075eb875d15bef28bc65079da37fad4b2223e598",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/DEVELOPMENT_WORKFLOW.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5b335ad915d0fd3ca74a70e8d05c60db82a692928c93e7fad0766ae6a3b79c65",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/ENGINEERING_STANDARDS.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ca607ad2f48d0607a918bc4f375d310f0ffc2cc0796b9a12e1ec42138706ed50",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/SPECIFICATION_ENGINEERING.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "22be7a39007c7c856fdde16cfc728f8a7e7c60973abc8fcfa68fce6fae60caed",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/TDD_WORKFLOW.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "6cbf4d58bfbceaccd482df56dd19dbde9f4694ea4d5a5b05970bc6c21c686f60",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/TEST_STRATEGY.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "2b483ae2f8cc9c016c7caa49cd566c4b51a4c34c5e482ba516b9a2d69747ec3f",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/templates/CHANGE_IMPACT.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "90e00849e5980e4386008f157a949de6e7a894e3e5c775b4c17ae5750e4bc251",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/templates/CONTEXT_MANIFEST.yaml",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "c5023c5cf122526f9d3e26a1b55a2354756f25f7787fb19da7839ad3b5929026",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/templates/HANDOFF.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "1494a0ab059cf34163de4eeeb87ae11025c14ecdb46d34efd459149b1dfb3f80",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/engineering/templates/TDD_INCREMENT.md",
+      "subject": "workflow",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f3151fffe8d6fc2a622f2fcf37bcebe70e3136ea4035be5aeedc58e0165111f8",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/00_README.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5d746052457b57ac94d5cf9a65b62424451e6e7988cc2d587cc2c9ad2ca6b1d4",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/01_PRODUCT_FOUNDATION.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ad0a40981a07ab557195389b15997a04ecc4f945626834cea0661c9038b43cd5",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/02_CHARACTER_BEHAVIOR.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ce011ad06b723e310cda9801065c7874ae46a3c62d4b2634df0d29c2db940bbc",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/03_DOMAIN_MODEL.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "6a86cdd170a6b687c521294f1f57fce7f62b393c86ef27770c82cacba87a6a05",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/04_SYSTEM_ARCHITECTURE.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "75de1b917eaefdb83a81b34f5c7f8d74efd5b5b96bf952209f91b5a1e5ef34b4",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/05_MEMORY_ARCHITECTURE.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "27cf470536cb12123f93aa3a48ff0462b73a76b2d090cc57face0b68711ed514",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/06_CONTEXT_ENGINEERING.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "78042c11f0621f73b53f66fd301518cbc4b5f186d48d73b8877072e17a983941",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/07_DATA_ARCHITECTURE.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "9bbbe740bacf4ecb088c947ce856cdea15307a46348b62fbe9b110ab6546e8bf",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/08_API_TOOL_CONTRACTS.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f1ffc1263a66abaf3a608f591c1e2ef17bb8ec962513b6f59826f32254b365d6",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/09_SECURITY_RELIABILITY.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "59e4e4696a8da3ba7811e6a595167e0d6f136592cd9713893b263e3b20a91b60",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/10_IMPLEMENTATION_PREPARATION.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "11446dbfa4b3f38a7ea222ccbe12102ecd78e6fea63a8ac5d9d2b522446d9144",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/11_S2_MEMORY_INTEGRITY.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "43521e1eceb2825d9e0c3de4538213442bc7b201d86fe5f1152f36d5370f4c10",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/specs/jelly_ai_design_v02/12_S3_OFFLINE.md",
+      "subject": "canonical within effective approvals",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "85bb8ecfb592f4427d6a0f55f0c195755cbb852540ae257e36432802b3b59427",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S1-03_DECISION_PACKET.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f30b5532ebc54ede55f0c9b64367a36871dceebccd5631927e0ac000d9c27400",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S1-04_RECALL_DECISION_PACKET.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "e3fdadafb010d2ded73c85723d0dec32a656086b40c55fda39fa99379bf0da24",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S1_DECISION_REGISTER.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "0b17ee63e34c4778295c6ca416c96780f3b12e510ab0333bd4d8e9e51d5be51c",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S2_DECISION_REGISTER.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "41f30d615912047c0ffdd0bae5692effe544f93c3a47b7fb2714523820ec2232",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S2_MEMORY_INTEGRITY.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "49b4ed412eeae3edf1a836912d32bcdc6136367519c1728589c25fec867b9072",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S3_BD_DECISION_DELTA.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "ada6e22e0ce72db796fd564d5d419d10ea1599b8ac1ebc3f8527b3f95ffddbe4",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S3_DECISION_REGISTER.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "bc9397f3dd490f2cb5db95a6f64f6872316009a2eeea2334a8fb134387783e00",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S3_EXTERNAL_AWARENESS.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "17d0fa9eb3b30dc7bb78635083a2216846a0e19a69316b35739dce06a71ccab9",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/TASK_TEMPLATE.md",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "22fa6adef0a3b998aa4557a5a2354d37a53e9970fa0bfe59284ebd43c3ad2390",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/fixtures/S1-02/contracts.json",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "90c682743870986b0f5e8b00c6f9da3daf0922f09361033f08c4e5223a72a469",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/fixtures/S1-02/scenarios.json",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "049f1996734892a8d942d9e6ac890d49b1e46c52650ab0293ab61b3ee783e12d",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/fixtures/S1-03/scenarios.json",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "2e97fca67ee8fac374880cfd0eb11c6fd9892734d82ac7bb37d2dc821542fb52",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/fixtures/S1-04/scenarios.json",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "28f563a17f24d78aec8afb3f98d3d70b651b8a6d150339018a0bfc7fae56653d",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/fixtures/s201-policy-v1.json",
+      "subject": "scoped decisions and dependencies",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "427e50c1696d9bfcc7d82859a9ed281024881a1dfd3a8b94d1f9772194c47581",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "06b7e9569a13a62566352e4a84733c189f051b0af8304d2c4481f71f86821174",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/package.json",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "342dd508a942c52399376ade14febf8a698384310c6a7988d6e6b6c6700c2e13",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/src/ConversationPanel.tsx",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "46fbeb35855054d58eb4cbfd19c303dd3a0ff1ccf3a947c1526e46a91b6475c0",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/src/MemoryPanel.tsx",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "cd7f6bff1f3c4fef9d3f9421e83887d497038fdc2b32c443f973d9280d7387ff",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/src/conversation.ts",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "958f6d5131ab41c9064449a4656fde8d087ddf5bac81ef3799e49144a89d0e92",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "33fc153a4d05e1882f3d38a2c4df7142ed557ed1412abaa874da5eb029cee262",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/src/memory.css",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "5b9011408d0586dbf2a612e6b9eaf7c2e2887e8bbf229a76d42635e940622185",
+      "locator": "whole file"
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "subject": "existing behavior and boundaries",
+      "scope": "R0 impact review",
+      "revision_or_sha256": "f52cb79132da19cc8f90d97f34b24cb18397532a0f85840bf56f766f3f1a8bad",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/verification/S3/runs/offline-implementation/F1-HANDOFF.md",
+      "subject": "historical receipt",
+      "scope": "offline S3",
+      "revision_or_sha256": "6abafcf30113e1aa5839e7ad7e9b30a3c220a648a586d604679c52eefddf9b27",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/verification/S3/runs/offline-implementation/FINAL-03.md",
+      "subject": "historical receipt",
+      "scope": "offline S3",
+      "revision_or_sha256": "4efa27ecd0b95e33a2d1b717a6ca1f4a6c7fa2aab81aaf7304d483ac36e131c9",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/verification/S3/runs/offline-implementation/FINAL-PG-03.md",
+      "subject": "historical receipt",
+      "scope": "offline S3",
+      "revision_or_sha256": "0abfdd31558821e232c101929194134272a923ed09737bf2232219d7c415d289",
+      "locator": "whole file"
+    },
+    {
+      "path": "C:/Users/Admin/.codex/worktrees/s4-ui-first/jelly-ai/docs/verification/S4/ENGINEERING_READINESS.md",
+      "subject": "inherited disposition",
+      "scope": "S3",
+      "revision_or_sha256": "1fa414db87ee3b4c1ebff09130caff62bd1bc7d8944874b71e1c7053ef36a911",
+      "locator": "7-9"
+    },
+    {
+      "path": "C:/Users/Admin/Documents/Codex/2026-12-30/jelly-s4-three-ui-directions/outputs/S4-Readiness-Decision-Packet.md",
+      "subject": "reviewed planning subject to Owner override",
+      "scope": "U3 and later proposals",
+      "revision_or_sha256": "ada22ce670b39feb47abc6a2c559b791ccdf956ea015ac25fbe328dac90b122d",
+      "locator": "whole file"
+    },
+    {
+      "path": "C:/Users/Admin/Documents/Codex/2026-12-30/jelly-s4-three-ui-directions/outputs/S4-Readiness-Decision-Delta.md",
+      "subject": "reviewed planning subject to Owner override",
+      "scope": "U3 and later proposals",
+      "revision_or_sha256": "26182e3f3796937c5cfba6c0d22e87a8401c8cec01ed39605e008514f1b921f5",
+      "locator": "whole file"
+    },
+    {
+      "path": "C:/Users/Admin/Documents/Codex/2026-12-30/jelly-s4-three-ui-directions/outputs/Study03/LivingOcean/Jelly-S4-Study-03-Living-Ocean-Atlas-Calm.zip",
+      "subject": "visual authority only",
+      "scope": "U1",
+      "revision_or_sha256": "b666ee4efe282a9bf67fcc4f98afaf4a6bc2348058ef7fd66a5a958f1dfa85ee",
+      "locator": "SHA256SUMS.txt"
+    },
+    {
+      "path": "docs/tasks/S4_DECISION_REGISTER.md",
+      "subject": "Owner directive and scoped planning",
+      "scope": "R0",
+      "revision_or_sha256": "cb98c399dcc439abef4da42bdf3b1b42fdcc01760e3da0dfd1edb56b3aa881ee",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/tasks/S4_R0.md",
+      "subject": "Owner directive and scoped planning",
+      "scope": "R0",
+      "revision_or_sha256": "43476857ed319ae2d19ed6224c0eadc2b44a323f21a684ebda94032259146eb9",
+      "locator": "whole file"
+    },
+    {
+      "path": "docs/verification/S4-R0/OWNER.txt",
+      "subject": "Owner directive and scoped planning",
+      "scope": "R0",
+      "revision_or_sha256": "1a14a250df200ff610e9326c9554838daec37f57b6a26a7a5ed290364dd6ebce",
+      "locator": "whole file"
+    }
+  ],
+  "approved_decisions": [
+    {
+      "id": "U1/U2/F1/F2/F3",
+      "status": "APPROVED",
+      "evidence_ref": "docs/verification/S4-R0/OWNER.txt Sentinel_957e38567f9c819193ddc77ae6221eab",
+      "effective_scope": "U3 design only",
+      "effective_revision": "4c233eace1c00fa44c243be546c9befdf9cf8602"
+    },
+    {
+      "id": "U4/U5a/U5b",
+      "status": "APPROVED",
+      "evidence_ref": "docs/verification/S4-R0/OWNER.txt Sentinel_957e38567f9c819193ddc77ae6221eab",
+      "effective_scope": "direction only, contract review pending",
+      "effective_revision": "4c233eace1c00fa44c243be546c9befdf9cf8602"
+    },
+    {
+      "id": "D-S2E B3",
+      "status": "APPROVED",
+      "evidence_ref": "docs/verification/S4-R0/OWNER.txt Sentinel_957e38567f9c819193ddc77ae6221eab",
+      "effective_scope": "binding independent intent first",
+      "effective_revision": "4c233eace1c00fa44c243be546c9befdf9cf8602"
+    }
+  ],
+  "references": {
+    "PR": [
+      "01-11"
+    ],
+    "BR": [
+      "01-26 per packet section 3"
+    ],
+    "CT": [
+      "01-09"
+    ],
+    "AT": [
+      "03",
+      "05-31 per packet section 3 and final P0"
+    ]
+  },
+  "dependencies": [
+    {
+      "dependency": "S1-S3",
+      "required_state": "accepted scoped offline",
+      "evidence_ref": "registers and delta section 1",
+      "blocking_effect": "stop on drift"
+    },
+    {
+      "dependency": "Owner start and runtime preflight",
+      "required_state": "explicit grant plus isolated fixtures",
+      "evidence_ref": "S4_R0.md",
+      "blocking_effect": "execution only"
+    }
+  ],
+  "affected_modules": [
+    {
+      "module": "Atlas",
+      "owner": "Web",
+      "data_transaction_responsibility": "session-local projection"
+    },
+    {
+      "module": "Account",
+      "owner": "Identity",
+      "data_transaction_responsibility": "session and settings"
+    },
+    {
+      "module": "Memory",
+      "owner": "Policy",
+      "data_transaction_responsibility": "authorization and durable B3"
+    },
+    {
+      "module": "Conversation",
+      "owner": "Gateway and worker",
+      "data_transaction_responsibility": "attempt transaction and accounting"
+    }
+  ],
+  "existing_tests": [
+    {
+      "path_selector": "backend/src/test/conversation-client.test.mjs",
+      "layer": "client",
+      "command_ref": "node --test backend/src/test/conversation-client.test.mjs"
+    },
+    {
+      "path_selector": "backend/src/test/s1-02-client-browser.test.mjs",
+      "layer": "client",
+      "command_ref": "node --test backend/src/test/s1-02-client-browser.test.mjs"
+    }
+  ],
+  "security_constraints": [
+    {
+      "source_ref": "AGENTS.md and ch09",
+      "restrictions": "synthetic loopback only, no secrets, no sensitive logs or URL content"
+    }
+  ],
+  "out_of_scope": [
+    "implementation or Goal activation at R0",
+    "live services and publication"
+  ],
+  "open_questions": [
+    {
+      "question": "U4/U5 contract approvals",
+      "affected_behavior": "02-04 only",
+      "blocking": true,
+      "resolution_owner": "Owner after independent review"
+    }
+  ],
+  "freshness": {
+    "status": "FRESH",
+    "checked_utc": "2026-12-30T13:00:27.303Z",
+    "source_fingerprint_or_delta": "d1d365f0b46d33fa2a64232930126875a473ad6c369c501a121b38fcdaf59a65",
+    "invalidation_reason": "Invalidate on any source, approval, scope or workspace drift. Recheck before execution."
+  }
+}

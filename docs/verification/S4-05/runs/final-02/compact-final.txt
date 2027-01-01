@@ -1,0 +1,32 @@
+
+> jelly-ai-frontend@0.0.1 build
+> tsc --noEmit && vite build
+
+[36mvite v8.4.3 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 38 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.35 kB │ gzip:   0.26 kB
+dist/assets/atlas-dark-COFHQdTW.webp    29.86 kB
+dist/assets/atlas-light-7D_PqS5h.webp   45.60 kB
+dist/assets/index-CYehrL0r.css          19.33 kB │ gzip:   5.42 kB
+dist/assets/index-CoDi4wZ0.js          307.26 kB │ gzip: 115.78 kB
+
+[32m✓ built in 153ms[39m
+TAP version 13
+# Subtest: atlas_rich_answer
+ok 1 - atlas_rich_answer
+  ---
+  duration_ms: 923.1986
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1142.9869
